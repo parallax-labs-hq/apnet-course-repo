@@ -442,7 +442,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
     return `<li class="job"${span ? ` data-from="${span[0]}" data-to="${span[1]}"` : ""}>
         <span class="job-id">U${u.n}</span>
         <a class="job-name" href="${u.url}">${esc(u.title)}</a>
-        <span class="job-when">${esc(u.months)}</span>
+        <span class="job-when">${esc(u.months.replace(/\s*\(.*?\)/g, ""))}</span>
         <span class="job-state" data-state>Queued</span>
       </li>`;
   }).join("\n      ");
@@ -480,7 +480,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
     const pic = art(`unit-${u.n}`);
     return `<article class="panel unit reveal">
     <a class="unit-art${pic ? "" : " unit-art-blank"}" href="${u.url}" tabindex="-1" aria-hidden="true"${pic ? ` style="background-image:url('${pic}')"` : ""}>${pic ? "" : `<span>${u.n}</span>`}</a>
-    <div class="panel-bar"><span>Unit ${u.n}</span><span>${esc(u.months)}${u.days ? ` · ${u.days}` : ""}</span></div>
+    <div class="panel-bar"><span>Unit ${u.n}</span><span>${esc(u.months.replace(/\s*\(.*?\)/g, ""))}${u.days ? ` · ${u.days}` : ""}</span></div>
     <div class="panel-body">
       <h3><a href="${u.url}">${esc(u.title)}</a></h3>
       <p>${inline(u.forStudents.replace(/^you /, "You "), u.url)}</p>

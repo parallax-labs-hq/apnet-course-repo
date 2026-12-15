@@ -1,4 +1,4 @@
-// AP Networking student site: menu toggle, print buttons, and course search.
+// Course student site (shared by every course repo): menu toggle, print buttons, and course search.
 (function () {
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("top-nav");
