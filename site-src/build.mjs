@@ -40,6 +40,7 @@ const slugify = (text) =>
 const routes = new Map(); // "units/01-my-connections/README.md" -> "/unit-1/"
 const files = new Map(); // repo path of a copied file (pdf) -> site URL
 
+const usedLabIds = new Set();
 const unitDirs = readdirSync(join(REPO, "units")).filter((d) => /^\d\d-/.test(d)).sort();
 const units = unitDirs.map((dir) => {
   const n = String(Number(dir.slice(0, 2)));
@@ -48,10 +49,14 @@ const units = unitDirs.map((dir) => {
   const labsDir = `units/${dir}/labs`;
   const labs = exists(labsDir)
     ? readdirSync(join(REPO, labsDir)).filter((f) => f.endsWith(".md")).sort().map((f) => {
-        const id = /^lab-/.test(f) ? f.replace(/^lab-0?(\d+[a-z]?)(-tools)?.*\.md$/, (_, num, tools) => `lab-${num}${tools || ""}`) : f.replace(/\.md$/, "");
+        // lab-03b-set-the-threshold.md -> lab-3b; support files (…-tool(s).md, …-module.md) -> lab-3b-tool.
+        const support = /-(tools?|module)\.md$/.test(f) || !/^lab-/.test(f);
+        let id = /^lab-/.test(f) ? f.replace(/^lab-0?(\d+[a-z]?)-.*?(-(?:tools?|module))?\.md$/, (_, num, suf) => `lab-${num}${suf || ""}`) : f.replace(/\.md$/, "");
+        if (usedLabIds.has(`${base}${id}`)) id = f.replace(/^lab-0?/, "lab-").replace(/\.md$/, "");
+        usedLabIds.add(`${base}${id}`);
         const url = `${base}${id}/`;
         routes.set(`${labsDir}/${f}`, url);
-        return { file: `${labsDir}/${f}`, url, tools: /-tools\.md$/.test(f) || !/^lab-/.test(f) };
+        return { file: `${labsDir}/${f}`, url, tools: support };
       })
     : [];
   const projDir = `units/${dir}/projects`;
@@ -177,6 +182,7 @@ function doc(rel, { keep, drop } = {}) {
   if (h1) body = body.replace(h1[0], "");
   const parts = sections(body).filter((s) => {
     if (isTeacher(s.heading)) return false;
+    if (s.heading && (COURSE.hideSections || []).some((h) => s.heading.startsWith(h))) return false;
     if (drop && s.heading && drop.some((d) => s.heading.startsWith(d))) return false;
     if (keep && s.heading && !keep.some((k) => s.heading.startsWith(k))) return false;
     if (keep && !s.heading) return false;
@@ -366,8 +372,8 @@ for (const f of readdirSync(join(SRC, "assets"), { recursive: true })) {
 const vela = await velaLabs();
 // Each Vela lab belongs to the unit of its first AP Networking tag (apnet:N.x).
 for (const l of vela) {
-  const t = (l.tags || []).find((x) => x.startsWith("apnet:"));
-  l.unit = t ? t.slice(6).split(".")[0] : null;
+  const t = (l.tags || []).find((x) => x.startsWith(`${COURSE.velaCourse}:`));
+  l.unit = t ? t.split(":")[1].split(".")[0] : null;
   l.href = `https://parallax-labs.org/guides/#${l.slug}`;
 }
 const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} min` : esc(l.mode || "")}`, esc(l.title), l.scenario ? `Scenario ${esc(l.scenario.split(" ")[0])}` : "");
