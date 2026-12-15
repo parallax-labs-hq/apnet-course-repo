@@ -430,7 +430,9 @@ const vela = await velaLabs();
 // Each Vela lab belongs to the unit of its first AP Networking tag (apnet:N.x).
 for (const l of vela) {
   const t = (l.tags || []).find((x) => x.startsWith(`${COURSE.velaCourse}:`));
-  l.unit = t ? t.split(":")[1].split(".")[0] : null;
+  // labs.json "unit" wins (labs like a team launch have no course tag); else the first course tag.
+  l.unit = l.unit != null ? String(l.unit) : t ? t.split(":")[1].split(".")[0] : null;
+  if (!l.minutes && l.days) l.minutes = l.days * 50;
   l.href = `https://parallax-labs.org/guides/#${l.slug}`;
 }
 // Vela lab cards open a pop-up preview (pop-up style B: alert card, gradient rail).
