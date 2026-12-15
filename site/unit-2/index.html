@@ -19,6 +19,7 @@
   <script src="/assets/course.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner">
@@ -74,7 +75,37 @@
       <a class="panel card accent" href="/unit-2/project/"><span class="panel-bar">Unit project</span><span class="card-body"><b>S2A - Lab Down Mid-Class</b><span>Get a broken computer lab working again as fast as you can, then explain what went wrong. Your team hands the principal an incident report with the root causes, the evidence, how you fixed it and how to keep it from happening again.</span></span></a>
     </div></section>
     
-    <section><h2>Vela labs</h2><p class="muted">Hands-on labs on the Vela SOC platform. They open in the Parallax Labs guides.</p><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-03-map-the-shared-network"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 3: Map the shared network</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-04-computer-lab-disconnected"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 4: Computer lab disconnected</b><span>Scenario 2A</span></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-06-guard-the-network"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 6: Guard the network</b></span></a></div></section>
+    <section><h2>Vela labs</h2><p class="muted">Hands-on labs on the Vela SOC platform. They open in the Parallax Labs guides.</p><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-03-map-the-shared-network" data-modal="m-net-03"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 3: Map the shared network</b></span></a><dialog class="modal" id="m-net-03" aria-labelledby="m-net-03-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-03-t">Lab 3: Map the shared network</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>ap-01</code> <code>ep-01</code> <code>ep-04</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code> <code>adm-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox (read only), Vela dashboard, Wireshark OUI list</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-03-map-the-shared-network">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-04-computer-lab-disconnected" data-modal="m-net-04"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 4: Computer lab disconnected</b><span>Scenario 2A</span></span></a><dialog class="modal" id="m-net-04" aria-labelledby="m-net-04-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 135 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-04-t">Lab 4: Computer lab disconnected</h3>
+      <p><b>Scenario:</b> 2A Computer Lab Disconnected</p>
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>ap-01</code> <code>ep-01</code> <code>ep-02</code> <code>ep-04</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox, ping, ip, Vela dashboard, rsw-fault, vela-fault</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-04-computer-lab-disconnected">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-06-guard-the-network" data-modal="m-net-06"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 6: Guard the network</b></span></a><dialog class="modal" id="m-net-06" aria-labelledby="m-net-06-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-06-t">Lab 6: Guard the network</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>ap-01</code> <code>ep-01</code> <code>ep-04</code> <code>ep-10</code> <code>sen-RT1</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox firewall, curl, nc, Vela dashboard, rsw-lab profile</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-06-guard-the-network">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog></div></section>
     <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p><details class="lesson">
       <summary><span class="num">2.1</span> Missed connection: troubleshooting my SOHO network <span class="muted small">2.1 (2.1.A, 2.1.B) · 6 days</span></summary>
       <p>Students will be able to:</p>

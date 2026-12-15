@@ -92,3 +92,18 @@
   }, { rootMargin: "0px 0px -40px 0px" });
   items.forEach(function (el) { io.observe(el); });
 })();
+
+// Pop-ups: a card with data-modal="id" opens <dialog id="id"> (the card stays a plain link without JS).
+(function () {
+  document.querySelectorAll("[data-modal]").forEach(function (a) {
+    var d = document.getElementById(a.getAttribute("data-modal"));
+    if (!d || typeof d.showModal !== "function") return;
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); d.showModal();
+    });
+    d.addEventListener("click", function (e) {
+      if (e.target === d || e.target.closest("[data-close]")) d.close();
+    });
+  });
+})();

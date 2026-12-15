@@ -19,6 +19,7 @@
   <script src="/assets/course.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner">
@@ -74,7 +75,37 @@
       <a class="panel card accent" href="/unit-1/project/"><span class="panel-bar">Unit project</span><span class="card-body"><b>S1A - The Sluggish Laptop</b><span>Find out why a device is slow, fix it, and prove it works again. Then make a device recovery walkthrough: a short video or slide show that teaches someone else to follow your process the next time it happens.</span></span></a>
     </div></section>
     
-    <section><h2>Vela labs</h2><p class="muted">Hands-on labs on the Vela SOC platform. They open in the Parallax Labs guides.</p><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-01-sluggish-endpoint"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 1: The sluggish endpoint</b><span>Scenario 1A</span></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-02-lock-down-the-endpoint"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 2: Lock down the endpoint</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-05-upgrade-the-wifi"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 5: Upgrade the Wi-Fi</b></span></a></div></section>
+    <section><h2>Vela labs</h2><p class="muted">Hands-on labs on the Vela SOC platform. They open in the Parallax Labs guides.</p><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-01-sluggish-endpoint" data-modal="m-net-01"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 1: The sluggish endpoint</b><span>Scenario 1A</span></span></a><dialog class="modal" id="m-net-01" aria-labelledby="m-net-01-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-01-t">Lab 1: The sluggish endpoint</h3>
+      <p><b>Scenario:</b> 1A The Case of the Sluggish Device</p>
+      <p class="small"><span class="muted">Devices:</span> <code>ep-01</code> <code>ops-01</code> <code>ep-10</code> <code>rsw-01</code> <code>vela-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> ssh, top, free, df, ethtool, iperf3, Vela dashboard, vela-fault</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-01-sluggish-endpoint">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-02-lock-down-the-endpoint" data-modal="m-net-02"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 2: Lock down the endpoint</b></span></a><dialog class="modal" id="m-net-02" aria-labelledby="m-net-02-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-02-t">Lab 2: Lock down the endpoint</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>ep-01</code> <code>ops-01</code> <code>sen-RT1</code> <code>sen-N1</code> <code>vela-01</code> <code>rsw-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> ss, systemctl, nftables, nmap (administrator), Vela dashboard</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-02-lock-down-the-endpoint">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-05-upgrade-the-wifi" data-modal="m-net-05"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 5: Upgrade the Wi-Fi</b></span></a><dialog class="modal" id="m-net-05" aria-labelledby="m-net-05-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-05-t">Lab 5: Upgrade the Wi-Fi</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>ap-01</code> <code>ep-04</code> <code>ep-10</code> <code>ep-01</code> <code>rsw-01</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox, iperf3, Vela dashboard</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-05-upgrade-the-wifi">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog></div></section>
     <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p><details class="lesson">
       <summary><span class="num">1.0</span> Course launch: lab safety, professional norms and AI rules <span class="muted small">— · 2 days</span></summary>
       <p>Students will be able to:</p>

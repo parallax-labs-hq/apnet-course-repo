@@ -19,6 +19,7 @@
   <script src="/assets/course.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner">
@@ -66,7 +67,127 @@
         <h1>Tools and Vela labs</h1>
         <p class="lede">What you work with in the lab, with official links only. Install software only on devices your teacher approves.</p>
       </header>
-      <section><h2>Vela labs</h2><p><a href="https://parallax-labs.org/#vela">Vela</a> is the Parallax Labs SOC platform: you watch, detect and explain traffic on the lab network. Labs open in the Parallax Labs guides.</p><h3>Unit 1 · Managing My Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-01-sluggish-endpoint"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 1: The sluggish endpoint</b><span>Scenario 1A</span></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-02-lock-down-the-endpoint"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 2: Lock down the endpoint</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-05-upgrade-the-wifi"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 5: Upgrade the Wi-Fi</b></span></a></div><h3>Unit 2 · Managing My Shared Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-03-map-the-shared-network"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 3: Map the shared network</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-04-computer-lab-disconnected"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 4: Computer lab disconnected</b><span>Scenario 2A</span></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-06-guard-the-network"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 6: Guard the network</b></span></a></div><h3>Unit 3 · Managing Many Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-07-plan-and-segment"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 7: Plan and segment</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-08-filter-between-zones"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 8: Filter between zones</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-12-game-day-network"><span class="panel-bar">Vela lab · 300 min</span><span class="card-body"><b>Lab 12: Game Day network</b><span>Scenario 3A</span></span></a></div><h3>Unit 4 · Managing Our Global Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-09-read-the-wire"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 9: Read the wire</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-10-paths-and-failures"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 10: Paths and failures</b></span></a><a class="panel card " href="https://parallax-labs.org/guides/#apnet-11-store-downtime-live"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 11: Store downtime, live</b><span>Scenario 4A</span></span></a></div></section>
+      <section><h2>Vela labs</h2><p><a href="https://parallax-labs.org/#vela">Vela</a> is the Parallax Labs SOC platform: you watch, detect and explain traffic on the lab network. Labs open in the Parallax Labs guides.</p><h3>Unit 1 · Managing My Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-01-sluggish-endpoint" data-modal="m-net-01"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 1: The sluggish endpoint</b><span>Scenario 1A</span></span></a><dialog class="modal" id="m-net-01" aria-labelledby="m-net-01-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-01-t">Lab 1: The sluggish endpoint</h3>
+      <p><b>Scenario:</b> 1A The Case of the Sluggish Device</p>
+      <p class="small"><span class="muted">Devices:</span> <code>ep-01</code> <code>ops-01</code> <code>ep-10</code> <code>rsw-01</code> <code>vela-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> ssh, top, free, df, ethtool, iperf3, Vela dashboard, vela-fault</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-01-sluggish-endpoint">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-02-lock-down-the-endpoint" data-modal="m-net-02"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 2: Lock down the endpoint</b></span></a><dialog class="modal" id="m-net-02" aria-labelledby="m-net-02-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-02-t">Lab 2: Lock down the endpoint</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>ep-01</code> <code>ops-01</code> <code>sen-RT1</code> <code>sen-N1</code> <code>vela-01</code> <code>rsw-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> ss, systemctl, nftables, nmap (administrator), Vela dashboard</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-02-lock-down-the-endpoint">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-05-upgrade-the-wifi" data-modal="m-net-05"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 5: Upgrade the Wi-Fi</b></span></a><dialog class="modal" id="m-net-05" aria-labelledby="m-net-05-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-05-t">Lab 5: Upgrade the Wi-Fi</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>ap-01</code> <code>ep-04</code> <code>ep-10</code> <code>ep-01</code> <code>rsw-01</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox, iperf3, Vela dashboard</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-05-upgrade-the-wifi">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog></div><h3>Unit 2 · Managing My Shared Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-03-map-the-shared-network" data-modal="m-net-03"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 3: Map the shared network</b></span></a><dialog class="modal" id="m-net-03" aria-labelledby="m-net-03-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-03-t">Lab 3: Map the shared network</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>ap-01</code> <code>ep-01</code> <code>ep-04</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code> <code>adm-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox (read only), Vela dashboard, Wireshark OUI list</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-03-map-the-shared-network">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-04-computer-lab-disconnected" data-modal="m-net-04"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 4: Computer lab disconnected</b><span>Scenario 2A</span></span></a><dialog class="modal" id="m-net-04" aria-labelledby="m-net-04-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 135 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-04-t">Lab 4: Computer lab disconnected</h3>
+      <p><b>Scenario:</b> 2A Computer Lab Disconnected</p>
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>ap-01</code> <code>ep-01</code> <code>ep-02</code> <code>ep-04</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox, ping, ip, Vela dashboard, rsw-fault, vela-fault</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-04-computer-lab-disconnected">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-06-guard-the-network" data-modal="m-net-06"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 6: Guard the network</b></span></a><dialog class="modal" id="m-net-06" aria-labelledby="m-net-06-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-06-t">Lab 6: Guard the network</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>ap-01</code> <code>ep-01</code> <code>ep-04</code> <code>ep-10</code> <code>sen-RT1</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox firewall, curl, nc, Vela dashboard, rsw-lab profile</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-06-guard-the-network">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog></div><h3>Unit 3 · Managing Many Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-07-plan-and-segment" data-modal="m-net-07"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 7: Plan and segment</b></span></a><dialog class="modal" id="m-net-07" aria-labelledby="m-net-07-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 135 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-07-t">Lab 7: Plan and segment</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>sw-01</code> <code>ep-01</code> <code>ep-02</code> <code>ep-03</code> <code>ep-10</code> <code>ops-01</code> <code>vela-01</code> <code>sen-N1</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox VLANs, tcpdump, tracepath, Vela dashboard, vela-zone</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-07-plan-and-segment">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-08-filter-between-zones" data-modal="m-net-08"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 8: Filter between zones</b></span></a><dialog class="modal" id="m-net-08" aria-labelledby="m-net-08-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-08-t">Lab 8: Filter between zones</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>sw-01</code> <code>ep-01</code> <code>ep-02</code> <code>ep-03</code> <code>ep-10</code> <code>ops-01</code> <code>vela-01</code> <code>sen-N1</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox firewall, nc, Vela dashboard</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-08-filter-between-zones">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-12-game-day-network" data-modal="m-net-12"><span class="panel-bar">Vela lab · 300 min</span><span class="card-body"><b>Lab 12: Game Day network</b><span>Scenario 3A</span></span></a><dialog class="modal" id="m-net-12" aria-labelledby="m-net-12-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 300 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-12-t">Lab 12: Game Day network</h3>
+      <p><b>Scenario:</b> 3A Game Day Network Design</p>
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>sw-01</code> <code>ap-01</code> <code>vela-01</code> <code>sen-N1</code> <code>ops-01</code> <code>ep-01</code> <code>ep-02</code> <code>ep-03</code> <code>ep-04</code> <code>ep-10</code> <code>sen-RT1</code> <code>adm-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> Vela dashboard, WinBox, Game Day kit, vela-zone</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-12-game-day-network">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog></div><h3>Unit 4 · Managing Our Global Connections</h3><div class="grid quick"><a class="panel card " href="https://parallax-labs.org/guides/#apnet-09-read-the-wire" data-modal="m-net-09"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 9: Read the wire</b></span></a><dialog class="modal" id="m-net-09" aria-labelledby="m-net-09-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-09-t">Lab 9: Read the wire</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>ops-01</code> <code>ep-10</code> <code>ep-01</code> <code>rsw-01</code> <code>sen-N1</code> <code>vela-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> ip, ss, ping, tracepath, curl, RouterOS terminal, Wireshark, Vela dashboard</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-09-read-the-wire">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-10-paths-and-failures" data-modal="m-net-10"><span class="panel-bar">Vela lab · 90 min</span><span class="card-body"><b>Lab 10: Paths and failures</b></span></a><dialog class="modal" id="m-net-10" aria-labelledby="m-net-10-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 90 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-10-t">Lab 10: Paths and failures</h3>
+      
+      <p class="small"><span class="muted">Devices:</span> <code>rsw-01</code> <code>rtr-02</code> <code>ep-01</code> <code>ep-03</code> <code>sen-N1</code> <code>vela-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> WinBox routes, tracepath, ping -D, Vela dashboard</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-10-paths-and-failures">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog><a class="panel card " href="https://parallax-labs.org/guides/#apnet-11-store-downtime-live" data-modal="m-net-11"><span class="panel-bar">Vela lab · 135 min</span><span class="card-body"><b>Lab 11: Store downtime, live</b><span>Scenario 4A</span></span></a><dialog class="modal" id="m-net-11" aria-labelledby="m-net-11-t">
+    <div class="modal-bar"><span class="tag">LIVE</span><span>Vela lab · 135 min</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <h3 id="m-net-11-t">Lab 11: Store downtime, live</h3>
+      <p><b>Scenario:</b> 4A Grocery Store Downtime</p>
+      <p class="small"><span class="muted">Devices:</span> <code>ep-10</code> <code>ep-01</code> <code>sen-RT1</code> <code>sen-N1</code> <code>vela-01</code> <code>rsw-01</code> <code>ops-01</code></p>
+      <p class="small"><span class="muted">Tools:</span> Vela dashboard, WinBox (bridge hosts), Brave</p>
+      <p class="small muted">Runs on the isolated lab network. Opens in the Parallax Labs guides.</p>
+      <p class="actions"><a class="button" href="https://parallax-labs.org/guides/#apnet-11-store-downtime-live">Open the lab guide</a><button class="button button-ghost" type="button" data-close>Not now</button></p>
+    </div>
+  </dialog></div></section>
       <section class="prose"><h2 id="equipment"><a class="anchor" href="#equipment" aria-hidden="true" tabindex="-1">#</a>Equipment</h2>
 <table>
 <thead>
