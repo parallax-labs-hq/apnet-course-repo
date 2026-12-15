@@ -31,5 +31,6 @@
       ["Wireshark (open packet captures from the lab)", "https://www.wireshark.org/download.html", "User guide", "https://www.wireshark.org/docs/"],
       ["AP Networking at the College Board", "https://apcentral.collegeboard.org/courses/ap-networking/about", "", ""]
     ]
-  }
+  },
+  "apExam": {"file": "course-guide/ap-exam.md", "card": "Pilot exam dates, the 2028 national exam, College Board links and how to get ready.", "lede": "Exam dates, College Board resources, and how to get ready for the AP Networking Exam."}
 }

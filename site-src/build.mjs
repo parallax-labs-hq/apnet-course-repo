@@ -105,6 +105,8 @@ const handouts = (exists("handouts") ? readdirSync(join(REPO, "handouts")) : [])
 routes.set("README.md", "/");
 for (const s of COURSE.start) routes.set(s.file, "/start/");
 routes.set("course-guide/pacing.md", "/calendar/");
+// AP Exam page (course.json "apExam": { file, card }): dates, College Board links, exam tips.
+if (COURSE.apExam) routes.set(COURSE.apExam.file, "/ap-exam/");
 
 // ---------- link rewriting ----------
 function resolveHref(href, from) {
@@ -276,6 +278,7 @@ const NAV = [
   ["/calendar/", "Calendar"],
   ["/handouts/", "Handouts"],
   ["/tools/", "Tools"],
+  ...(COURSE.apExam ? [["/ap-exam/", "AP Exam"]] : []),
 ];
 const searchIndex = [];
 
@@ -284,7 +287,7 @@ function sidebar(active) {
     `<li><a href="${href}"${href === active ? ' aria-current="page"' : ""}${cls ? ` class="${cls}"` : ""}>${esc(text)}</a></li>`;
   return `<nav class="side" aria-label="Course">
   <p class="side-head">Course</p>
-  <ul>${li("/start/", "Start here")}${li("/calendar/", "Calendar")}${li("/handouts/", "Handouts")}${li("/tools/", COURSE.tools.title)}</ul>
+  <ul>${li("/start/", "Start here")}${li("/calendar/", "Calendar")}${li("/handouts/", "Handouts")}${li("/tools/", COURSE.tools.title)}${COURSE.apExam ? li("/ap-exam/", "AP Exam") : ""}</ul>
   ${units.map((u) => `<p class="side-head"><a href="${u.url}"${u.url === active ? ' aria-current="page"' : ""}>Unit ${u.n} · ${esc(u.title)}</a></p>
   <ul>${u.labs.map((l) => li(l.url, `${l.label}${l.tools ? "" : ` · ${l.short}`}`, l.tools ? "sub" : "")).join("")}${u.project ? li(u.project.url, `Project · ${u.project.title.replace(/^S\w+ - /, "")}`) : ""}</ul>`).join("\n  ")}
   ${bigProjects.length ? `<p class="side-head">Projects</p><ul>${bigProjects.map((p) => li(p.url, p.title)).join("")}</ul>` : ""}
@@ -398,6 +401,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
     ${card("/calendar/", "When", "Course calendar", "What we work on each month.")}
     ${card("/handouts/", "Print", "Handouts", esc(COURSE.handoutsCard))}
     ${card("/tools/", "Use", COURSE.tools.title, esc(COURSE.tools.card))}
+    ${COURSE.apExam ? card("/ap-exam/", "May", "AP Exam", esc(COURSE.apExam.card)) : ""}
   </section>
   <section id="units">
     <h2>Units</h2>
@@ -539,6 +543,16 @@ for (const p of bigProjects) {
     url: "/calendar/", title: "Course calendar", eyebrow: "2027–28",
     lede: "The year at a glance. Days are estimates; your class calendar has the exact dates.",
     body: `<article class="prose">${md(d.md.replace(/^Built around[^\n]*\n/m, ""), "course-guide/pacing.md")}</article>`,
+  });
+}
+
+// AP Exam
+if (COURSE.apExam) {
+  const d = doc(COURSE.apExam.file);
+  page({
+    url: "/ap-exam/", title: d.title || "AP Exam", eyebrow: "College Board",
+    lede: esc(COURSE.apExam.lede || "Exam dates, official College Board resources and how to get ready."),
+    body: `<article class="prose">${md(d.md, COURSE.apExam.file)}</article>`,
   });
 }
 
