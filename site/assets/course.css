@@ -105,14 +105,14 @@ main { min-width: 0; max-width: 72rem; }
 .card-body { display: block; padding: 0.9rem 1rem 1rem; }
 .card-body b { display: block; font: 600 1.05rem var(--font-heading); margin-bottom: 0.25rem; }
 .card-body span { color: var(--muted); font-size: 0.93rem; }
-.card.accent .panel-bar { border-top-color: var(--purple); color: var(--purple); }
+.card.accent .panel-bar { border-top-color: var(--lean-2); color: var(--lean-2); }
 .unit { margin: 0; }
 .unit h3 { margin-top: 0; }
 .unit h3 a { color: var(--text); text-decoration: none; }
 .unit h3 a:hover { color: var(--cyan); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0 !important; margin: 0; }
 .chips a { display: inline-block; padding: 0.15rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 999px; font: 500 0.8rem var(--font-mono); text-decoration: none; }
-.chips a.chip-project { border-color: rgba(167, 139, 250, 0.7); color: var(--purple); }
+.chips a.chip-project { border-color: var(--lean-2); color: var(--lean-2); }
 
 .facts { display: grid; gap: 0.6rem; margin: 0; }
 .facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
@@ -121,7 +121,7 @@ main { min-width: 0; max-width: 72rem; }
 
 /* Lessons */
 details.lesson { border: 1px solid var(--line); border-left: 3px solid var(--lean); border-radius: var(--radius); background: var(--screen); margin-bottom: 0.6rem; padding: 0 1rem; }
-details.lesson:nth-of-type(3n+2) { border-left-color: var(--purple); }
+details.lesson:nth-of-type(3n+2) { border-left-color: var(--lean-2); }
 details.lesson summary { cursor: pointer; padding: 0.7rem 0; font: 600 1rem var(--font-heading); }
 details.lesson summary .num { font: 600 0.85rem var(--font-mono); color: var(--cyan); margin-right: 0.4rem; }
 details.lesson summary .small { font-family: var(--font-body); font-weight: 400; margin-left: 0.4rem; }
@@ -132,7 +132,7 @@ details.lesson[open] { padding-bottom: 0.6rem; }
 .prose h2:first-child { margin-top: 0; }
 .prose .anchor, h2 .anchor, h3 .anchor { color: var(--muted); text-decoration: none; margin-left: -1.1em; padding-right: 0.3em; opacity: 0; }
 h2:hover .anchor, h3:hover .anchor { opacity: 1; }
-.prose blockquote { margin: 1.2rem 0; padding: 0.8rem 1.1rem; border-left: 3px solid var(--purple); background: rgba(167, 139, 250, 0.07); border-radius: 0 var(--radius) var(--radius) 0; }
+.prose blockquote { margin: 1.2rem 0; padding: 0.8rem 1.1rem; border-left: 3px solid var(--lean-2); background: color-mix(in srgb, var(--lean-2) 8%, transparent); border-radius: 0 var(--radius) var(--radius) 0; }
 .prose blockquote p:last-child { margin-bottom: 0; }
 table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); }
@@ -222,7 +222,7 @@ main > section { margin-bottom: 2.5rem; }
 .job.is-now .job-state { background: var(--lean-gradient); color: #0a0a14; border-color: transparent; }
 .job.is-now::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--progress, 0%); background: var(--lean-gradient); }
 .console-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.9rem; font: 0.78rem var(--font-mono); color: var(--muted); }
-.spark { flex: none; width: 110px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 22'%3E%3Cpath d='M0 16 L10 14 L20 17 L30 9 L40 12 L50 6 L60 13 L70 10 L80 15 L90 4 L100 11 L110 8' fill='none' stroke='%23a78bfa' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat; }
+.spark { flex: none; width: 110px; height: 22px; background: var(--lean-gradient); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 22'%3E%3Cpath d='M0 16 L10 14 L20 17 L30 9 L40 12 L50 6 L60 13 L70 10 L80 15 L90 4 L100 11 L110 8' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 22'%3E%3Cpath d='M0 16 L10 14 L20 17 L30 9 L40 12 L50 6 L60 13 L70 10 L80 15 L90 4 L100 11 L110 8' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat; }
 
 .stat-row { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
 .stat { margin: 0; padding: 0.9rem 1.1rem; display: grid; gap: 0.15rem; background: rgba(12, 11, 26, 0.85); }
