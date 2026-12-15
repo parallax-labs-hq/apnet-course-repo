@@ -435,7 +435,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
 {
   const heroArt = art("hero");
   const labCount = units.reduce((n, u) => n + u.labs.filter((l) => !l.tools).length, 0);
-  const projectCount = units.filter((u) => u.project).length + bigProjects.length;
+  const projectCount = units.reduce((n, u) => n + (u.projects ? u.projects.length : u.project ? 1 : 0), 0) + bigProjects.length;
   const words = COURSE.name.split(" ");
   const consoleRows = units.map((u) => {
     const span = monthSpan(u.months);
@@ -471,7 +471,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
     </div>
     <ul class="stat-row">
       <li class="panel stat">${icon("layers")}<span class="stat-label">Units</span><b class="stat-value">${units.length}</b><span class="stat-note">${esc(fact("Length") ? plain(inline(fact("Length"), "README.md")) : "Full year")}</span></li>
-      <li class="panel stat">${icon((COURSE.icons || {}).labs || "cable")}<span class="stat-label">Labs</span><b class="stat-value">${labCount}</b><span class="stat-note">hands-on, in class</span></li>
+      ${labCount ? `<li class="panel stat">${icon((COURSE.icons || {}).labs || "cable")}<span class="stat-label">Labs</span><b class="stat-value">${labCount}</b><span class="stat-note">hands-on, in class</span></li>` : ""}
       ${vela.length ? `<li class="panel stat">${icon("terminal")}<span class="stat-label">Vela labs</span><b class="stat-value">${vela.length}</b><span class="stat-note">on the SOC platform</span></li>` : ""}
       <li class="panel stat">${icon("flag")}<span class="stat-label">Projects</span><b class="stat-value">${projectCount}</b><span class="stat-note">team scenarios</span></li>
     </ul>
