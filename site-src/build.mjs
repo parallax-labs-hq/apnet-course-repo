@@ -335,6 +335,13 @@ for (const [rel, url] of files) {
 }
 
 const vela = await velaLabs();
+// Each Vela lab belongs to the unit of its first AP Networking tag (apnet:N.x).
+for (const l of vela) {
+  const t = (l.tags || []).find((x) => x.startsWith("apnet:"));
+  l.unit = t ? t.slice(6).split(".")[0] : null;
+  l.href = `https://parallax-labs.org/guides/#${l.slug}`;
+}
+const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} min` : esc(l.mode || "")}`, esc(l.title), l.scenario ? `Scenario ${esc(l.scenario.split(" ")[0])}` : "");
 
 // Home
 {
@@ -345,6 +352,7 @@ const vela = await velaLabs();
       <p>${inline(u.forStudents.replace(/^you /, "You "), u.url)}</p>
       <ul class="chips">
         ${u.labs.filter((l) => !l.tools).map((l) => `<li><a href="${l.url}">${esc(l.label)}</a></li>`).join("")}
+        ${vela.filter((l) => l.unit === u.n).length ? `<li><a href="${u.url}">${vela.filter((l) => l.unit === u.n).length} Vela labs</a></li>` : ""}
         ${u.project ? `<li><a class="chip-project" href="${u.project.url}">Project ${esc(u.project.title.split(" - ")[0])}</a></li>` : ""}
       </ul>
     </div>
@@ -408,6 +416,7 @@ for (const u of units) {
       ${l.objectives ? md(l.objectives, l.file) : ""}
     </details>`).join("\n");
   const labCards = u.labs.map((l) => card(l.url, l.tools ? "Lab files" : l.label, esc(l.short || l.title))).join("");
+  const unitVela = vela.filter((l) => l.unit === u.n);
   const body = `
     <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
       ${u.objectives.map((o) => `<li>${inline(o, `units/${u.dir}/README.md`)}</li>`).join("")}</ul></div></section>
@@ -415,6 +424,7 @@ for (const u of units) {
       ${labCards}
       ${u.project ? card(u.project.url, "Unit project", esc(u.project.title), esc(u.project.mission.replace(/\*\*/g, "")), "accent") : ""}
     </div></section>
+    ${unitVela.length ? `<section><h2>Vela labs</h2><p class="muted">Hands-on labs on the Vela SOC platform. They open in the Parallax Labs guides.</p><div class="grid quick">${unitVela.map(velaCard).join("")}</div></section>` : ""}
     <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p>${lessons}</section>
     ${u.aiMd ? `<section class="prose"><h2>AI in this unit</h2>${md(u.aiMd, `units/${u.dir}/README.md`)}</section>` : ""}
     ${u.assessMd ? `<section class="prose"><h2>How this unit is assessed</h2>${md(u.assessMd, `units/${u.dir}/README.md`)}</section>` : ""}`;
@@ -476,7 +486,8 @@ for (const u of units) {
 {
   const eq = doc("course-guide/lab-safety-and-setup.md", { keep: ["Equipment"] });
   const velaHtml = vela.length
-    ? `<div class="grid quick">${vela.map((l) => card(`https://parallax-labs.org/guides/#${l.slug}`, `Vela · ${esc(l.mode || "")}`, esc(l.title), l.minutes ? `${l.minutes} minutes` : "")).join("")}</div>`
+    ? units.map((u) => { const ls = vela.filter((l) => l.unit === u.n); return ls.length ? `<h3>Unit ${u.n} · ${esc(u.title)}</h3><div class="grid quick">${ls.map(velaCard).join("")}</div>` : ""; }).join("") +
+      (vela.some((l) => !l.unit) ? `<div class="grid quick">${vela.filter((l) => !l.unit).map(velaCard).join("")}</div>` : "")
     : `<p class="muted">Vela labs for this course will be listed here as they are published.</p>`;
   const links = [
     ["WinBox (configure MikroTik devices from Windows)", "https://mikrotik.com/download/winbox", "How to install WinBox", "https://help.mikrotik.com/docs/spaces/RKB/pages/6488069/How+to+install+WinBox"],
