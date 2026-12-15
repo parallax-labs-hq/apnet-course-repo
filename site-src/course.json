@@ -1,0 +1,35 @@
+{
+  "name": "AP Networking",
+  "host": "https://ap-networking.parallax-labs.org",
+  "repo": "parallax-labs-hq/apnet-course-repo",
+  "curriculum": "https://parallax-labs.org/ai-edu/ap-networking-course/",
+  "aiEd": "https://parallax-labs.org/ai-edu/",
+  "velaCourse": "apnet",
+  "lean": "--lean: #22d3ee; --lean-2: #a78bfa; --lean-gradient: linear-gradient(90deg, #22d3ee, #a78bfa);",
+  "eyebrow": "Student site · Digital Technology pathway, course 2",
+  "lede": "Everything you need for the course in one place: units, labs, projects, handouts and tools. Build, secure and fix real networks on the isolated lab network.",
+  "facts": ["Course", "Grade band", "Length", "Lab equipment"],
+  "footerNote": "Lab work happens only on the isolated lab network.",
+  "startCard": "Lab rules, AI rules and the lab agreement.",
+  "startLede": "Read these before your first lab. You sign the lab agreement at the end of this page.",
+  "startToc": [["#lab-agreement", "Lab agreement"]],
+  "start": [
+    { "heading": "Lab rules", "file": "course-guide/lab-safety-and-setup.md", "keep": ["The lab network", "Rules for students", "Professional norms", "Lab agreement"] },
+    { "heading": "AI rules", "file": "course-guide/ai-in-this-course.md", "drop": ["What the College Board expects"] }
+  ],
+  "handoutsCard": "Troubleshooting log, AI-use log, redaction checklist.",
+  "tools": {
+    "title": "Tools and Vela labs",
+    "card": "RouterOS, WinBox, Raspberry Pi and the Vela SOC labs.",
+    "lede": "What you work with in the lab, with official links only. Install software only on devices your teacher approves.",
+    "equipment": { "file": "course-guide/lab-safety-and-setup.md", "keep": ["Equipment"] },
+    "links": [
+      ["WinBox (configure MikroTik devices from Windows)", "https://mikrotik.com/download/winbox", "How to install WinBox", "https://help.mikrotik.com/docs/spaces/RKB/pages/6488069/How+to+install+WinBox"],
+      ["RouterOS documentation", "https://help.mikrotik.com/docs/", "", ""],
+      ["RouterOS in a virtual machine (Cloud Hosted Router, CHR)", "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR", "All MikroTik downloads", "https://mikrotik.com/download"],
+      ["Raspberry Pi documentation", "https://www.raspberrypi.com/documentation/", "Raspberry Pi Imager", "https://www.raspberrypi.com/software/"],
+      ["Wireshark (open packet captures from the lab)", "https://www.wireshark.org/download.html", "User guide", "https://www.wireshark.org/docs/"],
+      ["AP Networking at the College Board", "https://apcentral.collegeboard.org/courses/ap-networking/about", "", ""]
+    ]
+  }
+}

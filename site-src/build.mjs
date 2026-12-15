@@ -10,7 +10,8 @@
 // https://parallax-labs.org/ai-edu/ap-networking-course/.
 //
 // Vela labs for this course are read from the vela repo's docs/labs/labs.json
-// (a checkout next to this repo, ../../vela, or else fetched from GitHub).
+// (a checkout next to this repo, ../vela, or else fetched from GitHub).
+// Course settings (name, host, start page, tools links...) are in course.json.
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve, posix } from "node:path";
@@ -22,14 +23,9 @@ const SRC = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(SRC, "..");
 const OUT = join(REPO, "site");
 
-const COURSE = {
-  name: "AP Networking",
-  host: "https://ap-networking.parallax-labs.org",
-  repo: "parallax-labs-hq/apnet-course-repo",
-  curriculum: "https://parallax-labs.org/ai-edu/ap-networking-course/",
-  aiEd: "https://parallax-labs.org/ai-edu/",
-  velaCourse: "apnet",
-};
+// Everything course-specific lives in course.json, so the same build.mjs
+// serves every course repo (copy it unchanged between repos).
+const COURSE = JSON.parse(readFileSync(join(SRC, "course.json"), "utf8"));
 
 // ---------- helpers ----------
 const esc = (s = "") =>
@@ -52,10 +48,10 @@ const units = unitDirs.map((dir) => {
   const labsDir = `units/${dir}/labs`;
   const labs = exists(labsDir)
     ? readdirSync(join(REPO, labsDir)).filter((f) => f.endsWith(".md")).sort().map((f) => {
-        const id = f.replace(/^lab-0?(\d+[a-z]?)(-tools)?.*\.md$/, (_, num, tools) => `lab-${num}${tools || ""}`);
+        const id = /^lab-/.test(f) ? f.replace(/^lab-0?(\d+[a-z]?)(-tools)?.*\.md$/, (_, num, tools) => `lab-${num}${tools || ""}`) : f.replace(/\.md$/, "");
         const url = `${base}${id}/`;
         routes.set(`${labsDir}/${f}`, url);
-        return { file: `${labsDir}/${f}`, url, tools: /-tools\.md$/.test(f) };
+        return { file: `${labsDir}/${f}`, url, tools: /-tools\.md$/.test(f) || !/^lab-/.test(f) };
       })
     : [];
   const projDir = `units/${dir}/projects`;
@@ -70,17 +66,36 @@ const units = unitDirs.map((dir) => {
         return { file: `${projDir}/${f}`, url, pdf: exists(`${projDir}/${pdf}`) ? `${url}${pdf}` : null };
       })[0]
     : null;
-  return { dir, n, url: base, labs, project };
+  const hDir = `units/${dir}/handouts`;
+  const unitHandouts = exists(hDir)
+    ? readdirSync(join(REPO, hDir)).filter((f) => f.endsWith(".md")).sort().map((f) => {
+        const url = `${base}handouts/${f.replace(/\.md$/, "")}/`;
+        routes.set(`${hDir}/${f}`, url);
+        return { file: `${hDir}/${f}`, url, unit: n };
+      })
+    : [];
+  return { dir, n, url: base, labs, project, handouts: unitHandouts };
 });
 
-const handouts = readdirSync(join(REPO, "handouts")).filter((f) => f.endsWith(".md")).sort().map((f) => {
+// Cross-unit projects: projects/<name>/student-guide.md (+ .pdf)
+const bigProjects = exists("projects")
+  ? readdirSync(join(REPO, "projects")).filter((d) => exists(`projects/${d}/student-guide.md`)).sort().map((d) => {
+      const url = `/projects/${d}/`;
+      routes.set(`projects/${d}/student-guide.md`, url);
+      routes.set(`projects/${d}/README.md`, url);
+      const pdf = `projects/${d}/student-guide.pdf`;
+      if (exists(pdf)) files.set(pdf, `${url}${d}.pdf`);
+      return { file: `projects/${d}/student-guide.md`, url, pdf: exists(pdf) ? `${url}${d}.pdf` : null };
+    })
+  : [];
+
+const handouts = (exists("handouts") ? readdirSync(join(REPO, "handouts")) : []).filter((f) => f.endsWith(".md")).sort().map((f) => {
   const url = `/handouts/${f.replace(/\.md$/, "")}/`;
   routes.set(`handouts/${f}`, url);
   return { file: `handouts/${f}`, url };
 });
 routes.set("README.md", "/");
-routes.set("course-guide/lab-safety-and-setup.md", "/start/");
-routes.set("course-guide/ai-in-this-course.md", "/start/");
+for (const s of COURSE.start) routes.set(s.file, "/start/");
 routes.set("course-guide/pacing.md", "/calendar/");
 
 // ---------- link rewriting ----------
@@ -100,6 +115,10 @@ function siteUrlFor(target, hash) {
   const h = hash ? `#${hash}` : "";
   if (routes.has(target)) return routes.get(target) + h;
   if (files.has(target)) return files.get(target);
+  if (!target.endsWith(".md") && !target.startsWith("archive/") && !target.startsWith("..") && exists(target)) {
+    files.set(target, `/files/${target}`);
+    return files.get(target);
+  }
   if (target.endsWith(".md")) {
     // Teacher-facing pages (lesson plans, course guide) live in the AI Education curriculum.
     const slug = target.replace(/(^|\/)README\.md$/, "").replace(/\.md$/, "");
@@ -113,7 +132,7 @@ let usedIds = new Map();
 let currentFile = "";
 marked.use({
   walkTokens(token) {
-    if (token.type === "link") token.href = resolveHref(token.href, currentFile);
+    if (token.type === "link" || token.type === "image") token.href = resolveHref(token.href, currentFile);
   },
   renderer: {
     heading({ tokens, depth }) {
@@ -174,7 +193,7 @@ const inline = (text, from) => {
 // ---------- course facts from README ----------
 const readme = read("README.md");
 const fact = (label) => (readme.match(new RegExp(`\\| \\*\\*${label}\\*\\* \\| (.+?) \\|\\n`)) || [])[1] || "";
-const netTargets = [...readme.matchAll(/^\| \[(NET-\d)\]\(([^)]+)\) \| (.+?) \| \[Rubric\]\(([^)]+)\) \|$/gm)].map((m) => ({
+const netTargets = [...readme.matchAll(/^\| \[([A-Z]+-\d)\]\(([^)]+)\) \| (.+?) \| \[Rubric\]\(([^)]+)\) \|$/gm)].map((m) => ({
   id: m[1], href: resolveHref(m[2], "README.md"), text: m[3], rubric: resolveHref(m[4], "README.md"),
 }));
 
@@ -182,7 +201,7 @@ const netTargets = [...readme.matchAll(/^\| \[(NET-\d)\]\(([^)]+)\) \| (.+?) \| 
 for (const u of units) {
   const rel = `units/${u.dir}/README.md`;
   const src = read(rel);
-  u.title = src.match(/^# Unit \d+ · (.+)$/m)[1].trim();
+  u.title = src.match(/^# Unit \d+ · (.+)$/m)[1].replace(/\s*\(.*\)$/, "").trim();
   const row = (label) => (src.match(new RegExp(`\\| \\*\\*${label}\\*\\* \\| (.+?) \\|\\n`)) || [])[1] || "";
   const dur = row("Duration");
   u.days = (dur.match(/~\d+ days/) || [""])[0];
@@ -203,7 +222,7 @@ for (const u of units) {
     const d = doc(l.file);
     l.title = d.title;
     l.short = d.title.replace(/^Lab (\w+)( Tools)?\s*[·:]\s*/, "");
-    l.label = (d.title.match(/^Lab \w+( Tools)?/) || ["Lab"])[0];
+    l.label = (d.title.match(/^Lab \w+( Tools)?/) || [l.tools ? d.title.replace(/\s*\(.*$/, "") : "Lab"])[0];
   }
   if (u.project) {
     const d = doc(u.project.file);
@@ -212,9 +231,16 @@ for (const u of units) {
     u.project.mission = (d.md.match(/> \*\*Your mission\*\*\n>\n> (.+)/) || [, ""])[1];
   }
 }
+for (const p of bigProjects) {
+  const d = doc(p.file);
+  p.title = d.data.title || d.title;
+  p.subtitle = d.data.subtitle || "";
+  p.intro = plain(md(sections(d.md)[0].lines.join("\n"), p.file)).slice(0, 220);
+}
 
 // ---------- Vela labs for this course ----------
 async function velaLabs() {
+  if (!COURSE.velaCourse) return [];
   let json = null;
   for (const p of [resolve(REPO, "..", "vela"), resolve(REPO, "..", "parallax-labs-hq", "vela")]) {
     const f = join(p, "docs", "labs", "labs.json");
@@ -247,9 +273,10 @@ function sidebar(active) {
     `<li><a href="${href}"${href === active ? ' aria-current="page"' : ""}${cls ? ` class="${cls}"` : ""}>${esc(text)}</a></li>`;
   return `<nav class="side" aria-label="Course">
   <p class="side-head">Course</p>
-  <ul>${li("/start/", "Start here")}${li("/calendar/", "Calendar")}${li("/handouts/", "Handouts")}${li("/tools/", "Tools and Vela labs")}</ul>
+  <ul>${li("/start/", "Start here")}${li("/calendar/", "Calendar")}${li("/handouts/", "Handouts")}${li("/tools/", COURSE.tools.title)}</ul>
   ${units.map((u) => `<p class="side-head"><a href="${u.url}"${u.url === active ? ' aria-current="page"' : ""}>Unit ${u.n} · ${esc(u.title)}</a></p>
   <ul>${u.labs.map((l) => li(l.url, `${l.label}${l.tools ? "" : ` · ${l.short}`}`, l.tools ? "sub" : "")).join("")}${u.project ? li(u.project.url, `Project · ${u.project.title.replace(/^S\w+ - /, "")}`) : ""}</ul>`).join("\n  ")}
+  ${bigProjects.length ? `<p class="side-head">Projects</p><ul>${bigProjects.map((p) => li(p.url, p.title)).join("")}</ul>` : ""}
 </nav>`;
 }
 
@@ -274,6 +301,7 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
+  ${COURSE.lean ? `<style>:root{${COURSE.lean}}</style>` : ""}
   <script src="/assets/course.js" defer></script>
 </head>
 <body>
@@ -309,7 +337,7 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
   <footer class="foot">
     <p>Part of the <a href="${COURSE.curriculum}">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
     Source: <a href="https://github.com/${COURSE.repo}">${COURSE.repo}</a> · MIT License.</p>
-    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+    <p class="muted">Parallax Labs · an independent project.${COURSE.footerNote ? ` ${COURSE.footerNote}` : ""}</p>
   </footer>
 </body>
 </html>
@@ -359,19 +387,20 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
   </article>`).join("\n");
   const body = `
   <section class="grid quick">
-    ${card("/start/", "Day 1", "Start here", "Lab rules, AI rules and the lab agreement.", "accent")}
+    ${card("/start/", "Day 1", "Start here", esc(COURSE.startCard), "accent")}
     ${card("/calendar/", "When", "Course calendar", "What we work on each month.")}
-    ${card("/handouts/", "Print", "Handouts", "Troubleshooting log, AI-use log, redaction checklist.")}
-    ${card("/tools/", "Use", "Tools and Vela labs", "RouterOS, WinBox, Raspberry Pi and the Vela SOC labs.")}
+    ${card("/handouts/", "Print", "Handouts", esc(COURSE.handoutsCard))}
+    ${card("/tools/", "Use", COURSE.tools.title, esc(COURSE.tools.card))}
   </section>
   <section id="units">
     <h2>Units</h2>
     <div class="grid units">${unitCards}</div>
   </section>
+  ${bigProjects.length ? `<section><h2>Projects</h2><div class="grid quick">${bigProjects.map((p) => card(p.url, esc(p.subtitle || "Project"), esc(p.title), esc(p.intro), "accent")).join("")}</div></section>` : ""}
   <section class="panel">
-    <div class="panel-bar"><span>AI skills you are scored on</span><span>NET-1 to NET-6</span></div>
+    <div class="panel-bar"><span>AI skills you are scored on</span><span>${netTargets.length ? `${netTargets[0].id} to ${netTargets[netTargets.length - 1].id}` : ""}</span></div>
     <div class="panel-body">
-      <p>Every AI activity has a no-AI path, and you always check AI suggestions before you act on them. These are the six AI skills, with the rubric each one is scored on.</p>
+      <p>Every AI activity has a no-AI path, and you always check AI suggestions before you act on them. These are the AI skills, with the rubric each one is scored on.</p>
       <table><thead><tr><th>Skill</th><th>What you can do</th><th>Rubric</th></tr></thead><tbody>
       ${netTargets.map((t) => `<tr><td><a href="${esc(t.href)}">${t.id}</a></td><td>${esc(t.text)}</td><td><a href="${esc(t.rubric)}">Rubric</a></td></tr>`).join("\n")}
       </tbody></table>
@@ -380,36 +409,36 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
   <section class="panel">
     <div class="panel-bar"><span>About the course</span></div>
     <div class="panel-body"><dl class="facts">
-      <div><dt>Course</dt><dd>${inline(fact("Course"), "README.md")}</dd></div>
-      <div><dt>Grade band</dt><dd>${inline(fact("Grade band"), "README.md")}</dd></div>
-      <div><dt>Length</dt><dd>${inline(fact("Length"), "README.md")}</dd></div>
-      <div><dt>Lab equipment</dt><dd>${inline(fact("Lab equipment"), "README.md")}</dd></div>
+      ${COURSE.facts.map((f) => `<div><dt>${esc(f)}</dt><dd>${inline(fact(f), "README.md")}</dd></div>`).join("\n      ")}
     </dl></div>
   </section>`;
   page({
-    url: "/", title: COURSE.name, eyebrow: "Student site · Digital Technology pathway, course 2",
-    lede: "Everything you need for the course in one place: units, labs, projects, handouts and tools. Build, secure and fix real networks on the isolated lab network.",
+    url: "/", title: COURSE.name, eyebrow: esc(COURSE.eyebrow),
+    lede: esc(COURSE.lede),
     body,
   });
 }
 
-// Start here
+// Start here: course.json "start" lists the sections, each from one repo file.
 {
-  const safety = doc("course-guide/lab-safety-and-setup.md", { keep: ["The lab network", "Rules for students", "Professional norms", "Lab agreement"] });
-  const ai = doc("course-guide/ai-in-this-course.md", { drop: ["What the College Board expects"] });
   usedIds = new Map();
-  const safetyHtml = md(safety.md, "course-guide/lab-safety-and-setup.md", { fresh: false });
-  const aiHtml = md(ai.md, "course-guide/ai-in-this-course.md", { fresh: false });
+  const parts = COURSE.start.map((sec) => {
+    const d = doc(sec.file, { keep: sec.keep, drop: sec.drop });
+    const id = slugify(sec.heading);
+    usedIds.set(id, 1);
+    return { id, heading: sec.heading, html: md(d.md, sec.file, { fresh: false }) };
+  });
   page({
     url: "/start/", title: "Start here", eyebrow: "Week 1",
-    lede: "Read these before your first lab. You sign the lab agreement at the end of this page.",
+    lede: esc(COURSE.startLede),
     body: `<nav class="toc panel"><div class="panel-bar"><span>On this page</span></div><div class="panel-body"><ol>
-      <li><a href="#lab-rules">Lab rules</a></li><li><a href="#ai-rules">AI rules</a></li><li><a href="#lab-agreement">Lab agreement</a></li></ol></div></nav>
-      <article class="prose"><h2 id="lab-rules">Lab rules</h2>${safetyHtml}<h2 id="ai-rules">AI rules</h2>${aiHtml}</article>`,
+      ${parts.map((p) => `<li><a href="#${p.id}">${esc(p.heading)}</a></li>`).join("")}${(COURSE.startToc || []).map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ol></div></nav>
+      <article class="prose">${parts.map((p) => `<h2 id="${p.id}">${esc(p.heading)}</h2>${p.html}`).join("\n")}</article>`,
   });
 }
 
 // Units, labs, projects
+for (const h of [...handouts, ...units.flatMap((u) => u.handouts)]) h.title = doc(h.file).title;
 for (const u of units) {
   const lessons = u.lessons.map((l) => `<details class="lesson">
       <summary><span class="num">${l.num}</span> ${esc(l.title)} <span class="muted small">${esc(l.topic)}${l.days ? ` · ${l.days} days` : ""}</span></summary>
@@ -424,6 +453,7 @@ for (const u of units) {
       ${labCards}
       ${u.project ? card(u.project.url, "Unit project", esc(u.project.title), esc(u.project.mission.replace(/\*\*/g, "")), "accent") : ""}
     </div></section>
+    ${u.handouts.length ? `<section><h2>Handouts</h2><div class="grid quick">${u.handouts.map((h) => card(h.url, "Handout", esc(h.title || ""))).join("")}</div></section>` : ""}
     ${unitVela.length ? `<section><h2>Vela labs</h2><p class="muted">Hands-on labs on the Vela SOC platform. They open in the Parallax Labs guides.</p><div class="grid quick">${unitVela.map(velaCard).join("")}</div></section>` : ""}
     <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p>${lessons}</section>
     ${u.aiMd ? `<section class="prose"><h2>AI in this unit</h2>${md(u.aiMd, `units/${u.dir}/README.md`)}</section>` : ""}
@@ -454,21 +484,40 @@ for (const u of units) {
   }
 }
 
-// Handouts
+// Handouts (course-wide and per unit)
 {
-  for (const h of handouts) {
+  const render = (h, back) => {
     const d = doc(h.file);
-    h.title = d.title;
     h.intro = plain(md(sections(d.md)[0].lines.join("\n"), h.file)).slice(0, 180);
     page({
-      url: h.url, title: d.title, eyebrow: `<a href="/handouts/">Handouts</a>`,
+      url: h.url, title: d.title, eyebrow: back,
       body: `<p class="no-print"><button class="button" type="button" data-print>Print this handout</button></p><article class="prose handout">${md(d.md, h.file)}</article>`,
     });
-  }
+  };
+  for (const h of handouts) render(h, `<a href="/handouts/">Handouts</a>`);
+  for (const u of units) for (const h of u.handouts) render(h, `<a href="${u.url}">Unit ${u.n}</a> · <a href="/handouts/">Handouts</a>`);
+  const groups = [
+    handouts.length ? `<h2>All year</h2><div class="grid quick">${handouts.map((h) => card(h.url, "Handout", esc(h.title), esc(h.intro))).join("")}</div>` : "",
+    ...units.filter((u) => u.handouts.length).map((u) => `<h2>Unit ${u.n} · ${esc(u.title)}</h2><div class="grid quick">${u.handouts.map((h) => card(h.url, "Handout", esc(h.title), esc(h.intro))).join("")}</div>`),
+  ];
   page({
-    url: "/handouts/", title: "Handouts", eyebrow: "Course-wide",
-    lede: "You use these all year. Print them, or fill them in on your device.",
-    body: `<div class="grid quick">${handouts.map((h) => card(h.url, "Handout", esc(h.title), esc(h.intro))).join("")}</div>`,
+    url: "/handouts/", title: "Handouts", eyebrow: "Print or fill in",
+    lede: "Print them, or fill them in on your device.",
+    body: groups.join("\n"),
+  });
+}
+
+// Cross-unit projects
+for (const p of bigProjects) {
+  const d = doc(p.file);
+  const stats = (d.data.stats || []).map((x) => x.split("|").map((y) => y.trim()));
+  page({
+    url: p.url, title: p.title, eyebrow: esc(p.subtitle || "Project"),
+    body: `<div class="project-head">
+      ${stats.length ? `<ul class="stats">${stats.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
+      ${p.pdf ? `<a class="button" href="${p.pdf}" download>Download the printable guide (PDF)</a>` : ""}
+    </div>
+    <article class="prose">${md(d.md, p.file)}</article>`,
   });
 }
 
@@ -484,27 +533,22 @@ for (const u of units) {
 
 // Tools
 {
-  const eq = doc("course-guide/lab-safety-and-setup.md", { keep: ["Equipment"] });
+  const T = COURSE.tools;
+  const eq = T.equipment ? doc(T.equipment.file, { keep: T.equipment.keep }) : null;
   const velaHtml = vela.length
     ? units.map((u) => { const ls = vela.filter((l) => l.unit === u.n); return ls.length ? `<h3>Unit ${u.n} · ${esc(u.title)}</h3><div class="grid quick">${ls.map(velaCard).join("")}</div>` : ""; }).join("") +
       (vela.some((l) => !l.unit) ? `<div class="grid quick">${vela.filter((l) => !l.unit).map(velaCard).join("")}</div>` : "")
-    : `<p class="muted">Vela labs for this course will be listed here as they are published.</p>`;
-  const links = [
-    ["WinBox (configure MikroTik devices from Windows)", "https://mikrotik.com/download/winbox", "How to install WinBox", "https://help.mikrotik.com/docs/spaces/RKB/pages/6488069/How+to+install+WinBox"],
-    ["RouterOS documentation", "https://help.mikrotik.com/docs/", "", ""],
-    ["RouterOS in a virtual machine (Cloud Hosted Router, CHR)", "https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR", "All MikroTik downloads", "https://mikrotik.com/download"],
-    ["Raspberry Pi documentation", "https://www.raspberrypi.com/documentation/", "Raspberry Pi Imager", "https://www.raspberrypi.com/software/"],
-    ["Wireshark (open packet captures from the lab)", "https://www.wireshark.org/download.html", "User guide", "https://www.wireshark.org/docs/"],
-    ["AP Networking at the College Board", "https://apcentral.collegeboard.org/courses/ap-networking/about", "", ""],
-  ];
+    : "";
+  const table = (rows) => `<table><thead><tr><th>Tool</th><th>Download or docs</th><th>Also</th></tr></thead><tbody>
+      ${rows.map(([t, u, t2, u2]) => `<tr><td>${esc(t)}</td><td><a href="${u}" rel="noopener">${esc((new URL(u).host + new URL(u).pathname.replace(/\/$/, "")).slice(0, 48))}</a></td><td>${t2 ? `<a href="${u2}" rel="noopener">${esc(t2)}</a>` : ""}</td></tr>`).join("\n")}
+      </tbody></table>`;
   page({
-    url: "/tools/", title: "Tools and Vela labs", eyebrow: "Equipment and software",
-    lede: "What you work with in the lab, with official links only. Install software only on devices your teacher approves.",
-    body: `<section><h2>Vela labs</h2><p><a href="https://parallax-labs.org/#vela">Vela</a> is the Parallax Labs SOC platform: you watch, detect and explain traffic on the lab network.</p>${velaHtml}</section>
-      <section class="prose">${md(eq.md, "course-guide/lab-safety-and-setup.md")}</section>
-      <section><h2>Official links</h2><table><thead><tr><th>Tool</th><th>Download or docs</th><th>Also</th></tr></thead><tbody>
-      ${links.map(([t, u, t2, u2]) => `<tr><td>${esc(t)}</td><td><a href="${u}" rel="noopener">${esc(new URL(u).host + new URL(u).pathname.replace(/\/$/, "")).slice(0, 48)}</a></td><td>${t2 ? `<a href="${u2}" rel="noopener">${esc(t2)}</a>` : ""}</td></tr>`).join("\n")}
-      </tbody></table></section>`,
+    url: "/tools/", title: T.title, eyebrow: "Equipment and software",
+    lede: esc(T.lede),
+    body: `${velaHtml ? `<section><h2>Vela labs</h2><p><a href="https://parallax-labs.org/#vela">Vela</a> is the Parallax Labs SOC platform: you watch, detect and explain traffic on the lab network. Labs open in the Parallax Labs guides.</p>${velaHtml}</section>` : ""}
+      ${eq ? `<section class="prose">${md(eq.md, T.equipment.file)}</section>` : ""}
+      <section><h2>Official links</h2>${table(T.links)}</section>
+      ${T.practice ? `<section><h2>Practice outside class</h2>${table(T.practice)}</section>` : ""}`,
   });
 }
 
