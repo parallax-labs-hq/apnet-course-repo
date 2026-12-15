@@ -41,12 +41,18 @@ const routes = new Map(); // "units/01-my-connections/README.md" -> "/unit-1/"
 const files = new Map(); // repo path of a copied file (pdf) -> site URL
 
 const usedLabIds = new Set();
-const unitDirs = readdirSync(join(REPO, "units")).filter((d) => /^\d\d-/.test(d)).sort();
+// Which folders hold this year's units, cross-unit projects and calendar (course.json
+// "unitsDir", "projectsDir" or "projects" (a list of folders), "pacing"), so a course
+// can switch framework tracks by changing course.json only.
+const UNITS = COURSE.unitsDir || "units";
+const PROJECTS = COURSE.projectsDir || "projects";
+const PACING = COURSE.pacing || "course-guide/pacing.md";
+const unitDirs = readdirSync(join(REPO, UNITS)).filter((d) => /^\d\d-/.test(d)).sort();
 const units = unitDirs.map((dir) => {
   const n = String(Number(dir.slice(0, 2)));
   const base = `/unit-${n}/`;
-  routes.set(`units/${dir}/README.md`, base);
-  const labsDir = `units/${dir}/labs`;
+  routes.set(`${UNITS}/${dir}/README.md`, base);
+  const labsDir = `${UNITS}/${dir}/labs`;
   const labs = exists(labsDir)
     ? readdirSync(join(REPO, labsDir)).filter((f) => f.endsWith(".md")).sort().map((f) => {
         // lab-03b-set-the-threshold.md -> lab-3b; support files (…-tool(s).md, …-module.md) -> lab-3b-tool.
@@ -59,19 +65,21 @@ const units = unitDirs.map((dir) => {
         return { file: `${labsDir}/${f}`, url, tools: support };
       })
     : [];
-  const projDir = `units/${dir}/projects`;
-  const project = exists(projDir)
-    ? readdirSync(join(REPO, projDir)).filter((f) => f.endsWith("-student.md")).map((f) => {
-        const url = `${base}project/`;
+  const projDir = `${UNITS}/${dir}/projects`;
+  // Every *-student.md is a unit project. One project keeps /unit-N/project/; with several,
+  // each gets /unit-N/<file name without a "p1-" style prefix and "-student">/.
+  const projFiles = exists(projDir) ? readdirSync(join(REPO, projDir)).filter((f) => f.endsWith("-student.md")).sort() : [];
+  const projects = projFiles.map((f) => {
+        const url = projFiles.length > 1 ? `${base}${f.replace(/-student\.md$/, "").replace(/^p?\d+[a-z]?-/, "")}/` : `${base}project/`;
         routes.set(`${projDir}/${f}`, url);
         const pdf = f.replace(/\.md$/, ".pdf");
         if (exists(`${projDir}/${pdf}`)) files.set(`${projDir}/${pdf}`, `${url}${pdf}`);
         // The teacher version of the scenario points students to the same page.
         for (const t of readdirSync(join(REPO, projDir))) if (/^scenario-.*\.md$/.test(t)) routes.set(`${projDir}/${t}`, url);
         return { file: `${projDir}/${f}`, url, pdf: exists(`${projDir}/${pdf}`) ? `${url}${pdf}` : null };
-      })[0]
-    : null;
-  const hDir = `units/${dir}/handouts`;
+      });
+  const project = projects[0] || null;
+  const hDir = `${UNITS}/${dir}/handouts`;
   const unitHandouts = exists(hDir)
     ? readdirSync(join(REPO, hDir)).filter((f) => f.endsWith(".md")).sort().map((f) => {
         const url = `${base}handouts/${f.replace(/\.md$/, "")}/`;
@@ -79,32 +87,41 @@ const units = unitDirs.map((dir) => {
         return { file: `${hDir}/${f}`, url, unit: n };
       })
     : [];
-  return { dir, n, url: base, labs, project, handouts: unitHandouts };
+  return { dir, n, url: base, labs, project, projects, handouts: unitHandouts };
 });
 
 // Cross-unit projects: projects/<name>/student-guide.md (+ .pdf)
-const bigProjects = exists("projects")
-  ? readdirSync(join(REPO, "projects")).filter((d) => exists(`projects/${d}/student-guide.md`)).sort().map((d) => {
+const projectFolders = COURSE.projects
+  ? COURSE.projects.filter((dir) => exists(`${dir}/student-guide.md`))
+  : exists(PROJECTS) ? readdirSync(join(REPO, PROJECTS)).sort().map((d) => `${PROJECTS}/${d}`).filter((dir) => exists(`${dir}/student-guide.md`)) : [];
+const bigProjects = projectFolders.map((dir) => {
+      const d = posix.basename(dir);
       const url = `/projects/${d}/`;
-      routes.set(`projects/${d}/student-guide.md`, url);
-      routes.set(`projects/${d}/README.md`, url);
-      const pdf = `projects/${d}/student-guide.pdf`;
+      routes.set(`${dir}/student-guide.md`, url);
+      routes.set(`${dir}/README.md`, url);
+      const pdf = `${dir}/student-guide.pdf`;
       if (exists(pdf)) files.set(pdf, `${url}${d}.pdf`);
       // Other student files in the project folder (e.g. test-log.md) become pages under it.
-      for (const f of readdirSync(join(REPO, "projects", d)).filter((f) => f.endsWith(".md") && !/^(README|student-guide)\.md$/.test(f) && !/teacher/i.test(f)))
-        routes.set(`projects/${d}/${f}`, `${url}${f.replace(/\.md$/, "")}/`);
-      return { file: `projects/${d}/student-guide.md`, url, pdf: exists(pdf) ? `${url}${d}.pdf` : null };
-    })
-  : [];
+      for (const f of readdirSync(join(REPO, dir)).filter((f) => f.endsWith(".md") && !/^(README|student-guide)\.md$/.test(f) && !/teacher/i.test(f)))
+        routes.set(`${dir}/${f}`, `${url}${f.replace(/\.md$/, "")}/`);
+      return { file: `${dir}/student-guide.md`, url, pdf: exists(pdf) ? `${url}${d}.pdf` : null };
+    });
 
 const handouts = (exists("handouts") ? readdirSync(join(REPO, "handouts")) : []).filter((f) => f.endsWith(".md")).sort().map((f) => {
   const url = `/handouts/${f.replace(/\.md$/, "")}/`;
   routes.set(`handouts/${f}`, url);
   return { file: `handouts/${f}`, url };
 });
+// Extra all-year handouts kept elsewhere in the repo (course.json "handouts": [repo paths]).
+for (const file of COURSE.handouts || []) {
+  if (!exists(file) || routes.has(file)) continue;
+  const url = `/handouts/${posix.basename(file, ".md")}/`;
+  routes.set(file, url);
+  handouts.push({ file, url });
+}
 routes.set("README.md", "/");
 for (const s of COURSE.start) routes.set(s.file, "/start/");
-routes.set("course-guide/pacing.md", "/calendar/");
+routes.set(PACING, "/calendar/");
 // AP Exam page (course.json "apExam": { file, card }): dates, College Board links, exam tips.
 if (COURSE.apExam) routes.set(COURSE.apExam.file, "/ap-exam/");
 
@@ -211,7 +228,7 @@ const netTargets = [...readme.matchAll(/^\| \[([A-Z]+-\d)\]\(([^)]+)\) \| (.+?) 
 
 // ---------- unit details ----------
 for (const u of units) {
-  const rel = `units/${u.dir}/README.md`;
+  const rel = `${UNITS}/${u.dir}/README.md`;
   const src = read(rel);
   u.title = src.match(/^# Unit \d+ · (.+)$/m)[1].replace(/\s*\(.*\)$/, "").trim();
   const row = (label) => (src.match(new RegExp(`\\| \\*\\*${label}\\*\\* \\| (.+?) \\|\\n`)) || [])[1] || "";
@@ -221,7 +238,7 @@ for (const u of units) {
   u.objectives = row("Learning objectives").split(/<br>\s*•\s*/).slice(1).map((s) => s.trim());
   u.forStudents = (src.match(/^- \*\*Students:\*\* (.+)$/m) || [, ""])[1].replace(/^./, (c) => c.toUpperCase());
   u.lessons = [...src.matchAll(/^\| (\d+\.\d+) \| \[([^\]]+)\]\(([^)]+)\) \| ([^|]*) \|[^|]*\|[^|]*\| (\d+) \|$/gm)].map((m) => {
-    const file = posix.join(`units/${u.dir}`, m[3]);
+    const file = posix.join(`${UNITS}/${u.dir}`, m[3]);
     const lsrc = exists(file) ? read(file) : "";
     const obj = lsrc.match(/## Objectives\n([\s\S]*?)(?=\n## )/);
     return { num: m[1], title: m[2], topic: m[4].trim(), days: m[5], file, objectives: obj ? obj[1].trim() : "" };
@@ -236,11 +253,11 @@ for (const u of units) {
     l.short = d.title.replace(/^Lab (\w+)( Tools)?\s*[·:]\s*/, "");
     l.label = (d.title.match(/^Lab \w+( Tools)?/) || [l.tools ? d.title.replace(/\s*\(.*$/, "") : "Lab"])[0];
   }
-  if (u.project) {
-    const d = doc(u.project.file);
-    u.project.title = d.data.title || d.title;
-    u.project.subtitle = d.data.subtitle || "";
-    u.project.mission = (d.md.match(/> \*\*Your mission\*\*\n>\n> (.+)/) || [, ""])[1];
+  for (const p of u.projects) {
+    const d = doc(p.file);
+    p.title = d.data.title || d.title;
+    p.subtitle = d.data.subtitle || "";
+    p.mission = (d.md.match(/> \*\*Your mission\*\*\n>\n> (.+)/) || [, ""])[1];
   }
 }
 for (const p of bigProjects) {
@@ -300,7 +317,7 @@ function sidebar(active) {
   <p class="side-head">Course</p>
   <ul>${li("/start/", "Start here")}${li("/calendar/", "Calendar")}${li("/handouts/", "Handouts")}${li("/tools/", COURSE.tools.title)}${COURSE.apExam ? li("/ap-exam/", "AP Exam") : ""}</ul>
   ${units.map((u) => `<p class="side-head"><a href="${u.url}"${u.url === active ? ' aria-current="page"' : ""}>Unit ${u.n} · ${esc(u.title)}</a></p>
-  <ul>${u.labs.map((l) => li(l.url, `${l.label}${l.tools ? "" : ` · ${l.short}`}`, l.tools ? "sub" : "")).join("")}${u.project ? li(u.project.url, `Project · ${u.project.title.replace(/^S\w+ - /, "")}`) : ""}</ul>`).join("\n  ")}
+  <ul>${u.labs.map((l) => li(l.url, `${l.label}${l.tools ? "" : ` · ${l.short}`}`, l.tools ? "sub" : "")).join("")}${u.projects.map((p) => li(p.url, `Project · ${p.title.replace(/^S\w+ - /, "")}`)).join("")}</ul>`).join("\n  ")}
   ${bigProjects.length ? `<p class="side-head">Projects</p><ul>${bigProjects.map((p) => li(p.url, p.title)).join("")}</ul>` : ""}
 </nav>`;
 }
@@ -487,7 +504,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
       <ul class="chips">
         ${u.labs.filter((l) => !l.tools).map((l) => `<li><a href="${l.url}">${esc(l.label)}</a></li>`).join("")}
         ${vela.filter((l) => l.unit === u.n).length ? `<li><a href="${u.url}">${vela.filter((l) => l.unit === u.n).length} Vela labs</a></li>` : ""}
-        ${u.project ? `<li><a class="chip-project" href="${u.project.url}">Project ${esc(u.project.title.split(" - ")[0])}</a></li>` : ""}
+        ${u.projects.length > 1 ? `<li><a class="chip-project" href="${u.url}#projects">${u.projects.length} projects</a></li>` : u.project ? `<li><a class="chip-project" href="${u.project.url}">Project ${esc(u.project.title.split(" - ")[0])}</a></li>` : ""}
       </ul>
     </div>
   </article>`;
@@ -558,16 +575,16 @@ for (const u of units) {
   const unitVela = vela.filter((l) => l.unit === u.n);
   const body = `
     <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
-      ${u.objectives.map((o) => `<li>${inline(o, `units/${u.dir}/README.md`)}</li>`).join("")}</ul></div></section>
-    <section><h2>Labs and project</h2><div class="grid quick">
+      ${u.objectives.map((o) => `<li>${inline(o, `${UNITS}/${u.dir}/README.md`)}</li>`).join("")}</ul></div></section>
+    ${labCards || u.projects.length ? `<section id="projects"><h2>${u.labs.length ? "Labs and project" : "Project"}${u.projects.length > 1 ? "s" : ""}</h2><div class="grid quick">
       ${labCards}
-      ${u.project ? card(u.project.url, "Unit project", esc(u.project.title), esc(u.project.mission.replace(/\*\*/g, "")), "accent") : ""}
-    </div></section>
+      ${u.projects.map((p, i) => card(p.url, u.projects.length > 1 ? `Project ${u.n}.${(posix.basename(p.file).match(/^p(\d+)/) || [, i + 1])[1]}` : "Unit project", esc(p.title), esc(p.mission.replace(/\*\*/g, "")), "accent")).join("")}
+    </div></section>` : ""}
     ${u.handouts.length ? `<section><h2>Handouts</h2><div class="grid quick">${u.handouts.map((h) => card(h.url, "Handout", esc(h.title || ""))).join("")}</div></section>` : ""}
     ${unitVela.length ? `<section><h2>Vela labs</h2><p class="muted">Hands-on labs on the Vela SOC platform. They open in the Parallax Labs guides.</p><div class="grid quick">${unitVela.map(velaCard).join("")}</div></section>` : ""}
-    <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p>${lessons}</section>
-    ${u.aiMd ? `<section class="prose"><h2>AI in this unit</h2>${md(u.aiMd, `units/${u.dir}/README.md`)}</section>` : ""}
-    ${u.assessMd ? `<section class="prose"><h2>How this unit is assessed</h2>${md(u.assessMd, `units/${u.dir}/README.md`)}</section>` : ""}`;
+    ${u.lessons.length ? `<section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p>${lessons}</section>` : ""}
+    ${u.aiMd ? `<section class="prose"><h2>AI in this unit</h2>${md(u.aiMd, `${UNITS}/${u.dir}/README.md`)}</section>` : ""}
+    ${u.assessMd ? `<section class="prose"><h2>How this unit is assessed</h2>${md(u.assessMd, `${UNITS}/${u.dir}/README.md`)}</section>` : ""}`;
   page({
     url: u.url, title: u.title, eyebrow: `Unit ${u.n} · ${esc(u.months)}${u.days ? ` · ${u.days}` : ""}`,
     banner: art(`unit-${u.n}`) || art("hero"),
@@ -581,16 +598,16 @@ for (const u of units) {
       body: `<article class="prose">${md(d.md, l.file)}</article>`,
     });
   }
-  if (u.project) {
-    const d = doc(u.project.file);
+  for (const p of u.projects) {
+    const d = doc(p.file);
     const stats = (d.data.stats || []).map((s) => s.split("|").map((x) => x.trim()));
     page({
-      url: u.project.url, title: d.data.title || d.title, eyebrow: `<a href="${u.url}">Unit ${u.n}</a> · ${esc(d.data.subtitle || "Unit project")}`,
+      url: p.url, title: d.data.title || d.title, eyebrow: `<a href="${u.url}">Unit ${u.n}</a> · ${esc(d.data.subtitle || "Unit project")}`,
       body: `<div class="project-head">
         ${stats.length ? `<ul class="stats">${stats.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
-        ${u.project.pdf ? `<a class="button" href="${u.project.pdf}" download>Download the printable brief (PDF)</a>` : ""}
+        ${p.pdf ? `<a class="button" href="${p.pdf}" download>Download the printable brief (PDF)</a>` : ""}
       </div>
-      <article class="prose">${md(d.md, u.project.file)}</article>`,
+      <article class="prose">${md(d.md, p.file)}</article>`,
     });
   }
 }
@@ -638,11 +655,11 @@ for (const p of bigProjects) {
 
 // Calendar
 {
-  const d = doc("course-guide/pacing.md", { drop: ["Weekly rhythm", "Key dates"] });
+  const d = doc(PACING, { drop: ["Weekly rhythm", "Key dates"] });
   page({
-    url: "/calendar/", title: "Course calendar", eyebrow: "2027–28",
+    url: "/calendar/", title: "Course calendar", eyebrow: esc(COURSE.calendarEyebrow || "2027–28"),
     lede: "The year at a glance. Days are estimates; your class calendar has the exact dates.",
-    body: `<article class="prose">${md(d.md.replace(/^Built around[^\n]*\n/m, ""), "course-guide/pacing.md")}</article>`,
+    body: `<article class="prose">${md(d.md.replace(/^Built around[^\n]*\n/m, ""), PACING)}</article>`,
   });
 }
 
