@@ -1,4 +1,4 @@
-// Builds the AP Networking student site (https://ap-networking.parallax-labs.org)
+// Builds a course student site (e.g. https://ap-networking.parallax-labs.org)
 // from the Markdown in this repo. Output goes to ../site/, which Spacefast publishes.
 //
 // Usage (from this folder):  npm install   then   npm run build
@@ -85,6 +85,9 @@ const bigProjects = exists("projects")
       routes.set(`projects/${d}/README.md`, url);
       const pdf = `projects/${d}/student-guide.pdf`;
       if (exists(pdf)) files.set(pdf, `${url}${d}.pdf`);
+      // Other student files in the project folder (e.g. test-log.md) become pages under it.
+      for (const f of readdirSync(join(REPO, "projects", d)).filter((f) => f.endsWith(".md") && !/^(README|student-guide)\.md$/.test(f) && !/teacher/i.test(f)))
+        routes.set(`projects/${d}/${f}`, `${url}${f.replace(/\.md$/, "")}/`);
       return { file: `projects/${d}/student-guide.md`, url, pdf: exists(pdf) ? `${url}${d}.pdf` : null };
     })
   : [];
@@ -101,8 +104,9 @@ routes.set("course-guide/pacing.md", "/calendar/");
 // ---------- link rewriting ----------
 function resolveHref(href, from) {
   if (!href) return href;
-  href = href.replace(/^https:\/\/ai-ed\.omegabluecs\.com\//, COURSE.aiEd);
-  const gh = href.match(/^https:\/\/github\.com\/(?:k0b41t|parallax-labs-hq)\/apnet-course-repo\/blob\/main\/(.+)$/);
+  href = href.replace(/^https:\/\/ai-ed\.omegabluecs\.com(\/|$)/, COURSE.aiEd);
+  const repoName = COURSE.repo.split("/")[1];
+  const gh = href.match(new RegExp(`^https://(?:github\\.com/(?:k0b41t|parallax-labs-hq)/${repoName}/blob/main|raw\\.githubusercontent\\.com/(?:k0b41t|parallax-labs-hq)/${repoName}/main)/(.+)$`));
   if (gh) return siteUrlFor(gh[1].split("#")[0], gh[1].split("#")[1]);
   href = href.replace(/^https:\/\/github\.com\/k0b41t\//, "https://github.com/parallax-labs-hq/");
   if (/^[a-z]+:|^#|^\//i.test(href)) return href;
@@ -144,7 +148,7 @@ marked.use({
       return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${html}</h${depth}>\n`;
     },
     link({ href, title, tokens }) {
-      const text = this.parser.parseInline(tokens);
+      const text = this.parser.parseInline(tokens).replace(/^ai-ed\.omegabluecs\.com\/?$/, "parallax-labs.org/ai-edu");
       const ext = /^https?:/.test(href) && !href.startsWith(COURSE.host);
       return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}${ext ? ' rel="noopener"' : ""}>${text}</a>`;
     },
@@ -207,7 +211,7 @@ for (const u of units) {
   u.days = (dur.match(/~\d+ days/) || [""])[0];
   u.months = (dur.match(/\),\s*(.+)$/) || [, ""])[1];
   u.objectives = row("Learning objectives").split(/<br>\s*•\s*/).slice(1).map((s) => s.trim());
-  u.forStudents = (src.match(/^- \*\*Students:\*\* (.+)$/m) || [, ""])[1];
+  u.forStudents = (src.match(/^- \*\*Students:\*\* (.+)$/m) || [, ""])[1].replace(/^./, (c) => c.toUpperCase());
   u.lessons = [...src.matchAll(/^\| (\d+\.\d+) \| \[([^\]]+)\]\(([^)]+)\) \| ([^|]*) \|[^|]*\|[^|]*\| (\d+) \|$/gm)].map((m) => {
     const file = posix.join(`units/${u.dir}`, m[3]);
     const lsrc = exists(file) ? read(file) : "";
@@ -235,7 +239,8 @@ for (const p of bigProjects) {
   const d = doc(p.file);
   p.title = d.data.title || d.title;
   p.subtitle = d.data.subtitle || "";
-  p.intro = plain(md(sections(d.md)[0].lines.join("\n"), p.file)).slice(0, 220);
+  const mission = (d.md.match(/> \*\*Your mission\*\*\n>\n> (.+)/) || [, ""])[1].replace(/\*\*/g, "");
+  p.intro = mission || plain(md(sections(d.md)[0].lines.join("\n"), p.file)).slice(0, 220);
 }
 
 // ---------- Vela labs for this course ----------
@@ -356,10 +361,6 @@ mkdirSync(join(OUT, "assets", "fonts"), { recursive: true });
 for (const f of readdirSync(join(SRC, "assets"), { recursive: true })) {
   const from = join(SRC, "assets", f);
   if (/\.(css|js|svg|woff2|txt)$/.test(f)) copyFileSync(from, join(OUT, "assets", f));
-}
-for (const [rel, url] of files) {
-  mkdirSync(join(OUT, posix.dirname(url)), { recursive: true });
-  copyFileSync(join(REPO, rel), join(OUT, url));
 }
 
 const vela = await velaLabs();
@@ -509,6 +510,10 @@ for (const u of units) {
 
 // Cross-unit projects
 for (const p of bigProjects) {
+  for (const [rel, url] of routes) if (rel.startsWith(p.file.replace(/student-guide\.md$/, "")) && url !== p.url) {
+    const d = doc(rel);
+    page({ url, title: d.title, eyebrow: `<a href="${p.url}">${esc(p.title)}</a>`, body: `<p class="no-print"><button class="button" type="button" data-print>Print this page</button></p><article class="prose handout">${md(d.md, rel)}</article>` });
+  }
   const d = doc(p.file);
   const stats = (d.data.stats || []).map((x) => x.split("|").map((y) => y.trim()));
   page({
@@ -523,7 +528,7 @@ for (const p of bigProjects) {
 
 // Calendar
 {
-  const d = doc("course-guide/pacing.md", { drop: ["Weekly rhythm"] });
+  const d = doc("course-guide/pacing.md", { drop: ["Weekly rhythm", "Key dates"] });
   page({
     url: "/calendar/", title: "Course calendar", eyebrow: "2027–28",
     lede: "The year at a glance. Days are estimates; your class calendar has the exact dates.",
@@ -559,6 +564,11 @@ for (const p of bigProjects) {
   rmSync(join(OUT, "404-page"), { recursive: true });
 }
 
+// Copy PDFs, images and other files the pages link to (collected while rendering).
+for (const [rel, url] of files) {
+  mkdirSync(join(OUT, posix.dirname(url)), { recursive: true });
+  copyFileSync(join(REPO, rel), join(OUT, url));
+}
 writeFileSync(join(OUT, "assets", "search.json"), JSON.stringify(searchIndex));
 writeFileSync(join(OUT, "robots.txt"), "User-agent: *\nDisallow: /\n");
 console.log(`Built ${searchIndex.length} pages into site/ (${vela.length} Vela labs).`);

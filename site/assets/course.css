@@ -137,7 +137,7 @@ h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); }
 th { font: 600 0.78rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--screen-2); }
-thead th:empty { display: none; }
+thead:not(:has(th:not(:empty))) { display: none; }
 .prose li { margin-bottom: 0.3rem; }
 .prose input[type="checkbox"] { accent-color: var(--cyan); margin-right: 0.4rem; }
 .toc ol { margin: 0; padding-left: 1.2rem; }
