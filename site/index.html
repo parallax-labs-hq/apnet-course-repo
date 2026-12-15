@@ -36,6 +36,7 @@
         <li><a href="/tools/">Tools</a></li>
         <li><a href="/ap-exam/">AP Exam</a></li>
       </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
       <div class="search" role="search">
         <label class="sr-only" for="q">Search the course</label>
         <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
@@ -43,6 +44,59 @@
       </div>
     </div>
   </header>
+  <section class="hero">
+    <div class="hero-art" style="background-image:url('/assets/art/hero.webp')" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Student site · Digital Technology pathway, course 2</p>
+        <h1>AP <span class="lean-text">Networking</span></h1>
+        <p class="lede">Everything you need for the course in one place: units, labs, projects, handouts and tools. Build, secure and fix real networks on the isolated lab network.</p>
+        <p class="actions">
+          <a class="button" href="/start/">Start here</a>
+          <a class="button button-ghost" href="#units">See the units</a>
+        </p>
+      </div>
+      <div class="panel console">
+        <div class="panel-bar"><span>Course monitor</span><span class="live-tag"><span class="live-dot"></span>School year</span></div>
+        <div class="panel-body">
+          <ol class="jobs">
+      <li class="job" data-from="0" data-to="1">
+        <span class="job-id">U1</span>
+        <a class="job-name" href="/unit-1/">Managing My Connections</a>
+        <span class="job-when">August–September</span>
+        <span class="job-state" data-state>Queued</span>
+      </li>
+      <li class="job" data-from="2" data-to="4">
+        <span class="job-id">U2</span>
+        <a class="job-name" href="/unit-2/">Managing My Shared Connections</a>
+        <span class="job-when">October–December</span>
+        <span class="job-state" data-state>Queued</span>
+      </li>
+      <li class="job" data-from="5" data-to="7">
+        <span class="job-id">U3</span>
+        <a class="job-name" href="/unit-3/">Managing Many Connections</a>
+        <span class="job-when">January–March</span>
+        <span class="job-state" data-state>Queued</span>
+      </li>
+      <li class="job" data-from="7" data-to="8">
+        <span class="job-id">U4</span>
+        <a class="job-name" href="/unit-4/">Managing Our Global Connections</a>
+        <span class="job-when">March–April</span>
+        <span class="job-state" data-state>Queued</span>
+      </li>
+          </ol>
+          <div class="console-foot"><span data-console-note>Units run in order through the year.</span><span class="spark" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </div>
+    <ul class="stat-row">
+      <li class="panel stat"><span class="stat-label">Units</span><b class="stat-value">4</b><span class="stat-note">Full year, about 175 instructional days</span></li>
+      <li class="panel stat"><span class="stat-label">Labs</span><b class="stat-value">5</b><span class="stat-note">hands-on, in class</span></li>
+      <li class="panel stat"><span class="stat-label">Vela labs</span><b class="stat-value">12</b><span class="stat-note">on the SOC platform</span></li>
+      <li class="panel stat"><span class="stat-label">Projects</span><b class="stat-value">4</b><span class="stat-note">team scenarios</span></li>
+    </ul>
+  </section>
   <div class="layout">
     <nav class="side" aria-label="Course">
   <p class="side-head">Course</p>
@@ -58,11 +112,7 @@
   
 </nav>
     <main id="main">
-      <header class="page-head">
-        <p class="eyebrow">Student site · Digital Technology pathway, course 2</p>
-        <h1>AP Networking</h1>
-        <p class="lede">Everything you need for the course in one place: units, labs, projects, handouts and tools. Build, secure and fix real networks on the isolated lab network.</p>
-      </header>
+      
       
   <section class="grid quick">
     <a class="panel card accent" href="/start/"><span class="panel-bar">Day 1</span><span class="card-body"><b>Start here</b><span>Lab rules, AI rules and the lab agreement.</span></span></a>
@@ -72,8 +122,9 @@
     <a class="panel card " href="/ap-exam/"><span class="panel-bar">May</span><span class="card-body"><b>AP Exam</b><span>Pilot exam dates, the 2028 national exam, College Board links and how to get ready.</span></span></a>
   </section>
   <section id="units">
-    <h2>Units</h2>
-    <div class="grid units"><article class="panel unit">
+    <div class="section-head"><p class="eyebrow">The year</p><h2>Units</h2></div>
+    <div class="grid units"><article class="panel unit reveal">
+    <a class="unit-art unit-art-blank" href="/unit-1/" tabindex="-1" aria-hidden="true"><span>1</span></a>
     <div class="panel-bar"><span>Unit 1</span><span>August–September · ~30 days</span></div>
     <div class="panel-body">
       <h3><a href="/unit-1/">Managing My Connections</a></h3>
@@ -85,7 +136,8 @@
       </ul>
     </div>
   </article>
-<article class="panel unit">
+<article class="panel unit reveal">
+    <a class="unit-art unit-art-blank" href="/unit-2/" tabindex="-1" aria-hidden="true"><span>2</span></a>
     <div class="panel-bar"><span>Unit 2</span><span>October–December · ~45 days</span></div>
     <div class="panel-body">
       <h3><a href="/unit-2/">Managing My Shared Connections</a></h3>
@@ -97,7 +149,8 @@
       </ul>
     </div>
   </article>
-<article class="panel unit">
+<article class="panel unit reveal">
+    <a class="unit-art unit-art-blank" href="/unit-3/" tabindex="-1" aria-hidden="true"><span>3</span></a>
     <div class="panel-bar"><span>Unit 3</span><span>January–March · ~50 days</span></div>
     <div class="panel-body">
       <h3><a href="/unit-3/">Managing Many Connections</a></h3>
@@ -109,7 +162,8 @@
       </ul>
     </div>
   </article>
-<article class="panel unit">
+<article class="panel unit reveal">
+    <a class="unit-art unit-art-blank" href="/unit-4/" tabindex="-1" aria-hidden="true"><span>4</span></a>
     <div class="panel-bar"><span>Unit 4</span><span>March–April · ~40 days</span></div>
     <div class="panel-body">
       <h3><a href="/unit-4/">Managing Our Global Connections</a></h3>
@@ -123,7 +177,7 @@
   </article></div>
   </section>
   
-  <section class="panel">
+  <section class="panel reveal">
     <div class="panel-bar"><span>AI skills you are scored on</span><span>NET-1 to NET-6</span></div>
     <div class="panel-body">
       <p>Every AI activity has a no-AI path, and you always check AI suggestions before you act on them. These are the AI skills, with the rubric each one is scored on.</p>
@@ -137,7 +191,7 @@
       </tbody></table>
     </div>
   </section>
-  <section class="panel">
+  <section class="panel reveal">
     <div class="panel-bar"><span>About the course</span></div>
     <div class="panel-body"><dl class="facts">
       <div><dt>Course</dt><dd>AP Networking (College Board, AP Career Kickstart). Final pilot in 2026–27; national launch in 2027–28</dd></div>

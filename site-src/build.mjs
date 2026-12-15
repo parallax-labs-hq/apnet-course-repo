@@ -270,6 +270,17 @@ async function velaLabs() {
   return (json?.labs || []).filter((l) => l.course === COURSE.velaCourse);
 }
 
+// ---------- art ----------
+// Course art lives in site-src/assets/art/: hero.webp (21:9) and unit-N.webp (16:9).
+// A missing unit picture falls back to a plain panel on cards and the hero on banners.
+const art = (name) => (existsSync(join(SRC, "assets", "art", `${name}.webp`)) ? `/assets/art/${name}.webp` : null);
+const MONTHS = ["august", "september", "october", "november", "december", "january", "february", "march", "april", "may", "june", "july"];
+// "October-December" -> [2, 4] (school-year month index, August = 0)
+const monthSpan = (text = "") => {
+  const found = (text.toLowerCase().match(/[a-z]+/g) || []).map((w) => MONTHS.findIndex((m) => m.startsWith(w.slice(0, 3)))).filter((i) => i >= 0);
+  return found.length ? [Math.min(...found), Math.max(...found)] : null;
+};
+
 // ---------- page shell ----------
 const NAV = [
   ["/", "Home"],
@@ -294,7 +305,7 @@ function sidebar(active) {
 </nav>`;
 }
 
-function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = false }) {
+function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = false, hero = "", banner = "" }) {
   const full = url === "/" ? `${COURSE.name} · Student site` : `${title} · ${COURSE.name}`;
   const desc = plain(lede || `${COURSE.name}: units, labs, projects and handouts for students.`).slice(0, 200);
   if (search !== null) searchIndex.push({ url, title, text: (search || plain(body)).slice(0, 4000) });
@@ -330,6 +341,7 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
       <nav id="top-nav" aria-label="Main"><ul>
         ${NAV.map(([h, t]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : ""}>${t}</a></li>`).join("\n        ")}
       </ul></nav>
+      <p class="clock" aria-hidden="true"><span class="status-dot"></span><span data-clock>--:--:--</span></p>
       <div class="search" role="search">
         <label class="sr-only" for="q">Search the course</label>
         <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
@@ -337,10 +349,12 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
       </div>
     </div>
   </header>
+  ${hero}
   <div class="layout${wide ? " layout-wide" : ""}">
     ${sidebar(url)}
     <main id="main">
-      ${eyebrow || title ? `<header class="page-head">
+      ${!hero && (eyebrow || title) ? `<header class="page-head${banner ? " has-banner" : ""}">
+        ${banner ? `<div class="banner" style="background-image:url('${banner}')" aria-hidden="true"></div>` : ""}
         ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
         <h1>${esc(title)}</h1>
         ${lede ? `<p class="lede">${lede}</p>` : ""}
@@ -367,9 +381,10 @@ const card = (href, label, title, text = "", cls = "") =>
 // ---------- build ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "assets", "fonts"), { recursive: true });
+mkdirSync(join(OUT, "assets", "art"), { recursive: true });
 for (const f of readdirSync(join(SRC, "assets"), { recursive: true })) {
   const from = join(SRC, "assets", f);
-  if (/\.(css|js|svg|woff2|txt)$/.test(f)) copyFileSync(from, join(OUT, "assets", f));
+  if (/\.(css|js|svg|woff2|txt|webp)$/.test(f)) copyFileSync(from, join(OUT, "assets", f));
 }
 
 const vela = await velaLabs();
@@ -383,7 +398,53 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
 
 // Home
 {
-  const unitCards = units.map((u) => `<article class="panel unit">
+  const heroArt = art("hero");
+  const labCount = units.reduce((n, u) => n + u.labs.filter((l) => !l.tools).length, 0);
+  const projectCount = units.filter((u) => u.project).length + bigProjects.length;
+  const words = COURSE.name.split(" ");
+  const consoleRows = units.map((u) => {
+    const span = monthSpan(u.months);
+    return `<li class="job"${span ? ` data-from="${span[0]}" data-to="${span[1]}"` : ""}>
+        <span class="job-id">U${u.n}</span>
+        <a class="job-name" href="${u.url}">${esc(u.title)}</a>
+        <span class="job-when">${esc(u.months)}</span>
+        <span class="job-state" data-state>Queued</span>
+      </li>`;
+  }).join("\n      ");
+  const hero = `<section class="hero">
+    ${heroArt ? `<div class="hero-art" style="background-image:url('${heroArt}')" aria-hidden="true"></div>` : ""}
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">${esc(COURSE.eyebrow)}</p>
+        <h1>${esc(words.slice(0, -1).join(" "))} <span class="lean-text">${esc(words[words.length - 1])}</span></h1>
+        <p class="lede">${esc(COURSE.lede)}</p>
+        <p class="actions">
+          <a class="button" href="/start/">Start here</a>
+          <a class="button button-ghost" href="#units">See the units</a>
+        </p>
+      </div>
+      <div class="panel console">
+        <div class="panel-bar"><span>Course monitor</span><span class="live-tag"><span class="live-dot"></span>School year</span></div>
+        <div class="panel-body">
+          <ol class="jobs">
+      ${consoleRows}
+          </ol>
+          <div class="console-foot"><span data-console-note>Units run in order through the year.</span><span class="spark" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </div>
+    <ul class="stat-row">
+      <li class="panel stat"><span class="stat-label">Units</span><b class="stat-value">${units.length}</b><span class="stat-note">${esc(fact("Length") ? plain(inline(fact("Length"), "README.md")) : "Full year")}</span></li>
+      <li class="panel stat"><span class="stat-label">Labs</span><b class="stat-value">${labCount}</b><span class="stat-note">hands-on, in class</span></li>
+      ${vela.length ? `<li class="panel stat"><span class="stat-label">Vela labs</span><b class="stat-value">${vela.length}</b><span class="stat-note">on the SOC platform</span></li>` : ""}
+      <li class="panel stat"><span class="stat-label">Projects</span><b class="stat-value">${projectCount}</b><span class="stat-note">team scenarios</span></li>
+    </ul>
+  </section>`;
+  const unitCards = units.map((u) => {
+    const pic = art(`unit-${u.n}`);
+    return `<article class="panel unit reveal">
+    <a class="unit-art${pic ? "" : " unit-art-blank"}" href="${u.url}" tabindex="-1" aria-hidden="true"${pic ? ` style="background-image:url('${pic}')"` : ""}>${pic ? "" : `<span>${u.n}</span>`}</a>
     <div class="panel-bar"><span>Unit ${u.n}</span><span>${esc(u.months)}${u.days ? ` · ${u.days}` : ""}</span></div>
     <div class="panel-body">
       <h3><a href="${u.url}">${esc(u.title)}</a></h3>
@@ -394,7 +455,8 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
         ${u.project ? `<li><a class="chip-project" href="${u.project.url}">Project ${esc(u.project.title.split(" - ")[0])}</a></li>` : ""}
       </ul>
     </div>
-  </article>`).join("\n");
+  </article>`;
+  }).join("\n");
   const body = `
   <section class="grid quick">
     ${card("/start/", "Day 1", "Start here", esc(COURSE.startCard), "accent")}
@@ -404,11 +466,11 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
     ${COURSE.apExam ? card("/ap-exam/", "May", "AP Exam", esc(COURSE.apExam.card)) : ""}
   </section>
   <section id="units">
-    <h2>Units</h2>
+    <div class="section-head"><p class="eyebrow">The year</p><h2>Units</h2></div>
     <div class="grid units">${unitCards}</div>
   </section>
-  ${bigProjects.length ? `<section><h2>Projects</h2><div class="grid quick">${bigProjects.map((p) => card(p.url, esc(p.subtitle || "Project"), esc(p.title), esc(p.intro), "accent")).join("")}</div></section>` : ""}
-  <section class="panel">
+  ${bigProjects.length ? `<section><div class="section-head"><p class="eyebrow">Across units</p><h2>Projects</h2></div><div class="grid quick">${bigProjects.map((p) => card(p.url, esc(p.subtitle || "Project"), esc(p.title), esc(p.intro), "accent")).join("")}</div></section>` : ""}
+  <section class="panel reveal">
     <div class="panel-bar"><span>AI skills you are scored on</span><span>${netTargets.length ? `${netTargets[0].id} to ${netTargets[netTargets.length - 1].id}` : ""}</span></div>
     <div class="panel-body">
       <p>Every AI activity has a no-AI path, and you always check AI suggestions before you act on them. These are the AI skills, with the rubric each one is scored on.</p>
@@ -417,7 +479,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
       </tbody></table>
     </div>
   </section>
-  <section class="panel">
+  <section class="panel reveal">
     <div class="panel-bar"><span>About the course</span></div>
     <div class="panel-body"><dl class="facts">
       ${COURSE.facts.map((f) => `<div><dt>${esc(f)}</dt><dd>${inline(fact(f), "README.md")}</dd></div>`).join("\n      ")}
@@ -426,7 +488,7 @@ const velaCard = (l) => card(l.href, `Vela lab · ${l.minutes ? `${l.minutes} mi
   page({
     url: "/", title: COURSE.name, eyebrow: esc(COURSE.eyebrow),
     lede: esc(COURSE.lede),
-    body,
+    body, hero,
   });
 }
 
@@ -471,6 +533,7 @@ for (const u of units) {
     ${u.assessMd ? `<section class="prose"><h2>How this unit is assessed</h2>${md(u.assessMd, `units/${u.dir}/README.md`)}</section>` : ""}`;
   page({
     url: u.url, title: u.title, eyebrow: `Unit ${u.n} · ${esc(u.months)}${u.days ? ` · ${u.days}` : ""}`,
+    banner: art(`unit-${u.n}`) || art("hero"),
     lede: inline(u.forStudents.replace(/^you /, "You "), u.url), body,
   });
 
