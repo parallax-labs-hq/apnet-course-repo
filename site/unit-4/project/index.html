@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S4A - Grocery Downtime · AP Networking</title>
+  <meta name="description" content="AP Networking: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-4/project/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="S4A - Grocery Downtime · AP Networking">
+  <meta property="og:description" content="AP Networking: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/" aria-current="page">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-4/">Unit 4</a> · Scenario 4A · Incident evidence and impact report</p>
+        <h1>S4A - Grocery Downtime</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>1</b><span>evidence packet</span></li><li><b>3</b><span>parts of the CIA triad</span></li><li><b>3</b><span>days</span></li></ul>
+        <a class="button" href="/unit-4/project/s4a-grocery-store-downtime-student.pdf" download>Download the printable brief (PDF)</a>
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Work out what happened to a grocery store&#39;s systems on a busy Saturday and how much damage it did. Hand store management an <strong>incident evidence and impact report</strong> that shows, with evidence, which parts of the CIA triad were hit and what the store should do next.</p>
+</blockquote>
+<blockquote>
+<p><strong>The situation</strong></p>
+<p>You are an IT support intern at Fresh Basket Market, a neighborhood grocery store. Saturday morning is its busiest time of the week. This Saturday, the shelf prices didn&#39;t match the register prices, the inventory system showed items as out of stock while they sat on the shelves, and card payments kept failing.</p>
+<p>The store manager, Mr. Haddad, met you at the door: &quot;Customers walked out with full carts. I&#39;m worried this was an attack and that someone saw our customers&#39; card data. I need to know what really happened, how bad it is, and what we change so it never happens again.&quot;</p>
+<p>Was the store attacked, which parts of the CIA triad were affected, and what should the store do now?</p>
+</blockquote>
+<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Organization</td>
+<td>Fresh Basket Market, a made-up grocery store</td>
+</tr>
+<tr>
+<td>Your role</td>
+<td>IT support intern</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>3 days</td>
+</tr>
+<tr>
+<td>Deliverable</td>
+<td>An incident evidence and impact report for store management</td>
+</tr>
+</tbody></table>
+<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2>
+<p>Your teacher gives you the store&#39;s <strong>evidence packet</strong>. Everything in it is made up.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Register and inventory logs</td>
+<td>What the payment and stock systems recorded</td>
+</tr>
+<tr>
+<td>IDS and IPS alerts</td>
+<td>What the store&#39;s intrusion detection and prevention flagged</td>
+</tr>
+<tr>
+<td>Network monitoring graphs</td>
+<td>Traffic and device health over the morning</td>
+</tr>
+<tr>
+<td>Staff reports</td>
+<td>What cashiers, stockers and managers saw</td>
+</tr>
+<tr>
+<td>Timeline</td>
+<td>When each problem was first noticed</td>
+</tr>
+</tbody></table>
+<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2>
+<ul>
+<li><strong>Your report must include:</strong> an incident summary (what happened, when, and which systems were affected); a <strong>CIA triad analysis</strong> with evidence for each part (confidentiality, integrity and availability); an impact assessment, short-term and long-term; and recommendations using the controls from Lessons 4.5 and 4.6.</li>
+<li><strong>Every claim needs evidence.</strong> If the packet doesn&#39;t support it, it&#39;s a question, not a finding.</li>
+<li><strong>Not every alert is part of the incident.</strong> Explain anything you decide to leave out.</li>
+<li><strong>AI is optional.</strong> If you use your district-provisioned assistant, give it only your own summaries of the evidence, and record what you kept and what you checked against the packet. You can do the whole scenario without AI.</li>
+</ul>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Even though the evidence is made up, never paste names or card-like numbers into an AI tool. Summarize first. Keep the packet in the class folder.</p>
+</blockquote>
+<h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>By the end of the day</th>
+<th>Show your teacher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Sort the evidence</td>
+<td>You have built the timeline and sorted the evidence into confidentiality, integrity and availability.</td>
+<td>Timeline and sorted evidence</td>
+</tr>
+<tr>
+<td>2 · Analyze</td>
+<td>Your CIA analysis, impacts and recommendations are drafted.</td>
+<td>Draft report</td>
+</tr>
+<tr>
+<td>3 · Check and submit</td>
+<td>Every claim in the report points to evidence.</td>
+<td>Final report</td>
+</tr>
+</tbody></table>
+<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2>
+<ol>
+<li>What happened first, and what followed from it?</li>
+<li>Which evidence shows data was <strong>seen</strong>, which shows data was <strong>changed</strong>, and which shows systems were <strong>down</strong>?</li>
+<li>Does any evidence point to an attack rather than an accident? How sure can you be?</li>
+<li>Who is hurt this week, and who is hurt a year from now if customers stop trusting the store?</li>
+<li>Which one change would have made the biggest difference?</li>
+</ol>
+<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+<p>Use what you need. You won&#39;t need all of these, and you may find others.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The CIA triad notes from Lesson 4.5</td>
+<td>Sorting the evidence</td>
+</tr>
+<tr>
+<td>A timeline or spreadsheet</td>
+<td>Putting events in order</td>
+</tr>
+<tr>
+<td>Controls from Lessons 4.5 and 4.6</td>
+<td>Segmentation, monitoring, redundancy and policies for your recommendations</td>
+</tr>
+<tr>
+<td>Your AI-use log</td>
+<td>Recording any AI help</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>Write each finding as a claim, then the evidence, then why it supports the claim. If you can&#39;t fill in all three, you don&#39;t have a finding yet.</p>
+</blockquote>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your incident evidence and impact report.</li>
+<li><input disabled="" type="checkbox"> Your timeline and sorted evidence.</li>
+<li><input disabled="" type="checkbox"> Your AI-use log, if you used AI.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+<ol>
+<li>Which piece of evidence changed your mind about what happened?</li>
+<li>Which alert did you decide was not part of the incident, and why?</li>
+<li>What would you say to a customer who asks whether their card data is safe?</li>
+</ol>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Incident summary and timeline</td>
+<td>Missing</td>
+<td>Events out of order or incomplete</td>
+<td>Clear summary; accurate timeline</td>
+<td>Shows how one event led to the next</td>
+</tr>
+<tr>
+<td>CIA triad analysis</td>
+<td>Parts missing</td>
+<td>Each part named, little evidence</td>
+<td>Each part supported with evidence</td>
+<td>Evidence weighed, including what is uncertain</td>
+</tr>
+<tr>
+<td>Impact assessment</td>
+<td>Missing</td>
+<td>Short-term only</td>
+<td>Short- and long-term impacts for customers, staff and the store</td>
+<td>Impacts ranked, with reasons</td>
+</tr>
+<tr>
+<td>Recommendations</td>
+<td>Missing</td>
+<td>General advice</td>
+<td>Controls from the unit, each tied to a finding</td>
+<td>Prioritized, with cost and trade-offs</td>
+</tr>
+<tr>
+<td>Use of evidence</td>
+<td>Claims without evidence</td>
+<td>Some claims supported</td>
+<td>Every claim supported; unrelated alerts explained</td>
+<td>Explains why a misleading alert is not part of the attack</td>
+</tr>
+<tr>
+<td>AI use (if used)</td>
+<td>Applied AI output without checking</td>
+<td>Checked some of it</td>
+<td>Summaries only; every AI claim checked against the evidence</td>
+<td>Shows an AI claim that the evidence proved wrong</td>
+</tr>
+</tbody></table>
+<p>Credits: the store, its people and the evidence packet are made up for this course. The scenario follows the College Board&#39;s Unit 4 scenario, Grocery Store Downtime. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">ai-ed.omegabluecs.com</a></p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

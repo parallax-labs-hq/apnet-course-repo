@@ -1,5 +1,7 @@
 # AP Networking — Course Repository
 
+**Students:** everything for the course is on the student site, <https://ap-networking.parallax-labs.org>.
+
 The full AP Networking course for the Digital Technology pathway (AP CSP → AP Networking → AP Cybersecurity): units, lessons, labs, projects and handouts.
 
 | | |
@@ -42,6 +44,8 @@ Calendar: [pacing](course-guide/pacing.md). Where every College Board topic and 
 
 ```
 README.md                 this file
+site-src/                 builds the student site (ap-networking.parallax-labs.org)
+site/                     the built student site (published by Spacefast)
 CLAUDE.md                 rules for editing this repo
 course-guide/
   pacing.md               year calendar

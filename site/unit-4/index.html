@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Managing Our Global Connections · AP Networking</title>
+  <meta name="description" content="You follow data across the Internet, use the command line like an analyst, defend a large network, and see how machine learning watches for trouble, including why it sometimes cries wolf.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-4/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="Managing Our Global Connections · AP Networking">
+  <meta property="og:description" content="You follow data across the Internet, use the command line like an analyst, defend a large network, and see how machine learning watches for trouble, including why it sometimes cries wolf.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/" aria-current="page">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow">Unit 4 · March–April · ~40 days</p>
+        <h1>Managing Our Global Connections</h1>
+        <p class="lede">You follow data across the Internet, use the command line like an analyst, defend a large network, and see how machine learning watches for trouble, including why it sometimes cries wolf.</p>
+      </header>
+      
+    <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
+      <li>identify evidence of compromised confidentiality, integrity or availability, and explain the impacts of unreliable connectivity</li><li>describe common protocols and the OSI and TCP/IP models, and use them to troubleshoot</li><li>navigate systems and transfer files securely with the CLI</li><li>explain routing, NAT, metrics and paths, and trace them</li><li>choose layered controls for a managed network, read IDS/IPS logs, configure VLANs, and explain how machine learning flags unusual traffic</li><li>explain IPv6 and design for reliability, including the network needs of AI services, and how AI is changing network jobs</li></ul></div></section>
+    <section><h2>Labs and project</h2><div class="grid quick">
+      <a class="panel card " href="/unit-4/lab-4/"><span class="panel-bar">Lab 4</span><span class="card-body"><b>How Machine Learning Watches the Network</b></span></a><a class="panel card " href="/unit-4/lab-4-tools/"><span class="panel-bar">Lab files</span><span class="card-body"><b>Practice Traffic Data and the Anomaly Detector</b></span></a>
+      <a class="panel card accent" href="/unit-4/project/"><span class="panel-bar">Unit project</span><span class="card-body"><b>S4A - Grocery Downtime</b><span>Work out what happened to a grocery store&#39;s systems on a busy Saturday and how much damage it did. Hand store management an incident evidence and impact report that shows, with evidence, which parts of the CIA triad were hit and what the store should do next.</span></span></a>
+    </div></section>
+    <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p><details class="lesson">
+      <summary><span class="num">4.1</span> What happens when networks break or fail? <span class="muted small">4.1 (4.1.A, 4.1.B) · 4 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>define confidentiality, integrity and availability (the CIA triad), and identify evidence that each has been compromised: unauthorized access and data leaving the network; unauthorized changes and log inconsistencies; outages and degraded service (4.1.A)</li>
+<li>explain how unreliable connectivity affects organizations: the timing of the outage, the type of system, critical sectors (food supply, healthcare, military), and long-term financial and reputational harm (4.1.B)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">4.2</span> The language of the network: protocols and models <span class="muted small">4.2 (4.2.A–4.2.C) · 6 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>describe the purpose of common protocols: identifying devices and networks (MAC, ARP, IP), packaging and verifying data (ICMP, TCP, UDP), and services (FTP and SFTP, HTTP and HTTPS, DNS, DHCP, and others in the framework) (4.2.A)</li>
+<li>describe the OSI model&#39;s seven layers and the TCP/IP model&#39;s four layers, how they correspond, and the protocol data unit at each layer (4.2.B)</li>
+<li>use the models to troubleshoot, choosing bottom-up, top-down or divide-and-conquer approaches based on the symptoms (4.2.C)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">4.3</span> Tools of network analysts: using the CLI <span class="muted small">4.3 (4.3.A, 4.3.B) · 5 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>read CLI prompts and paths (Linux <code>/</code> and <code>$</code>; Windows drive letters and <code>&gt;</code>), and use the command–options–arguments syntax (4.3.A)</li>
+<li>navigate file systems with <code>pwd</code>, <code>ls</code> (including <code>-a</code> and a path), <code>dir</code>, <code>cd</code> (subdirectory, <code>..</code>, <code>~</code>, <code>/</code>), and get help with <code>help</code> and <code>man</code></li>
+<li>transfer files securely with SFTP over SSH: <code>sftp user@host</code>, then <code>ls</code>, <code>cd</code>, <code>pwd</code>, <code>get</code> and <code>put</code> inside the session (4.3.B)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">4.4</span> How data travel the Internet: routing, metrics and paths <span class="muted small">4.4 (4.4.A–4.4.C) · 6 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>explain how data travel between networks: NAT for private addresses, routing tables, hops through gateways and ISP routers, and final delivery on the destination network (4.4.A)</li>
+<li>explain how static routes and dynamic routing protocols choose paths using metrics, and why paths change when conditions change (4.4.B)</li>
+<li>determine the path of data with <code>traceroute</code>/<code>tracert</code>: count hops, and find delays and points of failure (4.4.C)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">4.5</span> Monitoring and defending a large network <span class="muted small">4.5 (4.5.A–4.5.D) · 7 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>identify the impacts of threats in a managed network: physical access (tailgating, piggybacking), and lateral movement leading to widespread compromise, outages or loss of control (4.5.A)</li>
+<li>choose layered controls: policies and procedures, physical security (fences, cameras, card readers, access control vestibules, locked cabinets and cable locks), and access controls (strong password policy, lockouts, least privilege, segmentation) (4.5.B)</li>
+<li>identify indicators in IDS and IPS logs that suggest threats (failed logins, unusual access or transfers, scans) or performance and configuration problems (4.5.C)</li>
+<li>explain how to configure VLANs (a plan, IDs and names, access and trunk ports, verification) (4.5.D)</li>
+<li>explain how machine learning can watch a network for anomalies, as an extension of IDS (NET-5)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">4.6</span> Designing for reliability and growth <span class="muted small">4.6 (4.6.A, 4.6.B) · 4 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>explain how IPv6 supports modern networks: 128-bit addresses in 8 hextets, a huge address space, and simpler headers and routing (4.6.A)</li>
+<li>identify ways to improve reliability and availability: redundancy (backup power, backup links and devices), monitoring and alerting, security controls, and documented updates and patches (4.6.B)</li>
+<li>plan the network side of adding an AI service (cloud or local) to a school network (NET-6)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">4.7</span> AI in network jobs <span class="muted small">Pathway extension · 2 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>explain how AI is changing one network support job: tasks AI automates or augments, tasks that stay human, and skills to build</li>
+<li>support claims with current, dated, reliable sources</li>
+</ul>
+
+    </details></section>
+    <section class="prose"><h2>AI in this unit</h2><table>
+<thead>
+<tr>
+<th>AI type</th>
+<th>Used in</th>
+<th>No-AI alternative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chat assistant</td>
+<td>Lessons 4.1, 4.2, 4.5</td>
+<td>Printed saved AI responses</td>
+</tr>
+<tr>
+<td>AI-enabled detection tool (machine-learning anomaly detector, run locally)</td>
+<td>Lab 4</td>
+<td>Printed alert set</td>
+</tr>
+<tr>
+<td>Notebook assistant</td>
+<td>Lesson 4.7</td>
+<td>Printed reading packet</td>
+</tr>
+</tbody></table>
+</section>
+    <section class="prose"><h2>How this unit is assessed</h2><ul>
+<li><strong>Formative:</strong> exit checks, lab procedures, the CLI practical, log reviews.</li>
+<li><strong>Scored on the AI target rubrics:</strong> <a href="https://parallax-labs.org/ai-edu/rubrics-ap-networking/#net-5--how-machine-learning-watches-the-network" rel="noopener">NET-5</a> in Lab 4; <a href="https://parallax-labs.org/ai-edu/rubrics-ap-networking/#net-6--ai-on-the-network-and-ai-in-network-jobs" rel="noopener">NET-6</a> in the Lesson 4.6 plan note and the Lesson 4.7 career brief.</li>
+<li><strong>Summative:</strong> the Scenario 4A report and the unit check.</li>
+</ul>
+</section>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start here · AP Networking</title>
+  <meta name="description" content="Read these before your first lab. You sign the lab agreement at the end of this page.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/start/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="Start here · AP Networking">
+  <meta property="og:description" content="Read these before your first lab. You sign the lab agreement at the end of this page.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/" aria-current="page">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/" aria-current="page">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow">Week 1</p>
+        <h1>Start here</h1>
+        <p class="lede">Read these before your first lab. You sign the lab agreement at the end of this page.</p>
+      </header>
+      <nav class="toc panel"><div class="panel-bar"><span>On this page</span></div><div class="panel-body"><ol>
+      <li><a href="#lab-rules">Lab rules</a></li><li><a href="#ai-rules">AI rules</a></li><li><a href="#lab-agreement">Lab agreement</a></li></ol></div></nav>
+      <article class="prose"><h2 id="lab-rules">Lab rules</h2><h2 id="the-lab-network"><a class="anchor" href="#the-lab-network" aria-hidden="true" tabindex="-1">#</a>The lab network</h2>
+<ul>
+<li><strong>Isolated:</strong> the lab network is physically separate from the school network. Lab equipment never plugs into school wall ports or school switches unless district IT has set up a dedicated, isolated uplink for the lab.</li>
+<li><strong>Internet access</strong> (for updates and downloads), if any, goes through one teacher-controlled uplink router. Students don&#39;t change it.</li>
+<li><strong>Addresses:</strong> the lab uses its own private address ranges, which are documented on the lab map and posted in the room.</li>
+<li><strong>Wireless:</strong> lab access points use lab-only SSIDs, broadcast at low power, and are turned off at the end of class.</li>
+</ul>
+<h2 id="rules-for-students"><a class="anchor" href="#rules-for-students" aria-hidden="true" tabindex="-1">#</a>Rules for students</h2>
+<ol>
+<li><strong>Lab network only.</strong> Never connect lab equipment to the school network or a home network. Never configure, scan or capture traffic on any network except the isolated lab.</li>
+<li><strong>Authorization.</strong> Only work on the devices assigned to your team for that lab. Ask before touching any other device.</li>
+<li><strong>Captures and logs stay in the lab.</strong> Packet captures and logs contain data. Store them only in the class folder, and never upload them to outside tools or AI.</li>
+<li><strong>Secrets stay secret.</strong> Lab passwords stay off screenshots, shared docs and AI prompts (see the <a href="/start/#the-network-data-rule-net-4">network-data rule</a>).</li>
+<li><strong>Change one thing at a time,</strong> and record it in your troubleshooting log. Save a working configuration before big changes.</li>
+<li><strong>Electrical safety.</strong> Power off before moving equipment. Don&#39;t open power supplies. Keep liquids away. Report damaged cords.</li>
+<li><strong>Cabling safety.</strong> Wear safety glasses when cutting and crimping. Cut away from your body. Dispose of cable scraps in the bin.</li>
+<li><strong>Leave it as you found it.</strong> Reset or restore your devices at the end of the lab unless the teacher says otherwise.</li>
+</ol>
+<h2 id="professional-norms"><a class="anchor" href="#professional-norms" aria-hidden="true" tabindex="-1">#</a>Professional norms</h2>
+<p>Network professionals have elevated access to systems and data, so they follow professional codes of ethics and data laws. Discuss examples from professional organizations in Lesson 1.0, and return to them in every security lesson.</p>
+<h2 id="lab-agreement"><a class="anchor" href="#lab-agreement" aria-hidden="true" tabindex="-1">#</a>Lab agreement</h2>
+<p><em>I will follow the lab safety rules. I will only configure or monitor the isolated lab network and the devices I&#39;m assigned. I will keep lab passwords, captures and logs private, and I will never share them with outside AI tools.</em></p>
+<p>Student: ____________________ Date: __________ Family signature: ____________________</p>
+<p><em>Sources: MikroTik CHR licensing documentation (last verified 2026-12-06).</em></p>
+<h2 id="ai-rules">AI rules</h2><p>How students use AI in AP Networking, and the rules that keep that use safe. The pathway-wide best practices are on the guide&#39;s <a href="https://parallax-labs.org/ai-edu/cte-ai-tool-access/#best-practices" rel="noopener">AI tool access</a> page. Each lesson adds its own safeguards.</p>
+<h2 id="access"><a class="anchor" href="#access" aria-hidden="true" tabindex="-1">#</a>Access</h2>
+<ul>
+<li><strong>District-approved, district-provisioned only.</strong> Students use school-managed accounts. No personal accounts, and no tools outside district policy.</li>
+<li><strong>Age terms.</strong> Pathway students are 13 or older. Confirm each provider&#39;s terms allow school-managed use by students 13–17, and turn on education or teen settings.</li>
+<li><strong>Individual sign-ins.</strong> No shared class logins.</li>
+</ul>
+<h2 id="ai-types-used"><a class="anchor" href="#ai-types-used" aria-hidden="true" tabindex="-1">#</a>AI types used</h2>
+<table>
+<thead>
+<tr>
+<th>AI type</th>
+<th>Where it&#39;s used</th>
+<th>No-AI alternative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chat assistant</td>
+<td>Troubleshooting help (NET-1), design and configuration suggestions (NET-2), mitigation plans (NET-3)</td>
+<td>Printed saved AI responses the teacher prepared from the same prompt</td>
+</tr>
+<tr>
+<td>Notebook assistant (source-grounded)</td>
+<td>Team documentation and research (NET-4, NET-6)</td>
+<td>Teacher-curated reading packet</td>
+</tr>
+<tr>
+<td>AI-enabled detection tool (open-source, run locally on lab traffic)</td>
+<td>Unit 4 IDS and anomaly lab (NET-5)</td>
+<td>A printed alert set with traffic summaries</td>
+</tr>
+<tr>
+<td>Agentic tool</td>
+<td>Optional, only inside the isolated lab or a RouterOS virtual lab, never with real accounts or the school network</td>
+<td>Not needed</td>
+</tr>
+</tbody></table>
+<h2 id="the-network-data-rule-net-4"><a class="anchor" href="#the-network-data-rule-net-4" aria-hidden="true" tabindex="-1">#</a>The network-data rule (NET-4)</h2>
+<p><strong>Never put these into an outside AI tool:</strong> passwords, Wi-Fi keys, API keys or certificates; real usernames; the school&#39;s or a home network&#39;s real IP addresses, device names or MAC addresses; full router or switch configurations; packet captures; logs from any network other than the isolated lab.</p>
+<p>Before sharing anything about a network with AI, students run the <a href="/handouts/redaction-checklist/">redaction checklist</a>: replace real values with placeholders (<code>&lt;WIFI-PASSWORD&gt;</code>, <code>10.X.X.0/24</code>, <code>SW-1</code>), remove secrets from exported configs, and describe the problem instead of pasting raw output. If something can&#39;t be redacted, a local model is used, or no AI at all.</p>
+<h2 id="verify-before-you-act"><a class="anchor" href="#verify-before-you-act" aria-hidden="true" tabindex="-1">#</a>Verify before you act</h2>
+<p>AI suggestions are <strong>never</strong> applied straight to equipment. Students:</p>
+<ol>
+<li>write down what the AI suggested</li>
+<li>predict what it will do</li>
+<li>check it against documentation or with a diagnostic command</li>
+<li>test it in a RouterOS virtual machine when possible</li>
+<li>apply it to lab hardware, then verify and record the result in the troubleshooting log</li>
+</ol>
+<h2 id="logging-and-credit"><a class="anchor" href="#logging-and-credit" aria-hidden="true" tabindex="-1">#</a>Logging and credit</h2>
+<p>Students keep the course <a href="/handouts/ai-use-log/">AI-use log</a>. In documentation and reports, AI help is credited (&quot;Configuration draft suggested by a chat assistant; the firewall rules were rewritten by our team after testing&quot;).</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1 · Troubleshoot With and Without AI · AP Networking</title>
+  <meta name="description" content="AP Networking: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-1/lab-1/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="Lab 1 · Troubleshoot With and Without AI · AP Networking">
+  <meta property="og:description" content="AP Networking: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/" aria-current="page">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+        <h1>Lab 1 · Troubleshoot With and Without AI</h1>
+        
+      </header>
+      <article class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>1 · Managing My Connections</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>3 periods (after Lesson 1.4)</td>
+</tr>
+<tr>
+<td><strong>CB topics / skills</strong></td>
+<td>1.1, 1.2, 1.4; skills 3.A, 3.B, 3.C, 3.D</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td><a href="https://parallax-labs.org/ai-edu/cte-ap-networking/#net-1--troubleshoot-with-and-without-ai-cb" rel="noopener">NET-1</a> — <strong>assessed</strong> (<a href="https://parallax-labs.org/ai-edu/rubrics-ap-networking/#net-1--troubleshoot-with-and-without-ai" rel="noopener">rubric</a>)</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>Chat assistant (district-provisioned)</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>A printed packet of saved AI responses to each fault&#39;s symptoms. Students still test every suggestion.</td>
+</tr>
+</tbody></table>
+<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2>
+<p>Students diagnose and fix faults on lab devices: first without AI, then with AI as a helper. They verify every AI suggestion with a diagnostic check before acting.</p>
+<h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2>
+<ul>
+<li>Only the devices at your station. Change one thing at a time, and undo what doesn&#39;t help.</li>
+<li>AI prompts describe symptoms only. Run the <a href="/handouts/redaction-checklist/">redaction checklist</a> first.</li>
+<li>Never follow advice to disable security software, run unknown commands or download tools.</li>
+</ul>
+<h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2>
+<p><strong>Part A · Without AI (Day 1)</strong></p>
+<ol>
+<li>For stations A–C: use the full process in your troubleshooting log. Gather information, try quick fixes, collect diagnostic data, form a theory, fix, verify.</li>
+</ol>
+<p><strong>Part B · With AI (Day 2)</strong></p>
+<ol start="2">
+<li>For stations D–F: write your own top-3 causes first.</li>
+<li>Ask the chat assistant for likely causes and fixes (symptoms only).</li>
+<li>For each AI suggestion: what check would confirm or rule it out? Run it <strong>before</strong> changing anything. Record the evidence.</li>
+<li>Fix, verify, and log the AI use.</li>
+</ol>
+<p><strong>Part C · Reflect (Day 3)</strong></p>
+<ol start="6">
+<li>Station F has two faults. Did you or the AI catch both? How did you know you weren&#39;t done after the first fix? (EK 1.1.A.6.)</li>
+<li>Write a short paragraph: where did AI help, where did it slow you down or mislead you, and why must AI suggestions be verified by hand? (EK 1.1.A.7.)</li>
+</ol>
+<h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2>
+<p>Use the course troubleshooting log, one per station. Mark each hypothesis &quot;me&quot; or &quot;AI.&quot;</p>
+<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2>
+<p>Score the logs and the Part C reflection with the <strong>NET-1 rubric</strong>. <strong>Proficient:</strong> troubleshoots with and without AI, explains how the AI helped diagnose the problem, and verifies every suggestion with standard tools before acting. <strong>Advanced:</strong> explains a case where the AI&#39;s suggestion was wrong, why, and how the structured method caught it.</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

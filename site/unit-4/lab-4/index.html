@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 · How Machine Learning Watches the Network · AP Networking</title>
+  <meta name="description" content="AP Networking: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-4/lab-4/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="Lab 4 · How Machine Learning Watches the Network · AP Networking">
+  <meta property="og:description" content="AP Networking: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/" aria-current="page">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+        <h1>Lab 4 · How Machine Learning Watches the Network</h1>
+        
+      </header>
+      <article class="prose"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unit</strong></td>
+<td>4 · Managing Our Global Connections</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>3 periods (after Lesson 4.5)</td>
+</tr>
+<tr>
+<td><strong>CB topics / skills</strong></td>
+<td>Extends 4.5 (LO 4.5.C, IDS/IPS logs); skills 2.A, 3.A</td>
+</tr>
+<tr>
+<td><strong>AI targets</strong></td>
+<td><a href="https://parallax-labs.org/ai-edu/cte-ap-networking/#net-5--how-machine-learning-watches-the-network-ext" rel="noopener">NET-5</a> — <strong>assessed</strong> (<a href="https://parallax-labs.org/ai-edu/rubrics-ap-networking/#net-5--how-machine-learning-watches-the-network" rel="noopener">rubric</a>)</td>
+</tr>
+<tr>
+<td><strong>AI type</strong></td>
+<td>AI-enabled detection tool: an open-source machine-learning anomaly detector, run locally (<a href="/unit-4/lab-4-tools/">Lab 4 tools</a>)</td>
+</tr>
+<tr>
+<td><strong>No-AI alternative</strong></td>
+<td>A printed alert set (the same 5 alerts with traffic summaries) and the &quot;normal week&quot; summary charts. Every step is the same, except running the tool.</td>
+</tr>
+</tbody></table>
+<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2>
+<p>Students see how a machine-learning model learns &quot;normal&quot; traffic and flags anomalies. They sort its alerts into true and false alarms, explain each decision, and see how changing the sensitivity changes the false alarms.</p>
+<h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2>
+<ul>
+<li>The data is <strong>made up</strong> (or exported only from the isolated lab network). No school or home traffic.</li>
+<li>The tool runs locally and sends nothing anywhere.</li>
+<li>This lab is about <strong>detecting</strong> attacks. Students don&#39;t run scans or password-guessing tools; the events in the data are simulated.</li>
+</ul>
+<h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2>
+<p><strong>Day 1 · What does &quot;normal&quot; look like?</strong></p>
+<ol>
+<li>Open <code>normal_week.csv</code> and chart one device&#39;s traffic by hour (a spreadsheet is fine). Describe its normal: when it&#39;s busy, how much it sends, how many connections it makes.</li>
+<li>Compare a camera, the printer and a student PC. Why does the model learn a separate &quot;normal&quot; for each device?</li>
+<li>Read the comment at the top of <code>watch_network.py</code>. In your own words: what is the model learning, and what makes a window &quot;unusual&quot;?</li>
+</ol>
+<p><strong>Day 2 · Sort the alerts</strong></p>
+<ol start="4">
+<li>Run <code>make_lab_flows.py</code>, then <code>watch_network.py</code>.</li>
+<li>For each alert, look at the row&#39;s features and decide: <strong>true alarm</strong> (likely an attack or a compromise) or <strong>false alarm</strong> (unusual but harmless). Write the evidence, and what you&#39;d check next on a real network (logs, the device owner, a schedule).</li>
+<li>Connect your alerts to the IDS/IPS indicators in Lesson 4.5 (EK 4.5.C.3–4.5.C.4): failed logins, scans, unusual transfers, performance problems.</li>
+</ol>
+<p><strong>Day 3 · Tune it</strong></p>
+<ol start="7">
+<li>Predict what will happen if you raise the sensitivity to 0.01. Then run <code>python watch_network.py 0.01</code> and compare.</li>
+<li>Explain the tradeoff: catching more vs. false alarms that waste an analyst&#39;s time. Which setting would you choose for a school network, and why?</li>
+<li>Propose one change that would reduce false alarms without missing attacks (more training weeks, telling the model about scheduled jobs, a separate model for overnight hours) and predict its effect.</li>
+</ol>
+<h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2>
+<table>
+<thead>
+<tr>
+<th>Alert (window, device)</th>
+<th>Features that stand out</th>
+<th>True or false alarm</th>
+<th>Evidence and next check</th>
+</tr>
+</thead>
+</table>
+<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2>
+<p>Score with the <strong>NET-5 rubric</strong>. <strong>Proficient:</strong> explains how the model learns normal traffic and flags anomalies, sorts the alerts into true and false alarms, and explains each decision. <strong>Advanced:</strong> proposes a tuning change (more training data, a different threshold) and predicts its effect on false alarms (Day 3, steps 7–9).</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

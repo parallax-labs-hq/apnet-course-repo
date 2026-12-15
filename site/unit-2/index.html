@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Managing My Shared Connections · AP Networking</title>
+  <meta name="description" content="You build and fix real small-office networks on industry equipment, judge an AI s network design before you trust it, and write a team incident report with AI as a teammate, without ever giving it a p">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-2/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="Managing My Shared Connections · AP Networking">
+  <meta property="og:description" content="You build and fix real small-office networks on industry equipment, judge an AI s network design before you trust it, and write a team incident report with AI as a teammate, without ever giving it a p">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/" aria-current="page">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow">Unit 2 · October–December · ~45 days</p>
+        <h1>Managing My Shared Connections</h1>
+        <p class="lede">You build and fix real small-office networks on industry equipment, judge an AI&#39;s network design before you trust it, and write a team incident report with AI as a teammate, without ever giving it a password.</p>
+      </header>
+      
+    <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
+      <li>troubleshoot a small office/home office (SOHO) network with indicator lights, <code>ping</code> and IP configuration checks</li><li>explain MAC and IP addresses, IPv4 address types, subnet masks and ARP, and document a network</li><li>choose endpoints, transmission media and static or dynamic addressing for a SOHO network</li><li>evaluate an AI-generated SOHO design, and configure a media server</li><li>identify SOHO vulnerabilities and choose controls, including firewalls, guest networks and segmentation</li></ul></div></section>
+    <section><h2>Labs and project</h2><div class="grid quick">
+      <a class="panel card " href="/unit-2/lab-2/"><span class="panel-bar">Lab 2</span><span class="card-body"><b>Prompt, Critique, Build: An AI SOHO Design</b></span></a>
+      <a class="panel card accent" href="/unit-2/project/"><span class="panel-bar">Unit project</span><span class="card-body"><b>S2A - Lab Down Mid-Class</b><span>Get a broken computer lab working again as fast as you can, then explain what went wrong. Your team hands the principal an incident report with the root causes, the evidence, how you fixed it and how to keep it from happening again.</span></span></a>
+    </div></section>
+    <section><h2>Lessons</h2><p class="muted">Open a lesson to see what you will be able to do by the end of it.</p><details class="lesson">
+      <summary><span class="num">2.1</span> Missed connection: troubleshooting my SOHO network <span class="muted small">2.1 (2.1.A, 2.1.B) · 6 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>identify likely root causes of a SOHO network issue: hardware failure from indicator lights, congestion or failure from <code>ping</code> response times and packet loss, incorrect IP configuration from <code>ipconfig</code>/<code>ifconfig</code> (2.1.A)</li>
+<li>recognize an APIPA address (169.254.x.x) as a failed DHCP lease and a loopback-only address as a disabled adapter</li>
+<li>choose and verify solutions: swap cables or ports; move from wireless to wired, pause large downloads or move closer when response times exceed 100 ms or packet loss is above 1–2%; release and renew the address; enable the adapter or restart (2.1.B)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">2.2</span> Identification needed: documenting my network <span class="muted small">2.2 (2.2.A–2.2.D) · 8 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>explain how MAC addresses are structured (48 bits; OUI and device half; hexadecimal formats) and used, including by a switch&#39;s CAM table (2.2.A)</li>
+<li>explain how IPv4 addresses are structured (32 bits, four octets, network and host IDs), classful addressing, subnet masks, and how ARP maps IP addresses to MAC addresses (2.2.B)</li>
+<li>identify public, private, APIPA and loopback IPv4 addresses (2.2.C)</li>
+<li>document an existing network, including devices, addresses and connections, with a network diagram (2.2.D)</li>
+<li>use AI to help draft documentation from redacted information only</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">2.3</span> Smart moves: upgrading my network <span class="muted small">2.3 (2.3.A–2.3.C) · 6 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>choose endpoint devices for user needs: computers, IoT devices, mobile devices, and specialized endpoints such as printers, VoIP phones and point-of-sale systems (2.3.A)</li>
+<li>choose transmission media by device location, performance, interference, ease of installation and cost: twisted pair (UTP and STP), wireless, coaxial, fiber (2.3.B)</li>
+<li>explain when to use dynamic addressing (DHCP) or static addressing, and configure both (2.3.C)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">2.4</span> Leveling up: AI designs and a media server <span class="muted small">2.4 (2.4.A, 2.4.B) · 6 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>write a detailed prompt for a SOHO design and evaluate the AI&#39;s suggestion for unrealistic devices, overcomplicated setups, incorrect IP addressing, and choices that are technically correct but wrong for this network (2.4.A)</li>
+<li>judge a design on performance, ease of setup, wireless coverage and cost-effectiveness</li>
+<li>configure a media server: choose a host, enable file-sharing software, organize the shared files, give it a static IP or hostname, and verify access from another device (2.4.B)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">2.5</span> Guarding my network <span class="muted small">2.5 (2.5.A, 2.5.B) · 4 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>identify the impacts of SOHO vulnerabilities: unauthorized changes through default credentials and settings; data loss or malware from outdated firmware or untrusted devices; lateral movement through insecure IoT or guest devices (2.5.A)</li>
+<li>choose controls: change default credentials, use WPA2 or WPA3, disable WPS, update firmware, isolate IoT devices, and set up a separate guest network (2.5.B)</li>
+</ul>
+
+    </details>
+<details class="lesson">
+      <summary><span class="num">2.6</span> Applying defense: firewalls and segmentation <span class="muted small">2.6 (2.6.A, 2.6.B) · 4 days</span></summary>
+      <p>Students will be able to:</p>
+<ul>
+<li>explain how firewalls (rules on IP addresses, ports and protocols) and network segmentation create security zones and limit lateral movement (2.6.A)</li>
+<li>group devices for segmentation by role, risk level, performance needs or user type (2.6.B)</li>
+<li>set up a separate guest network on a SOHO router</li>
+</ul>
+
+    </details></section>
+    <section class="prose"><h2>AI in this unit</h2><table>
+<thead>
+<tr>
+<th>AI type</th>
+<th>Used in</th>
+<th>No-AI alternative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chat assistant</td>
+<td>Lessons 2.1, 2.4, 2.5; Lab 2</td>
+<td>Printed saved AI responses (designs, troubleshooting suggestions)</td>
+</tr>
+<tr>
+<td>Notebook assistant</td>
+<td>Lesson 2.2 documentation; project</td>
+<td>A teacher-provided documentation template, filled in by hand</td>
+</tr>
+</tbody></table>
+<p>The network-data rule applies to everything: <a href="/handouts/redaction-checklist/">redaction checklist</a>.</p>
+</section>
+    <section class="prose"><h2>How this unit is assessed</h2><ul>
+<li><strong>Formative:</strong> exit checks, lab documentation, troubleshooting logs.</li>
+<li><strong>Scored on the AI target rubrics:</strong> <a href="https://parallax-labs.org/ai-edu/rubrics-ap-networking/#net-2--prompt-for-and-evaluate-ai-network-designs" rel="noopener">NET-2</a> in Lab 2; <a href="https://parallax-labs.org/ai-edu/rubrics-ap-networking/#net-4--collaborate-with-ai-and-protect-network-data" rel="noopener">NET-4</a> in the Scenario 2A project.</li>
+<li><strong>Summative:</strong> the Scenario 2A incident report and the unit check.</li>
+</ul>
+</section>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

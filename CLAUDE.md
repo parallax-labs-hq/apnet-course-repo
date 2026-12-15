@@ -11,3 +11,10 @@ This repo follows the rules in the AI Education guide's [`CLAUDE.md`](https://gi
 - **AI.** Name AI by type, never by product. Students use only district-approved, district-provisioned tools. Every AI activity has a no-AI alternative and written safeguards. Network secrets (passwords, keys, real internal addresses, configurations) never go into an outside AI tool (NET-4). Agentic tools run only inside the isolated lab or a virtual lab.
 - **Lab safety.** Every lab follows `course-guide/lab-safety-and-setup.md`: isolated lab network only, no scanning or capture outside the lab, electrical and cabling safety.
 - **Keep the maps current.** When a lesson is added or moved, update `course-guide/standards-map.md`.
+
+## Student site (ap-networking.parallax-labs.org)
+
+- `site-src/build.mjs` builds the student site from this repo's Markdown into `site/`, which Spacefast publishes (Space "AP Networking", output directory `site`). **Rebuild and commit `site/` whenever course Markdown changes:** `cd site-src`, `npm install`, `npm run build`.
+- Student-facing only. Any `## ` section whose heading contains "teacher" is left off the site, so keep setup notes, hidden faults and answer keys under such headings. Answer keys belong on the instructor site, not here.
+- Lesson plans are not on the student site; links to them point at the AI Education curriculum (parallax-labs.org/ai-edu/ap-networking-course/).
+- Vela labs for this course come from vela `docs/labs/labs.json` entries with `"course": "apnet"`.

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting Log · AP Networking</title>
+  <meta name="description" content="AP Networking: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/handouts/troubleshooting-log/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="Troubleshooting Log · AP Networking">
+  <meta property="og:description" content="AP Networking: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/handouts/">Handouts</a></p>
+        <h1>Troubleshooting Log</h1>
+        
+      </header>
+      <p class="no-print"><button class="button" type="button" data-print>Print this handout</button></p><article class="prose handout"><p>Used all year (it continues the log from AP CSP Unit 5). Change <strong>one thing at a time</strong>, undo what doesn&#39;t help, and write everything down.</p>
+<p><strong>Problem / scenario:</strong> ____________________ <strong>Device(s):</strong> ____________ <strong>Date:</strong> ________</p>
+<h2 id="1-gather-information"><a class="anchor" href="#1-gather-information" aria-hidden="true" tabindex="-1">#</a>1. Gather information</h2>
+<ul>
+<li>What exactly happens? Who reported it, and when?</li>
+<li>What still works? What changed recently?</li>
+<li>Quick fixes tried first (restart, check cables, reconnect), and their results:</li>
+</ul>
+<h2 id="2-diagnostic-data"><a class="anchor" href="#2-diagnostic-data" aria-hidden="true" tabindex="-1">#</a>2. Diagnostic data</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Tool or command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Physical: lights, cables, power</td>
+<td>Look</td>
+<td></td>
+</tr>
+<tr>
+<td>Device resources: CPU, RAM, storage, temperature</td>
+<td>Task manager / <code>/system resource print</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Address settings</td>
+<td><code>ipconfig</code> / <code>ifconfig</code> / <code>/ip address print</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Reachability</td>
+<td><code>ping</code> / <code>/ping</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Path</td>
+<td><code>tracert</code> / <code>traceroute</code> / <code>/tool traceroute</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Wireless: signal, SSID, security</td>
+<td>Network icon / signal analyzer / <code>/interface wifi registration-table print</code> (<code>/interface wireless …</code> on older devices)</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="3-theory-of-probable-cause"><a class="anchor" href="#3-theory-of-probable-cause" aria-hidden="true" tabindex="-1">#</a>3. Theory of probable cause</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hypothesis</th>
+<th>Source: me or AI?</th>
+<th>How I&#39;ll test it</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>AI rule:</strong> describe the symptoms, not the secrets (see the <a href="/handouts/redaction-checklist/">redaction checklist</a>). Every AI hypothesis gets tested with a command or check <strong>before</strong> anything changes.</p>
+<h2 id="4-plan-and-implement"><a class="anchor" href="#4-plan-and-implement" aria-hidden="true" tabindex="-1">#</a>4. Plan and implement</h2>
+<p>Rank possible solutions by time, difficulty and cost. Try simple, nondisruptive ones first.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Change made (one at a time)</th>
+<th>Saved config before?</th>
+<th>Result</th>
+<th>Kept or undone?</th>
+</tr>
+</thead>
+</table>
+<h2 id="5-verify"><a class="anchor" href="#5-verify" aria-hidden="true" tabindex="-1">#</a>5. Verify</h2>
+<p>How did you confirm it&#39;s fixed? (Apps respond normally; the network and the Internet are reachable; the user confirms.)</p>
+<h2 id="6-prevent"><a class="anchor" href="#6-prevent" aria-hidden="true" tabindex="-1">#</a>6. Prevent</h2>
+<p>What would stop this from happening again?</p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S1A - The Sluggish Laptop · AP Networking</title>
+  <meta name="description" content="AP Networking: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-1/project/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="S1A - The Sluggish Laptop · AP Networking">
+  <meta property="og:description" content="AP Networking: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/" aria-current="page">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-1/">Unit 1</a> · Scenario 1A · Device recovery walkthrough</p>
+        <h1>S1A - The Sluggish Laptop</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>1</b><span>sluggish device</span></li><li><b>5</b><span>days</span></li><li><b>3–6</b><span>minute walkthrough</span></li></ul>
+        <a class="button" href="/unit-1/project/s1a-device-recovery-walkthrough-student.pdf" download>Download the printable brief (PDF)</a>
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Find out why a device is slow, fix it, and prove it works again. Then make a <strong>device recovery walkthrough</strong>: a short video or slide show that teaches someone else to follow your process the next time it happens.</p>
+</blockquote>
+<blockquote>
+<p><strong>The situation</strong></p>
+<p>Harbor Lane Tutoring Center is a small nonprofit with one front-desk laptop. Volunteers use it to check students in and to run video lessons. This week it became almost unusable. Apps freeze, pages load slowly and videos stop to buffer.</p>
+<p>The center has no IT staff. The director, Ms. Okafor, sent your help desk team the laptop and this note: &quot;We need it back by Monday. And please leave us something that shows the volunteers what to do if it happens again. None of us are tech people.&quot;</p>
+<p>What is slowing the laptop down, and how can the volunteers handle it on their own next time?</p>
+</blockquote>
+<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Organization</td>
+<td>Harbor Lane Tutoring Center, a small nonprofit</td>
+</tr>
+<tr>
+<td>Your role</td>
+<td>Help desk technicians</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>5 days</td>
+</tr>
+<tr>
+<td>Deliverable</td>
+<td>A 3–6 minute device recovery walkthrough, plus your troubleshooting log</td>
+</tr>
+</tbody></table>
+<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2>
+<ul>
+<li><strong>The device.</strong> Your teacher gives your team a lab device with one or more hidden problems. More than one thing may be wrong.</li>
+<li><strong>The help desk ticket</strong> below.</li>
+<li><strong>Your course logs:</strong> the <a href="/handouts/troubleshooting-log/">troubleshooting log</a>, the <a href="/handouts/ai-use-log/">AI-use log</a> and the <a href="/handouts/redaction-checklist/">redaction checklist</a>.</li>
+</ul>
+<pre><code class="language-text">From:     A. Okafor, Director, Harbor Lane Tutoring Center
+Device:   Front-desk laptop
+Started:  About a week ago, slowly getting worse
+Symptoms: Apps freeze for several seconds. Web pages load slowly.
+          Video lessons stop to buffer, even when only one video is open.
+Tried:    Restarting it. Better for an hour, then slow again.
+Needed:   Working by Monday, and steps the volunteers can follow.
+</code></pre>
+<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2>
+<ul>
+<li><strong>Your walkthrough is for beginners.</strong> The volunteers aren&#39;t tech people. If they can&#39;t follow it, it doesn&#39;t do the job.</li>
+<li><strong>Your walkthrough must show</strong> your first observations, the diagnostic data you collected, the solutions you considered and how you ranked them, what you did, how you <strong>verified</strong> the fix, tips to prevent the problem, and <strong>one security improvement</strong> you made or recommend.</li>
+<li><strong>Format:</strong> a narrated screen recording, a demonstration video or an annotated slide show, 3 to 6 minutes long.</li>
+<li><strong>Fixed means proven.</strong> &quot;It seems faster&quot; is not evidence. Show readings from before and after the fix.</li>
+<li><strong>AI is optional.</strong> If you use your district-provisioned chat assistant, test every suggestion before you act on it, and record it in your AI-use log. You can do the whole scenario without AI.</li>
+</ul>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Record only the lab device. Turn on Do Not Disturb, and keep passwords, account names and personal notifications off the screen. If you used AI, show only your redacted prompt. Work only on the device assigned to your team.</p>
+</blockquote>
+<h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>By the end of the day</th>
+<th>Show your teacher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Investigate</td>
+<td>You have gathered information and diagnostic data, and you have a theory of what is wrong.</td>
+<td>Troubleshooting log</td>
+</tr>
+<tr>
+<td>2 · Fix and verify</td>
+<td>The device works again, and you have evidence that it does. Your walkthrough is planned.</td>
+<td>Before-and-after readings; storyboard</td>
+</tr>
+<tr>
+<td>3–4 · Build</td>
+<td>Your walkthrough is recorded or built.</td>
+<td>A draft to watch</td>
+</tr>
+<tr>
+<td>5 · Review and submit</td>
+<td>Another team has watched your walkthrough, and you have improved it from their feedback.</td>
+<td>Final walkthrough</td>
+</tr>
+</tbody></table>
+<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2>
+<ol>
+<li>What does the ticket tell you, and what does it leave out?</li>
+<li>Why did restarting help for only an hour?</li>
+<li>Which possible causes can you rule out quickly, and which need diagnostic data?</li>
+<li>Which fix would you try first, and why that one?</li>
+<li>What would a volunteer need to see on screen to know the laptop is healthy?</li>
+<li>If you used AI, which of its suggestions were right, and how do you know?</li>
+</ol>
+<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+<p>Use what you need. You won&#39;t need all of these, and you may find others.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The device&#39;s task manager or activity monitor</td>
+<td>CPU, memory and which apps use them</td>
+</tr>
+<tr>
+<td>Storage settings</td>
+<td>How full the drive is, and what fills it</td>
+</tr>
+<tr>
+<td>Wi-Fi signal and network settings</td>
+<td>Signal strength and connection speed</td>
+</tr>
+<tr>
+<td>Startup and background app settings</td>
+<td>What runs without being asked</td>
+</tr>
+<tr>
+<td>Security and update settings</td>
+<td>Updates, protection and settings from Lesson 1.4</td>
+</tr>
+<tr>
+<td>A screen recorder or slide app</td>
+<td>Building the walkthrough</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>Change one thing at a time, and write it in your log. If you change three things at once, you won&#39;t know which one fixed it.</p>
+</blockquote>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your device recovery walkthrough (3 to 6 minutes).</li>
+<li><input disabled="" type="checkbox"> Your troubleshooting log, with before-and-after readings.</li>
+<li><input disabled="" type="checkbox"> Your AI-use log, if you used AI.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+<ol>
+<li>What was the hardest part of finding the cause, and what finally pointed you to it?</li>
+<li>What would you do differently on the next sluggish device?</li>
+<li>If you used AI, describe one suggestion you tested. Was it right? If you didn&#39;t use AI, what would you have asked it, and how would you have checked the answer?</li>
+</ol>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Troubleshooting process</td>
+<td>Guesses at fixes</td>
+<td>Some steps of the process, out of order</td>
+<td>A complete process, logged step by step</td>
+<td>Complete and logged, with clear reasons for each choice</td>
+</tr>
+<tr>
+<td>Evidence and verification</td>
+<td>No data</td>
+<td>Data collected but not used to verify</td>
+<td>Before-and-after readings prove the fix</td>
+<td>Proves the fix and rules out other causes</td>
+</tr>
+<tr>
+<td>Prevention and security</td>
+<td>Missing</td>
+<td>A general tip</td>
+<td>Clear prevention tips and one security improvement</td>
+<td>Tips and a security improvement, each with a reason</td>
+</tr>
+<tr>
+<td>Walkthrough for beginners</td>
+<td>Hard to follow</td>
+<td>Followable with help</td>
+<td>A beginner could follow it</td>
+<td>A beginner could follow it, and peer feedback improved it</td>
+</tr>
+<tr>
+<td>AI use (if used)</td>
+<td>Applied AI suggestions without testing</td>
+<td>Tested some suggestions</td>
+<td>Tested every suggestion before acting; logged</td>
+<td>Shows an AI suggestion that was wrong and how the process caught it</td>
+</tr>
+</tbody></table>
+<p>Credits: the tutoring center, its people and the ticket are made up for this course. The scenario follows the College Board&#39;s Unit 1 scenario, The Case of the Sluggish Device. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">ai-ed.omegabluecs.com</a></p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

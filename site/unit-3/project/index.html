@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3A - Game Day Network · AP Networking</title>
+  <meta name="description" content="AP Networking: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-3/project/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="S3A - Game Day Network · AP Networking">
+  <meta property="og:description" content="AP Networking: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/" aria-current="page">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-3/">Unit 3</a> · Scenario 3A · Event network design</p>
+        <h1>S3A - Game Day Network</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>340</b><span>expected users</span></li><li><b>5</b><span>user groups</span></li><li><b>5</b><span>days</span></li></ul>
+        <a class="button" href="/unit-3/project/s3a-game-day-network-student.pdf" download>Download the printable brief (PDF)</a>
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Design the network for a one-day gaming tournament with a live audience and an online livestream. Hand the event director an <strong>event network document</strong> that covers every device, every user group and how you keep the stream and the matches running.</p>
+</blockquote>
+<blockquote>
+<p><strong>The situation</strong></p>
+<p>Mesa Verde High School is hosting the Inland Valley Esports Invitational in its gym next month. Eight teams will play in front of a live crowd, and the matches will stream online.</p>
+<p>The event director, Ms. Nakamura, wrote to your team: &quot;Last year another school ran this event, and their Wi-Fi dropped during the final. The stream froze and a match had to be replayed. I need a plan that keeps players, the stream and the judges connected no matter how many people show up. Tell me what to buy and how to set it up.&quot;</p>
+<p>What network does the tournament need, and how will you prove it can handle game day?</p>
+</blockquote>
+<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Organization</td>
+<td>Mesa Verde High School, a made-up school</td>
+</tr>
+<tr>
+<td>Your role</td>
+<td>Network design team</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>5 days</td>
+</tr>
+<tr>
+<td>Deliverable</td>
+<td>An event network document, and one piece of it built and verified in a RouterOS virtual machine</td>
+</tr>
+</tbody></table>
+<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2>
+<p>The event details from Ms. Nakamura:</p>
+<table>
+<thead>
+<tr>
+<th>User group</th>
+<th>People</th>
+<th>Devices</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Players</td>
+<td>32 (8 teams of 4)</td>
+<td>32 gaming PCs at fixed stations</td>
+<td>Low, steady delay; no drops during a match</td>
+</tr>
+<tr>
+<td>Coaches</td>
+<td>8</td>
+<td>8 laptops</td>
+<td>Watch their team&#39;s games; message players between matches</td>
+</tr>
+<tr>
+<td>Judges and officials</td>
+<td>4</td>
+<td>4 laptops, 1 scoreboard display</td>
+<td>A connection players can&#39;t reach; match results</td>
+</tr>
+<tr>
+<td>Stream crew</td>
+<td>3</td>
+<td>2 production PCs, 3 network cameras</td>
+<td>About 20 Mbps of steady upload for the livestream</td>
+</tr>
+<tr>
+<td>Staff</td>
+<td>5</td>
+<td>2 ticket and snack payment stations, 3 phones</td>
+<td>Payments always work</td>
+</tr>
+<tr>
+<td>Spectators</td>
+<td>about 300</td>
+<td>Their own phones</td>
+<td>Guest internet access</td>
+</tr>
+</tbody></table>
+<pre><code class="language-text">Space:    Main gym. Player stations on the floor along one wall;
+          stream desk and judges&#39; table on the stage; bleachers on both sides.
+Wiring:   Two network wall jacks on the stage. No other wired drops in the gym.
+Internet: One school uplink to the gym, 500 Mbps down / 100 Mbps up.
+Power:    Enough outlets for the player stations; extension cords allowed on the floor.
+</code></pre>
+<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2>
+<ul>
+<li><strong>Your document must include:</strong> a device list by user group; wired or wireless for each device, with a reason; a segmentation diagram (VLANs, subnets, SSIDs); how many switches, ports and access points you need; an addressing plan (subnets, gateways, DHCP pools, static devices); firewall rules between segments, in order, and guest controls.</li>
+<li><strong>The AI section.</strong> Ask an AI chat assistant for a design, then evaluate it: what you kept, changed or rejected, and why. If your team works without AI, your teacher gives you a printed AI design to evaluate.</li>
+<li><strong>Network needs for streaming and AI services.</strong> Show the upload bandwidth the livestream and any cloud services need, and how your design protects them.</li>
+<li><strong>Build one piece.</strong> Build one critical part of your design in a RouterOS virtual machine, such as the player segment and its firewall rules, and prove it works.</li>
+<li><strong>Documentation help from AI uses placeholders.</strong> The final document keeps your real design values.</li>
+</ul>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>The event is made up. Prompts to AI include only the event details on this page, never real network details from the lab or your school. Build and test only in your assigned virtual machines.</p>
+</blockquote>
+<h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>By the end of the day</th>
+<th>Show your teacher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Requirements</td>
+<td>Roles are set, the requirements are listed, and your prompt for an AI design is written.</td>
+<td>Requirements list and prompt</td>
+</tr>
+<tr>
+<td>2 · Design</td>
+<td>You have evaluated the AI&#39;s design and drawn your own.</td>
+<td>Evaluation notes and diagram</td>
+</tr>
+<tr>
+<td>3 · Details</td>
+<td>Addressing plan, firewall rules, and device and port counts are done.</td>
+<td>Plan, rules and counts</td>
+</tr>
+<tr>
+<td>4 · Build</td>
+<td>One critical piece works in a RouterOS virtual machine.</td>
+<td>Your test results</td>
+</tr>
+<tr>
+<td>5 · Document and submit</td>
+<td>The document is finished and checked by the whole team.</td>
+<td>Final document</td>
+</tr>
+</tbody></table>
+<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2>
+<ol>
+<li>Which devices should never share a network segment, and why?</li>
+<li>Which devices need a cable, and which can use wireless? What happens to wireless when 300 phones arrive?</li>
+<li>Is the 100 Mbps upload enough for the stream, the players and the guests at the same time? What gets priority?</li>
+<li>What did the AI&#39;s design get wrong, leave out or make too complicated?</li>
+<li>What happens if one switch or one access point fails during the final?</li>
+</ol>
+<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+<p>Use what you need. You won&#39;t need all of these, and you may find others.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A network diagram app</td>
+<td>Drawing your segmentation diagram</td>
+</tr>
+<tr>
+<td>A subnet calculator, or the method from Lesson 3.4</td>
+<td>Sizing your subnets</td>
+</tr>
+<tr>
+<td>RouterOS virtual machine (Cloud Hosted Router)</td>
+<td>Building and testing one piece of the design</td>
+</tr>
+<tr>
+<td><code>ping</code> and <code>/tool traceroute</code></td>
+<td>Proving what can and can&#39;t reach what</td>
+</tr>
+<tr>
+<td>Your AI-use log and redaction checklist</td>
+<td>Recording your AI design prompt and evaluation</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>Start from the user groups, not the equipment. Once you know who must be kept apart and who needs what, the segments and rules follow.</p>
+</blockquote>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your event network document, with the AI section.</li>
+<li><input disabled="" type="checkbox"> Proof that your RouterOS piece works (screenshots or exported test results, with passwords removed).</li>
+<li><input disabled="" type="checkbox"> Your AI-use log and redaction checks.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+<ol>
+<li>Which design choice would you defend first if the event director pushed back, and why?</li>
+<li>What did evaluating the AI&#39;s design teach you about writing a good prompt?</li>
+<li>How is AI changing the job of someone who designs networks like this one?</li>
+</ol>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Devices and connections</td>
+<td>Incomplete list</td>
+<td>Most devices, few reasons</td>
+<td>Every device, with a reason for its connection</td>
+<td>Also plans for failures and growth</td>
+</tr>
+<tr>
+<td>Segmentation and addressing</td>
+<td>Missing</td>
+<td>Segments or addresses don&#39;t match the needs</td>
+<td>Segments, subnets and DHCP pools fit every group</td>
+<td>Sized with room to grow, with reasons</td>
+</tr>
+<tr>
+<td>Firewall and guest controls</td>
+<td>Missing</td>
+<td>Rules out of order or with gaps</td>
+<td>Ordered rules keep groups apart; guests controlled</td>
+<td>Rules tested in the VM, with results</td>
+</tr>
+<tr>
+<td>Evaluating the AI design</td>
+<td>Accepted the AI&#39;s design as given</td>
+<td>Caught obvious errors only</td>
+<td>Found errors, gaps and overcomplication; built a corrected design</td>
+<td>Compared designs from different prompts</td>
+</tr>
+<tr>
+<td>Streaming and AI network needs</td>
+<td>Missing</td>
+<td>Bandwidth named but not protected</td>
+<td>Bandwidth calculated and protected in the design</td>
+<td>Compares cloud and local processing for the event</td>
+</tr>
+<tr>
+<td>Protecting network data</td>
+<td>Shared real network details with AI</td>
+<td>Shared some internal details</td>
+<td>AI drafts used placeholders; redaction check shown</td>
+<td>Wrote an AI-use guideline other teams could follow</td>
+</tr>
+<tr>
+<td>Teamwork</td>
+<td>No shared goals</td>
+<td>Goals or roles unclear</td>
+<td>Shared goals, clear roles, work finished</td>
+<td>Roles worked well and the team met every checkpoint</td>
+</tr>
+</tbody></table>
+<p>Credits: the school, the event, its people and the event details are made up for this course. The scenario follows the College Board&#39;s Unit 3 scenario, Game Day Network Design. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">ai-ed.omegabluecs.com</a></p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

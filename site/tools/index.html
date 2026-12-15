@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools and Vela labs · AP Networking</title>
+  <meta name="description" content="What you work with in the lab, with official links only. Install software only on devices your teacher approves.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="Tools and Vela labs · AP Networking">
+  <meta property="og:description" content="What you work with in the lab, with official links only. Install software only on devices your teacher approves.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/" aria-current="page">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/" aria-current="page">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow">Equipment and software</p>
+        <h1>Tools and Vela labs</h1>
+        <p class="lede">What you work with in the lab, with official links only. Install software only on devices your teacher approves.</p>
+      </header>
+      <section><h2>Vela labs</h2><p><a href="https://parallax-labs.org/#vela">Vela</a> is the Parallax Labs SOC platform: you watch, detect and explain traffic on the lab network.</p><p class="muted">Vela labs for this course will be listed here as they are published.</p></section>
+      <section class="prose"><h2 id="equipment"><a class="anchor" href="#equipment" aria-hidden="true" tabindex="-1">#</a>Equipment</h2>
+<table>
+<thead>
+<tr>
+<th>Equipment</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MikroTik routers (RouterOS)</td>
+<td>SOHO and branch routers, DHCP, NAT, firewall, routing (Units 2–4)</td>
+</tr>
+<tr>
+<td>MikroTik switches (RouterOS or SwitchOS)</td>
+<td>Switching, VLANs, segmentation (Units 3–4)</td>
+</tr>
+<tr>
+<td>MikroTik wireless access points</td>
+<td>Secure wireless, guest and internal networks (Units 1–3)</td>
+</tr>
+<tr>
+<td>RouterOS in virtual machines (Cloud Hosted Router, or CHR)</td>
+<td>Individual practice; larger topologies; testing AI-suggested configurations before they touch hardware</td>
+</tr>
+<tr>
+<td>Raspberry Pis</td>
+<td>Small servers and projects: media server (2.4.B), SFTP server (4.3.B), syslog or monitoring host, IDS sensor (4.5)</td>
+</tr>
+<tr>
+<td>Student devices</td>
+<td>Troubleshooting (Unit 1), management through Winbox, WebFig or SSH</td>
+</tr>
+<tr>
+<td>Cabling kit</td>
+<td>Cable stripper, RJ45 connectors, crimping tool, tester, labeling tools, safety glasses (3.3.C)</td>
+</tr>
+<tr>
+<td>Console and serial cables</td>
+<td>Out-of-band management and recovery</td>
+</tr>
+</tbody></table>
+<p><strong>RouterOS virtual machines:</strong> CHR runs at the free license level with no time limit. The free level limits each interface&#39;s upload speed to 1 Mbps, which is plenty for configuration labs. Paid levels and a 60-day trial raise the limit if needed. Check MikroTik&#39;s current CHR licensing page before setup. Licenses for physical MikroTik devices come preinstalled.</p>
+</section>
+      <section><h2>Official links</h2><table><thead><tr><th>Tool</th><th>Download or docs</th><th>Also</th></tr></thead><tbody>
+      <tr><td>WinBox (configure MikroTik devices from Windows)</td><td><a href="https://mikrotik.com/download/winbox" rel="noopener">mikrotik.com/download/winbox</a></td><td><a href="https://help.mikrotik.com/docs/spaces/RKB/pages/6488069/How+to+install+WinBox" rel="noopener">How to install WinBox</a></td></tr>
+<tr><td>RouterOS documentation</td><td><a href="https://help.mikrotik.com/docs/" rel="noopener">help.mikrotik.com/docs</a></td><td></td></tr>
+<tr><td>RouterOS in a virtual machine (Cloud Hosted Router, CHR)</td><td><a href="https://help.mikrotik.com/docs/spaces/ROS/pages/18350234/Cloud+Hosted+Router+CHR" rel="noopener">help.mikrotik.com/docs/spaces/ROS/pages/18350234</a></td><td><a href="https://mikrotik.com/download" rel="noopener">All MikroTik downloads</a></td></tr>
+<tr><td>Raspberry Pi documentation</td><td><a href="https://www.raspberrypi.com/documentation/" rel="noopener">www.raspberrypi.com/documentation</a></td><td><a href="https://www.raspberrypi.com/software/" rel="noopener">Raspberry Pi Imager</a></td></tr>
+<tr><td>Wireshark (open packet captures from the lab)</td><td><a href="https://www.wireshark.org/download.html" rel="noopener">www.wireshark.org/download.html</a></td><td><a href="https://www.wireshark.org/docs/" rel="noopener">User guide</a></td></tr>
+<tr><td>AP Networking at the College Board</td><td><a href="https://apcentral.collegeboard.org/courses/ap-networking/about" rel="noopener">apcentral.collegeboard.org/courses/ap-networking</a></td><td></td></tr>
+      </tbody></table></section>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>

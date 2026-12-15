@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S2A - Lab Down Mid-Class · AP Networking</title>
+  <meta name="description" content="AP Networking: units, labs, projects and handouts for students.">
+  <meta name="theme-color" content="#0f1020">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ap-networking.parallax-labs.org/unit-2/project/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AP Networking">
+  <meta property="og:title" content="S2A - Lab Down Mid-Class · AP Networking">
+  <meta property="og:description" content="AP Networking: units, labs, projects and handouts for students.">
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AP Networking home">
+        <img src="/assets/logo.svg" alt="" width="34" height="34">
+        <span><b>AP Networking</b><small>AI Education · Parallax Labs</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+      <nav id="top-nav" aria-label="Main"><ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/start/">Start here</a></li>
+        <li><a href="/#units">Units</a></li>
+        <li><a href="/calendar/">Calendar</a></li>
+        <li><a href="/handouts/">Handouts</a></li>
+        <li><a href="/tools/">Tools</a></li>
+      </ul></nav>
+      <div class="search" role="search">
+        <label class="sr-only" for="q">Search the course</label>
+        <input id="q" type="search" placeholder="Search labs, handouts, topics…" autocomplete="off">
+        <ol id="q-results" class="q-results" hidden></ol>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" aria-label="Course">
+  <p class="side-head">Course</p>
+  <ul><li><a href="/start/">Start here</a></li><li><a href="/calendar/">Calendar</a></li><li><a href="/handouts/">Handouts</a></li><li><a href="/tools/">Tools and Vela labs</a></li></ul>
+  <p class="side-head"><a href="/unit-1/">Unit 1 · Managing My Connections</a></p>
+  <ul><li><a href="/unit-1/lab-1/">Lab 1 · Troubleshoot With and Without AI</a></li><li><a href="/unit-1/project/">Project · The Sluggish Laptop</a></li></ul>
+  <p class="side-head"><a href="/unit-2/">Unit 2 · Managing My Shared Connections</a></p>
+  <ul><li><a href="/unit-2/lab-2/">Lab 2 · Prompt, Critique, Build: An AI SOHO Design</a></li><li><a href="/unit-2/project/" aria-current="page">Project · Lab Down Mid-Class</a></li></ul>
+  <p class="side-head"><a href="/unit-3/">Unit 3 · Managing Many Connections</a></p>
+  <ul><li><a href="/unit-3/lab-3a/">Lab 3A · Cable and Build a LAN</a></li><li><a href="/unit-3/lab-3b/">Lab 3B · Mitigation Plans With and Without AI</a></li><li><a href="/unit-3/project/">Project · Game Day Network</a></li></ul>
+  <p class="side-head"><a href="/unit-4/">Unit 4 · Managing Our Global Connections</a></p>
+  <ul><li><a href="/unit-4/lab-4/">Lab 4 · How Machine Learning Watches the Network</a></li><li><a href="/unit-4/lab-4-tools/" class="sub">Lab 4 Tools</a></li><li><a href="/unit-4/project/">Project · Grocery Downtime</a></li></ul>
+</nav>
+    <main id="main">
+      <header class="page-head">
+        <p class="eyebrow"><a href="/unit-2/">Unit 2</a> · Scenario 2A · Network troubleshooting incident report</p>
+        <h1>S2A - Lab Down Mid-Class</h1>
+        
+      </header>
+      <div class="project-head">
+        <ul class="stats"><li><b>1</b><span>lab network</span></li><li><b>4</b><span>team roles</span></li><li><b>6</b><span>days</span></li></ul>
+        <a class="button" href="/unit-2/project/s2a-incident-report-student.pdf" download>Download the printable brief (PDF)</a>
+      </div>
+      <article class="prose"><blockquote>
+<p><strong>Your mission</strong></p>
+<p>Get a broken computer lab working again as fast as you can, then explain what went wrong. Your team hands the principal an <strong>incident report</strong> with the root causes, the evidence, how you fixed it and how to keep it from happening again.</p>
+</blockquote>
+<blockquote>
+<p><strong>The situation</strong></p>
+<p>You are the student technology support team at Cedar Hollow High School. Ten minutes into a computer science class, Mr. Delgado&#39;s lab fell apart. One screen went black. Several computers lost the network, and students lost the work they were saving.</p>
+<p>Mr. Delgado sent this message to the support inbox: &quot;Half the room can&#39;t get online and one station is just dark. I have the same class again after lunch. Can you get us running, and tell me what happened so I can explain it to the principal?&quot;</p>
+<p>What broke, how did you fix it, and what should the school change so it doesn&#39;t happen again?</p>
+</blockquote>
+<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Organization</td>
+<td>Cedar Hollow High School, a made-up school</td>
+</tr>
+<tr>
+<td>Your role</td>
+<td>Student technology support team</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>6 days</td>
+</tr>
+<tr>
+<td>Deliverable</td>
+<td>An incident report with an AI collaboration appendix</td>
+</tr>
+</tbody></table>
+<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2>
+<ul>
+<li><strong>The lab.</strong> Your teacher sets up the &quot;computer lab&quot; from lab equipment: a router, an access point and several client stations. It has more than one hidden fault, and some faults may need more than one fix.</li>
+<li><strong>The user reports</strong> below.</li>
+<li><strong>Your course logs:</strong> the <a href="/handouts/troubleshooting-log/">troubleshooting log</a>, the <a href="/handouts/ai-use-log/">AI-use log</a> and the <a href="/handouts/redaction-checklist/">redaction checklist</a>.</li>
+</ul>
+<pre><code class="language-text">Station 3   &quot;My screen went black. The computer is still on, I think. The fan is running.&quot;
+Station 5   &quot;It says connected but nothing loads.&quot;
+Station 6   &quot;No internet. It was fine this morning.&quot;
+Teacher     &quot;The projector computer is fine.&quot;
+</code></pre>
+<h2 id="team-roles"><a class="anchor" href="#team-roles" aria-hidden="true" tabindex="-1">#</a>Team roles</h2>
+<p>Set your team&#39;s shared goals first, then give each person a role. Rotate from the roles you had in Unit 1.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Owns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Incident lead</td>
+<td>The plan, the timeline and the team&#39;s shared goals</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>Collecting and explaining the diagnostic data</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>The report and the logs</td>
+</tr>
+<tr>
+<td>Verifier and AI-use reviewer</td>
+<td>Checking every fix and approving every AI prompt before it is sent</td>
+</tr>
+</tbody></table>
+<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2>
+<ul>
+<li><strong>Restore first, then explain.</strong> The class needs the lab back. Fix what stops people working before you write anything long.</li>
+<li><strong>Your report must include</strong> what users said stopped working and which devices were affected; your diagnostic data, explained (indicator lights, <code>ping</code> results, IP configurations); probable causes and the solutions you considered; proof that everything works again; and recommendations to prevent it.</li>
+<li><strong>The AI collaboration appendix.</strong> Your team uses AI to help organize notes and draft sections. The appendix shows how you used it, your redacted prompts, your redaction check, and what you kept, checked or rejected.</li>
+<li><strong>The final report keeps the real values.</strong> AI-assisted drafts use placeholders, and the team puts the real values back.</li>
+<li><strong>No AI? There is another path.</strong> If your team writes the report without AI, your teacher gives you a redacted-summary task to show the same skill.</li>
+</ul>
+<blockquote>
+<p><strong>Heads up</strong></p>
+<p>Work only on the lab equipment assigned to your team. Change one thing at a time and log it. Nothing unredacted goes to AI: no passwords, real-looking addresses, device names or configuration exports. Your AI-use reviewer approves every prompt before it is sent.</p>
+</blockquote>
+<h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>By the end of the day</th>
+<th>Show your teacher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · Organize</td>
+<td>Your team has shared goals and roles, and you have gathered every user report.</td>
+<td>Goals, roles and the report list</td>
+</tr>
+<tr>
+<td>2–3 · Diagnose and fix</td>
+<td>Every fault has a theory and a fix, each logged.</td>
+<td>Troubleshooting logs</td>
+</tr>
+<tr>
+<td>4 · Verify</td>
+<td>You have proof that every station works again.</td>
+<td>Verification evidence</td>
+</tr>
+<tr>
+<td>5 · Draft</td>
+<td>The report is drafted, with AI help from redacted inputs only.</td>
+<td>Draft and AI-use log</td>
+</tr>
+<tr>
+<td>6 · Review and submit</td>
+<td>Every AI-drafted section has been checked against your evidence.</td>
+<td>Final report</td>
+</tr>
+</tbody></table>
+<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2>
+<ol>
+<li>Which reports describe the same problem, and which describe different ones?</li>
+<li>What do the working devices have in common, and what is different about the broken ones?</li>
+<li>Which fault would you fix first to get the most people working again?</li>
+<li>Is any symptom misleading? What looks like one problem but is really another?</li>
+<li>What did AI get right in your drafts, and what did your evidence prove wrong?</li>
+</ol>
+<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+<p>Use what you need. You won&#39;t need all of these, and you may find others.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Indicator lights on the router, access point and stations</td>
+<td>Power, link and activity at a glance</td>
+</tr>
+<tr>
+<td><code>ping</code></td>
+<td>Whether one device can reach another</td>
+</tr>
+<tr>
+<td><code>ipconfig</code> or <code>ip addr</code></td>
+<td>A station&#39;s IP address, subnet mask and gateway</td>
+</tr>
+<tr>
+<td>Winbox, WebFig or SSH</td>
+<td>Looking at the router and access point settings</td>
+</tr>
+<tr>
+<td>Cable tester</td>
+<td>Whether a cable works</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Tip</strong></p>
+<p>Fix the fault that stops the most people first, and log each change as you make it. Your log becomes most of your report.</p>
+</blockquote>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Your incident report, with the AI collaboration appendix (or the redacted-summary task).</li>
+<li><input disabled="" type="checkbox"> Your team&#39;s troubleshooting logs.</li>
+<li><input disabled="" type="checkbox"> Your AI-use log and redaction checks.</li>
+<li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
+</ul>
+<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+<ol>
+<li>Which fault was hardest to find, and what finally pointed you to it?</li>
+<li>Describe one thing you kept out of an AI prompt, and why it had to stay out.</li>
+<li>How did your role help the team, and what would you do differently next time?</li>
+</ol>
+<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Beginning</th>
+<th>Developing</th>
+<th>Proficient</th>
+<th>Advanced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Diagnosis and fix</td>
+<td>Faults not found</td>
+<td>Some faults fixed</td>
+<td>Every fault found, fixed and logged</td>
+<td>Every fault fixed, with the reason each fix worked</td>
+</tr>
+<tr>
+<td>Evidence and verification</td>
+<td>No data</td>
+<td>Data collected but not explained</td>
+<td>Data explained; every station proven working</td>
+<td>Also shows why a misleading symptom was not the cause</td>
+</tr>
+<tr>
+<td>Incident report</td>
+<td>Missing parts</td>
+<td>Most parts, unclear</td>
+<td>All parts, clear for the principal</td>
+<td>Clear, with recommendations tied to each cause</td>
+</tr>
+<tr>
+<td>AI and network data</td>
+<td>Shared passwords, keys or internal details with AI</td>
+<td>Avoided obvious secrets, but shared some internal details</td>
+<td>Used AI for team work with all secrets kept out; redaction check shown</td>
+<td>Wrote an AI-use guideline other teams could follow</td>
+</tr>
+<tr>
+<td>Teamwork</td>
+<td>No shared goals</td>
+<td>Goals or roles unclear</td>
+<td>Shared goals, clear roles, work finished</td>
+<td>Roles rotated well and the team helped each other meet deadlines</td>
+</tr>
+</tbody></table>
+<p>Credits: the school, its people and the user reports are made up for this course. The scenario follows the College Board&#39;s Unit 2 scenario, Computer Lab Disconnected. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">ai-ed.omegabluecs.com</a></p>
+</article>
+    </main>
+  </div>
+  <footer class="foot">
+    <p>Part of the <a href="https://parallax-labs.org/ai-edu/ap-networking-course/">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
+    Source: <a href="https://github.com/parallax-labs-hq/apnet-course-repo">parallax-labs-hq/apnet-course-repo</a> · MIT License.</p>
+    <p class="muted">Parallax Labs · an independent project. Lab work happens only on the isolated lab network.</p>
+  </footer>
+</body>
+</html>
