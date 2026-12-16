@@ -422,7 +422,12 @@ const WM_NAME = COURSE.wordmark || COURSE.name.replace(/^AP\s+/i, "");
 // Pathway tag beside the name: three pips (cyan, purple, pink = courses 1-3), this course's lit.
 const WM_STEP = Number(COURSE.pathwayStep || (/course (\d)/i.exec(COURSE.eyebrow || "") || [])[1] || 0);
 const WM_TAG = WM_STEP ? `<span class="wm-tag" aria-hidden="true"><span class="wm-pips">${[1, 2, 3].map((n) => `<b class="pip-${n}${n === WM_STEP ? " on" : ""}"></b>`).join("")}</span><span>Course ${WM_STEP}</span><span>Digital Tech</span></span>` : "";
-const WORDMARK = `${WM_AP ? `<span class="wm-ap" aria-hidden="true"><i>A</i><i>P</i></span>` : ""}<span class="wm-name" data-text="${esc(WM_NAME)}" aria-hidden="true"><span>${esc(WM_NAME)}</span></span>${WM_TAG}`;
+// Title art: site-src/assets/art/title.webp (transparent, wide) replaces the wordmark in the
+// header and the big hero title. Without it the CSS wordmark + pathway tag are used.
+const TITLE_ART = art("title");
+const TITLE_IMG = (cls) => `<img class="${cls}" src="${TITLE_ART}" alt="${esc(COURSE.name)}">`;
+const WORDMARK_CSS = `${WM_AP ? `<span class="wm-ap" aria-hidden="true"><i>A</i><i>P</i></span>` : ""}<span class="wm-name" data-text="${esc(WM_NAME)}" aria-hidden="true"><span>${esc(WM_NAME)}</span></span>${WM_TAG}`;
+const WORDMARK = TITLE_ART ? TITLE_IMG("title-art") : WORDMARK_CSS;
 const ICON_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>`;
 // Section divider A: a patch cable with a packet running along it.
 const divider = () => `<div class="divider" aria-hidden="true"><span class="jack"></span><span class="packet"></span></div>`;
@@ -486,7 +491,7 @@ const velaCard = (l) => card(l.href, `${velaKind(l)} · ${l.minutes ? `${l.minut
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">${esc(COURSE.eyebrow)}</p>
-        <h1>${esc(words.slice(0, -1).join(" "))} <span class="lean-text">${esc(words[words.length - 1])}</span></h1>
+        ${TITLE_ART ? `<h1 class="hero-title-art">${TITLE_IMG("")}</h1>` : `<h1>${esc(words.slice(0, -1).join(" "))} <span class="lean-text">${esc(words[words.length - 1])}</span></h1>`}
         <p class="lede">${esc(COURSE.lede)}</p>
         <p class="actions">
           <a class="button" href="/start/">Start here</a>
