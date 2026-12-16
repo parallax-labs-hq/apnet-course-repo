@@ -56,12 +56,34 @@ pre code { background: none; padding: 0; color: #d9d4ea; }
 .top { position: sticky; top: 0; z-index: 10; background: rgba(8, 8, 15, 0.94); border-bottom: 1px solid var(--line); }
 .top::after { content: ""; display: block; height: 2px; background: var(--lean-gradient); }
 .top-inner { display: flex; align-items: center; gap: 1.5rem; padding: 0.6rem 1.5rem; }
-.brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--text); }
-.brand span { display: flex; flex-direction: column; line-height: 1.1; }
-.brand b { font: 700 1.15rem var(--font-heading); }
-.brand small { color: var(--muted); font: 500 0.72rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+/* Way back to parallax-labs.org: chevron + Parallax Labs mark, split off by a rule. */
+.px-home { display: flex; align-items: center; gap: 0.25rem; padding-right: 1.1rem; margin-right: -0.4rem; border-right: 1px solid var(--line-strong); text-decoration: none; color: var(--muted); }
+.px-home .px-mark { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px var(--line-strong); transition: transform 0.15s ease; }
+.px-back { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s ease; }
+.px-home:hover, .px-home:focus-visible { color: var(--text); }
+.px-home:hover .px-back { transform: translateX(-3px); }
+.px-home:hover .px-mark { transform: scale(1.06); }
+
+/* Course wordmark: stacked AP tag + big name with an offset outline twin. */
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--text); }
+.wm-ap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05rem; padding: 0.2rem 0.32rem; border: 1.5px solid var(--lean); border-radius: 4px; font: 600 0.68rem/1 var(--font-mono); color: var(--lean); }
+.wm-ap i { font-style: normal; }
+.wm-name { position: relative; isolation: isolate; display: inline-block; font: 700 1.85rem/1 var(--font-heading); letter-spacing: -0.01em; text-transform: uppercase; }
+.wm-name > span { position: relative; z-index: 1; background: linear-gradient(90deg, #fff 0%, #fff 35%, var(--lean) 75%, var(--lean-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.08em; }
+.wm-name::before { content: attr(data-text); position: absolute; left: 0; top: 0; z-index: 0; color: transparent; -webkit-text-stroke: 1px var(--lean-2); transform: translate(3px, 3px); opacity: 0.75; transition: transform 0.25s ease; pointer-events: none; }
+.brand:hover .wm-name::before, .brand:focus-visible .wm-name::before { transform: translate(5px, 5px); }
+.brand:hover { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .wm-name::before, .px-back, .px-home .px-mark { transition: none; } }
+.wm-tag { display: grid; grid-template-columns: auto; gap: 0.12rem; padding-left: 0.65rem; margin-left: 0.15rem; border-left: 1px solid var(--line-strong); font: 500 0.62rem/1.15 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.wm-pips { display: flex; gap: 3px; margin-bottom: 0.15rem; }
+.wm-pips b { width: 12px; height: 3px; border-radius: 2px; opacity: 0.28; }
+.wm-pips b.on { opacity: 1; }
+.pip-1 { background: var(--cyan); } .pip-2 { background: var(--purple); } .pip-3 { background: var(--magenta, #f472d0); }
+@media (max-width: 1300px) { .wm-tag { display: none; } }
+.foot-px { display: inline-flex; align-items: center; gap: 0.35rem; vertical-align: middle; }
+.foot-px .px-mark { width: 18px; height: 18px; }
 .top nav ul { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
-.top nav a { color: var(--muted); text-decoration: none; font: 500 0.95rem var(--font-heading); }
+.top nav a { color: var(--muted); text-decoration: none; white-space: nowrap; font: 500 0.95rem var(--font-heading); }
 .top nav a:hover, .top nav a[aria-current="page"] { color: var(--text); }
 .top nav a[aria-current="page"] { border-bottom: 2px solid var(--lean); padding-bottom: 0.15rem; }
 .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: var(--radius); padding: 0.35rem 0.8rem; font: 500 0.9rem var(--font-heading); }
@@ -165,6 +187,9 @@ thead:not(:has(th:not(:empty))) { display: none; }
 }
 @media (max-width: 860px) {
   .top-inner { flex-wrap: wrap; gap: 0.8rem; }
+  .wm-name { font-size: 1.45rem; }
+  .px-home { padding-right: 0.7rem; margin-right: 0; }
+  .wm-tag { display: none; }
   .menu-btn { display: block; }
   .top nav { display: none; width: 100%; }
   .top nav.open { display: block; }

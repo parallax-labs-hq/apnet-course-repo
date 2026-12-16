@@ -352,10 +352,11 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="/" aria-label="${COURSE.name} home">
-        <img src="/assets/logo.svg" alt="" width="34" height="34">
-        <span><b>${COURSE.name}</b><small>AI Education · Parallax Labs</small></span>
+      <a class="px-home" href="https://parallax-labs.org/" title="Back to Parallax Labs" aria-label="Back to Parallax Labs">
+        <svg class="px-back" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13"/></svg>
+        ${PX_MARK}
       </a>
+      <a class="brand wordmark" href="/" aria-label="${COURSE.name} home">${WORDMARK}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
       <nav id="top-nav" aria-label="Main"><ul>
         ${NAV.map(([h, t]) => `<li><a href="${h}"${h === url ? ' aria-current="page"' : ""}>${t}</a></li>`).join("\n        ")}
@@ -384,7 +385,7 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
   <footer class="foot">
     <p>Part of the <a href="${COURSE.curriculum}">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
     Source: <a href="https://github.com/${COURSE.repo}">${COURSE.repo}</a> · MIT License.</p>
-    <p class="muted">Parallax Labs · an independent project.${COURSE.footerNote ? ` ${COURSE.footerNote}` : ""}</p>
+    <p class="muted"><a class="foot-px" href="https://parallax-labs.org/">${PX_MARK.replaceAll("px-g", "px-g2")}Parallax Labs</a> · an independent project.${COURSE.footerNote ? ` ${COURSE.footerNote}` : ""}</p>
   </footer>
 </body>
 </html>
@@ -411,6 +412,17 @@ const ICONS = {
 };
 const icon = (name, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${ICONS[name] || ""}</svg>`;
 // One shared gradient for style A icons, in the course colors.
+// Header: Parallax Labs mark (back to parallax-labs.org) + the course wordmark.
+// The wordmark splits "AP <Name>" into a stacked AP tag and the big name, drawn twice
+// (a lean-colored outline offset behind the solid name: two vantage points, "parallax").
+// course.json "wordmark" overrides the big name (default: the name after "AP ").
+const PX_MARK = `<svg class="px-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="px-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472d0"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#0f1020"/><path d="M6 25 L16 8 L26 25" fill="none" stroke="url(#px-g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="25" r="2.8" fill="#22d3ee"/><circle cx="26" cy="25" r="2.8" fill="#f472d0"/><circle cx="16" cy="8" r="2.8" fill="#a78bfa"/></svg>`;
+const WM_AP = /^AP\s+/i.test(COURSE.name);
+const WM_NAME = COURSE.wordmark || COURSE.name.replace(/^AP\s+/i, "");
+// Pathway tag beside the name: three pips (cyan, purple, pink = courses 1-3), this course's lit.
+const WM_STEP = Number(COURSE.pathwayStep || (/course (\d)/i.exec(COURSE.eyebrow || "") || [])[1] || 0);
+const WM_TAG = WM_STEP ? `<span class="wm-tag" aria-hidden="true"><span class="wm-pips">${[1, 2, 3].map((n) => `<b class="pip-${n}${n === WM_STEP ? " on" : ""}"></b>`).join("")}</span><span>Course ${WM_STEP}</span><span>Digital Tech</span></span>` : "";
+const WORDMARK = `${WM_AP ? `<span class="wm-ap" aria-hidden="true"><i>A</i><i>P</i></span>` : ""}<span class="wm-name" data-text="${esc(WM_NAME)}" aria-hidden="true"><span>${esc(WM_NAME)}</span></span>${WM_TAG}`;
 const ICON_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>`;
 // Section divider A: a patch cable with a packet running along it.
 const divider = () => `<div class="divider" aria-hidden="true"><span class="jack"></span><span class="packet"></span></div>`;
