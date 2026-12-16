@@ -6,7 +6,7 @@ AP Networking is new. The College Board is piloting it in 2026–27 and launches
 
 | Date | What | Notes |
 |---|---|---|
-| Fri, May 7, 2027, 12 p.m. local time | AP Networking pilot exam | **Pilot schools only.** Ask your AP coordinator whether our school is giving it. |
+| Fri, May 7, 2027, 12 p.m. local time | AP Networking pilot exam | Our school is a pilot school, so you take this exam in May 2027. Your AP coordinator confirms the room and start time. |
 | May 17 to 21, 2027 | Late testing | Only for conflicts or emergencies, arranged through your AP coordinator. |
 | May 2028 | First national AP Networking Exam | The exact date comes with the College Board's 2028 schedule. |
 
