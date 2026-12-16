@@ -1,7 +1,8 @@
 /* Course student site (shared by every course repo; copy it unchanged).
    Brand: vela/docs/brand.md. Same SOC-wall look as parallax-labs.org: dark room,
    panels as screens. Each course has its own colors, set by "lean" in course.json
-   (milo 2026-12-15: AP Networking cyan/blue, AP Cybersecurity pink/red, AP CSP purple). */
+   (milo 2026-12-16: colors follow the pathway gradient: AP CSP cyan, AP Networking purple,
+   AP Cybersecurity pink. Red vs blue team colors stay inside the labs.) */
 
 @font-face { font-family: "Space Grotesk"; src: url("/assets/fonts/space-grotesk.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("/assets/fonts/atkinson-hyperlegible-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
