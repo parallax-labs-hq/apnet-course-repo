@@ -126,7 +126,7 @@ main { min-width: 0; max-width: 72rem; }
 
 .grid { display: grid; gap: 1rem; }
 .quick { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); margin-bottom: 2rem; }
-.units { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); }
+.units { grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); }
 .card { text-decoration: none; color: var(--text); margin: 0; transition: border-color 0.15s, transform 0.15s; }
 .card:hover { color: var(--text); border-color: var(--line-strong); transform: translateY(-2px); }
 .card-body { display: block; padding: 0.9rem 1rem 1rem; }
@@ -196,16 +196,22 @@ thead:not(:has(th:not(:empty))) { display: none; }
   .layout { grid-template-columns: 1fr; }
   .side { display: none; }
 }
-@media (max-width: 860px) {
+/* Header images never squeeze: everything in the bar keeps its size except the search box,
+   and the bar switches to the compact (menu button) layout before space runs out. */
+.px-home, .px-home .px-mark, .brand, .top nav, .clock { flex-shrink: 0; }
+.top-inner .search { min-width: 9rem; }
+@media (max-width: 1240px) {
   .top-inner { flex-wrap: wrap; gap: 0.8rem; }
   .wm-name { font-size: 1.45rem; }
-  .px-home { padding-right: 0.7rem; margin-right: 0; }
+  .px-home { margin-right: 0; }
   .wm-tag { display: none; }
   .menu-btn { display: block; }
   .top nav { display: none; width: 100%; }
   .top nav.open { display: block; }
   .top nav ul { flex-direction: column; gap: 0.6rem; }
   .search { width: 100%; margin-left: 0; order: 3; }
+}
+@media (max-width: 860px) {
   .facts div { grid-template-columns: 1fr; gap: 0.1rem; }
   table { display: block; overflow-x: auto; }
 }
@@ -292,7 +298,8 @@ main > section { margin-bottom: 2.5rem; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .live-dot { animation: none; } }
 
-@media (max-width: 1100px) { .hero-grid { grid-template-columns: 1fr; min-height: 0; } .clock { display: none; } .clock + .search { margin-left: auto; } }
+@media (max-width: 1100px) { .hero-grid { grid-template-columns: 1fr; min-height: 0; } }
+@media (max-width: 1500px) { .clock { display: none; } .clock + .search { margin-left: auto; } }
 @media (max-width: 860px) {
   .hero { padding-top: 3rem; }
   .hero-shade { background: linear-gradient(180deg, rgba(8, 8, 15, 0.6) 0%, rgba(8, 8, 15, 0.88) 45%, var(--room) 100%); }
