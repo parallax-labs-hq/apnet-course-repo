@@ -308,7 +308,6 @@ const THEME_JS = existsSync(join(SRC, "assets", "theme.js"));
 
 // ---------- page shell ----------
 const NAV = [
-  ["/", "Home"],
   ["/start/", "Start here"],
   ["/#units", "Units"],
   ["/calendar/", "Calendar"],
