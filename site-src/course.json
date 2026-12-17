@@ -5,7 +5,7 @@
   "curriculum": "https://parallax-labs.org/ai-edu/ap-networking-course/",
   "aiEd": "https://parallax-labs.org/ai-edu/",
   "velaCourse": "apnet",
-  "kindsNote": "**Labs** are short skill drills (2 to 3 periods, one skill, often where an AI skill is scored). **Projects** are week-long team scenarios with a client, a mission and a deliverable. **Vela projects** are multi-phase missions on the Vela SOC platform.",
+  "kindsNote": "**Labs** are short skill drills (2 to 3 periods, one skill, often where an AI skill is scored). **Projects** are week-long team scenarios with a client, a mission and a deliverable. **Campaigns** are multi-phase missions on the Vela SOC platform.",
   "theme": "net",
   "lean": "--lean: #a78bfa; --lean-2: #8b5cf6; --lean-gradient: linear-gradient(90deg, #a78bfa, #8b5cf6);",
   "eyebrow": "Student site · Digital Technology pathway, course 2",
@@ -21,7 +21,7 @@
   ],
   "handoutsCard": "Troubleshooting log, AI-use log, redaction checklist.",
   "tools": {
-    "title": "Tools and Vela labs",
+    "title": "Tools and campaigns",
     "card": "RouterOS, WinBox, Raspberry Pi and the Vela SOC labs.",
     "lede": "What you work with in the lab, with official links only. Install software only on devices your teacher approves.",
     "equipment": { "file": "course-guide/lab-safety-and-setup.md", "keep": ["Equipment"] },
