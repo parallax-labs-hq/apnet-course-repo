@@ -57,12 +57,10 @@ pre code { background: none; padding: 0; color: #d9d4ea; }
 .top { position: sticky; top: 0; z-index: 10; background: rgba(8, 8, 15, 0.94); border-bottom: 1px solid var(--line); }
 .top::after { content: ""; display: block; height: 2px; background: var(--lean-gradient); }
 .top-inner { display: flex; align-items: center; gap: 1.5rem; padding: 0.6rem 1.5rem; }
-/* Way back to parallax-labs.org: chevron + Parallax Labs mark, split off by a rule. */
+/* Way back to parallax-labs.org: the Parallax Labs mark, split off by a rule. */
 .px-home { display: flex; align-items: center; gap: 0.25rem; padding-right: 1.1rem; margin-right: -0.4rem; border-right: 1px solid var(--line-strong); text-decoration: none; color: var(--muted); }
 .px-home .px-mark { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px var(--line-strong); transition: transform 0.15s ease; }
-.px-back { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s ease; }
 .px-home:hover, .px-home:focus-visible { color: var(--text); }
-.px-home:hover .px-back { transform: translateX(-3px); }
 .px-home:hover .px-mark { transform: scale(1.06); }
 
 /* Course wordmark: stacked AP tag + big name with an offset outline twin. */
@@ -74,7 +72,7 @@ pre code { background: none; padding: 0; color: #d9d4ea; }
 .wm-name::before { content: attr(data-text); position: absolute; left: 0; top: 0; z-index: 0; color: transparent; -webkit-text-stroke: 1px var(--lean-2); transform: translate(3px, 3px); opacity: 0.75; transition: transform 0.25s ease; pointer-events: none; }
 .brand:hover .wm-name::before, .brand:focus-visible .wm-name::before { transform: translate(5px, 5px); }
 .brand:hover { color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .wm-name::before, .px-back, .px-home .px-mark { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .wm-name::before, .px-home .px-mark { transition: none; } }
 .wm-tag { display: grid; grid-template-columns: auto; gap: 0.12rem; padding-left: 0.65rem; margin-left: 0.15rem; border-left: 1px solid var(--line-strong); font: 500 0.62rem/1.15 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .wm-pips { display: flex; gap: 3px; margin-bottom: 0.15rem; }
 .wm-pips b { width: 12px; height: 3px; border-radius: 2px; opacity: 0.28; }
