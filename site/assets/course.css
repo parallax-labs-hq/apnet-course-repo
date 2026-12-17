@@ -57,8 +57,8 @@ pre code { background: none; padding: 0; color: #d9d4ea; }
 .top { position: sticky; top: 0; z-index: 10; background: rgba(8, 8, 15, 0.94); border-bottom: 1px solid var(--line); }
 .top::after { content: ""; display: block; height: 2px; background: var(--lean-gradient); }
 .top-inner { display: flex; align-items: center; gap: 1.5rem; padding: 0.6rem 1.5rem; }
-/* Way back to parallax-labs.org: the Parallax Labs mark, split off by a rule. */
-.px-home { display: flex; align-items: center; gap: 0.25rem; padding-right: 1.1rem; margin-right: -0.4rem; border-right: 1px solid var(--line-strong); text-decoration: none; color: var(--muted); }
+/* Way back to parallax-labs.org: the Parallax Labs mark. */
+.px-home { display: flex; align-items: center; margin-right: -0.6rem; text-decoration: none; color: var(--muted); }
 .px-home .px-mark { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px var(--line-strong); transition: transform 0.15s ease; }
 .px-home:hover, .px-home:focus-visible { color: var(--text); }
 .px-home:hover .px-mark { transform: scale(1.06); }
