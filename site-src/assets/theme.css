@@ -56,7 +56,7 @@
 .theme-net .card.has-art:hover { box-shadow: 0 0 24px -10px var(--lean); }
 
 /* Hero topology (theme.js draws it): sits over the art, under the copy. */
-.net-topo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0.9; }
+.net-topo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0.8; }
 
 /* Network console: header button + terminal dialog. */
 .net-console-btn { display: inline-flex; align-items: center; gap: 0.45rem; font: 600 0.78rem var(--font-mono); color: var(--text); background: rgba(139, 92, 246, 0.12); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.35rem 0.6rem; cursor: pointer; white-space: nowrap; }

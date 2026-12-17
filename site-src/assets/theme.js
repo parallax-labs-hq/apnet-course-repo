@@ -43,7 +43,7 @@
         a = nodes[i]; b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy);
         if (d > LINK) continue;
         var near = Math.hypot((a.x + b.x) / 2 - mouse.x, (a.y + b.y) / 2 - mouse.y) < 140;
-        ctx.strokeStyle = near ? "rgba(233,226,255," + (0.55 * (1 - d / LINK)) + ")" : "rgba(196,181,253," + (0.38 * (1 - d / LINK)) + ")";
+        ctx.strokeStyle = near ? "rgba(233,226,255," + (0.55 * (1 - d / LINK)) + ")" : "rgba(167,139,250," + (0.3 * (1 - d / LINK)) + ")";
         ctx.lineWidth = near ? 1.4 : 0.8;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         if (packets.length < 26 && Math.random() < (near ? 0.02 : 0.0012)) packets.push({ a: a, b: b, t: 0, s: 0.008 + Math.random() * 0.012 });
@@ -51,16 +51,16 @@
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
         // Dark halo first so dots read over the bright art on the right, not just the shaded left.
-        ctx.fillStyle = "rgba(8,8,15,0.7)";
+        ctx.fillStyle = "rgba(8,8,15,0.45)";
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r + 1.6, 0, 6.283); ctx.fill();
-        ctx.fillStyle = a.r > 3 ? "rgba(245,243,255,1)" : "rgba(221,214,254,0.9)";
+        ctx.fillStyle = a.r > 3 ? "rgba(196,181,253,0.75)" : "rgba(167,139,250,0.55)";
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
       }
       for (i = packets.length - 1; i >= 0; i--) {
         var p = packets[i]; p.t += p.s;
         if (p.t >= 1) { packets.splice(i, 1); continue; }
         var x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
-        ctx.fillStyle = "rgba(245,243,255,0.95)"; ctx.shadowColor = "#a78bfa"; ctx.shadowBlur = 10;
+        ctx.fillStyle = "rgba(221,214,254,0.85)"; ctx.shadowColor = "#a78bfa"; ctx.shadowBlur = 10;
         ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
       }
     }
