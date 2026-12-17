@@ -446,7 +446,9 @@ const card = (href, label, title, text = "", cls = "", ico = "", attrs = "") =>
   `<a class="panel card ${cls}" href="${href}"${attrs}><span class="panel-bar">${label}</span><span class="card-body">${ico ? icon(ico) : ""}<b>${title}</b>${text ? `<span>${text}</span>` : ""}</span></a>`;
 
 // Art strip on a card: site-src/assets/art/<key>.webp, same 16:9 framing as the unit cards.
-const artCard = (key, html) => { const pic = art(key); return pic ? html.replace('<a class="panel card ', `<a class="panel card has-art `).replace('<span class="panel-bar">', `<span class="card-art" style="background-image:url('${pic}')" aria-hidden="true"></span><span class="panel-bar">`) : html; };
+// The card strip uses its own file (card-<key>.webp) so a home page never shows the same
+// scene twice; the page banner keeps <key>.webp (one picture per page).
+const artCard = (key, html) => { const pic = art(`card-${key}`); return pic ? html.replace('<a class="panel card ', `<a class="panel card has-art `).replace('<span class="panel-bar">', `<span class="card-art" style="background-image:url('${pic}')" aria-hidden="true"></span><span class="panel-bar">`) : html; };
 
 // ---------- build ----------
 rmSync(OUT, { recursive: true, force: true });
@@ -611,7 +613,7 @@ for (const u of units) {
   const body = `
     <section class="panel"><div class="panel-bar"><span>You will be able to</span></div><div class="panel-body"><ul>
       ${u.objectives.map((o) => `<li>${inline(o, `${UNITS}/${u.dir}/README.md`)}</li>`).join("")}</ul></div></section>
-    ${labCards || u.projects.length ? `<section id="projects"><h2>${u.labs.length ? "Labs and project" : "Project"}${u.projects.length > 1 ? "s" : ""}</h2><div class="grid quick">
+    ${labCards || u.projects.length ? `<section id="projects"><h2>${u.labs.length ? "Labs and project" : "Project"}${u.projects.length > 1 ? "s" : ""}</h2>${COURSE.kindsNote ? `<p class="muted small kinds">${inline(COURSE.kindsNote, "README.md")}</p>` : ""}<div class="grid quick">
       ${labCards}
       ${u.projects.map((p, i) => card(p.url, u.projects.length > 1 ? `Project ${u.n}.${(posix.basename(p.file).match(/^p(\d+)/) || [, i + 1])[1]}` : "Unit project", esc(p.title), esc(p.mission.replace(/\*\*/g, "")), "accent")).join("")}
     </div></section>` : ""}
