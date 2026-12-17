@@ -80,3 +80,9 @@
 @media (max-width: 860px) { .net-console-btn kbd { display: none; } }
 @media (prefers-reduced-motion: reduce) { .theme-net .divider .packet, .theme-net .unit:hover .unit-art::after, .theme-net #top-nav a:hover::after { animation: none; } }
 @media print { .net-topo, .net-console-btn { display: none !important; } .theme-net { background: none; } }
+
+/* TEMPORARY gradient trials (remove once a gradient is picked) */
+.grad-trials { padding: 2rem 1.5rem; display: grid; gap: 2rem; background: #08080f; border-bottom: 1px solid var(--line); }
+.grad-trial { display: grid; grid-template-columns: 11rem 1fr 22rem; align-items: center; gap: 1rem; font: 600 0.78rem var(--font-mono); color: #c9c9d6; }
+.grad-trial .bar { height: 3px; border-radius: 2px; }
+.grad-trial .hex { opacity: 0.7; font-weight: 400; }
