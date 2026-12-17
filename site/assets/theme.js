@@ -16,11 +16,15 @@
     function size() {
       W = hero.clientWidth; H = hero.clientHeight;
       c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var want = Math.round((W * H) / 26000);
+      var want = Math.round((W * H) / 17000);
       while (nodes.length < want) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: Math.random() < 0.18 ? 3.2 : 1.8 });
       nodes.length = want;
+      // After a shrink, pull any stranded nodes back inside so the whole hero stays covered.
+      nodes.forEach(function (n) { if (n.x > W) n.x = Math.random() * W; if (n.y > H) n.y = Math.random() * H; });
     }
     size(); window.addEventListener("resize", size);
+    // The hero can change height without a window resize (fonts, art, monitor loading): track the box itself.
+    if ("ResizeObserver" in window) new ResizeObserver(function () { if (hero.clientWidth !== W || hero.clientHeight !== H) size(); }).observe(hero);
     hero.addEventListener("mousemove", function (e) { var b = hero.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
     hero.addEventListener("mouseleave", function () { mouse.x = mouse.y = -999; });
     var visible = true;
@@ -39,14 +43,17 @@
         a = nodes[i]; b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy);
         if (d > LINK) continue;
         var near = Math.hypot((a.x + b.x) / 2 - mouse.x, (a.y + b.y) / 2 - mouse.y) < 140;
-        ctx.strokeStyle = near ? "rgba(233,226,255," + (0.55 * (1 - d / LINK)) + ")" : "rgba(167,139,250," + (0.28 * (1 - d / LINK)) + ")";
+        ctx.strokeStyle = near ? "rgba(233,226,255," + (0.55 * (1 - d / LINK)) + ")" : "rgba(196,181,253," + (0.38 * (1 - d / LINK)) + ")";
         ctx.lineWidth = near ? 1.4 : 0.8;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         if (packets.length < 26 && Math.random() < (near ? 0.02 : 0.0012)) packets.push({ a: a, b: b, t: 0, s: 0.008 + Math.random() * 0.012 });
       }
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
-        ctx.fillStyle = a.r > 3 ? "rgba(196,181,253,0.9)" : "rgba(167,139,250,0.6)";
+        // Dark halo first so dots read over the bright art on the right, not just the shaded left.
+        ctx.fillStyle = "rgba(8,8,15,0.7)";
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r + 1.6, 0, 6.283); ctx.fill();
+        ctx.fillStyle = a.r > 3 ? "rgba(245,243,255,1)" : "rgba(221,214,254,0.9)";
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
       }
       for (i = packets.length - 1; i >= 0; i--) {
