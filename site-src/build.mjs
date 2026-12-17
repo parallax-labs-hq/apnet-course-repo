@@ -435,6 +435,9 @@ const divider = () => `<div class="divider" aria-hidden="true"><span class="jack
 const card = (href, label, title, text = "", cls = "", ico = "", attrs = "") =>
   `<a class="panel card ${cls}" href="${href}"${attrs}><span class="panel-bar">${label}</span><span class="card-body">${ico ? icon(ico) : ""}<b>${title}</b>${text ? `<span>${text}</span>` : ""}</span></a>`;
 
+// Art strip on a card: site-src/assets/art/<key>.webp, same 16:9 framing as the unit cards.
+const artCard = (key, html) => { const pic = art(key); return pic ? html.replace('<a class="panel card ', `<a class="panel card has-art `).replace('<span class="panel-bar">', `<span class="card-art" style="background-image:url('${pic}')" aria-hidden="true"></span><span class="panel-bar">`) : html; };
+
 // ---------- build ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "assets", "fonts"), { recursive: true });
@@ -533,11 +536,11 @@ const velaCard = (l) => card(l.href, `${velaKind(l)} · ${l.minutes ? `${l.minut
   }).join("\n");
   const body = `
   <section class="grid quick">
-    ${card("/start/", "Day 1", "Start here", esc(COURSE.startCard), "accent", "terminal")}
-    ${card("/calendar/", "When", "Course calendar", "What we work on each month.", "", "calendar")}
-    ${card("/handouts/", "Print", "Handouts", esc(COURSE.handoutsCard), "", "print")}
-    ${card("/tools/", "Use", COURSE.tools.title, esc(COURSE.tools.card), "", (COURSE.icons || {}).tools || "router")}
-    ${COURSE.apExam ? card("/ap-exam/", "May", "AP Exam", esc(COURSE.apExam.card), "", "flag") : ""}
+    ${artCard("start", card("/start/", "Day 1", "Start here", esc(COURSE.startCard), "accent", "terminal"))}
+    ${artCard("calendar", card("/calendar/", "When", "Course calendar", "What we work on each month.", "", "calendar"))}
+    ${artCard("handouts", card("/handouts/", "Print", "Handouts", esc(COURSE.handoutsCard), "", "print"))}
+    ${artCard("tools", card("/tools/", "Use", COURSE.tools.title, esc(COURSE.tools.card), "", (COURSE.icons || {}).tools || "router"))}
+    ${COURSE.apExam ? artCard("ap-exam", card("/ap-exam/", "May", "AP Exam", esc(COURSE.apExam.card), "", "flag")) : ""}
   </section>
   ${divider()}
   <section id="units">
@@ -578,7 +581,7 @@ const velaCard = (l) => card(l.href, `${velaKind(l)} · ${l.minutes ? `${l.minut
     return { id, heading: sec.heading, html: md(d.md, sec.file, { fresh: false }) };
   });
   page({
-    url: "/start/", title: "Start here", eyebrow: "Week 1",
+    banner: art("start"), url: "/start/", title: "Start here", eyebrow: "Week 1",
     lede: esc(COURSE.startLede),
     body: `<nav class="toc panel"><div class="panel-bar"><span>On this page</span></div><div class="panel-body"><ol>
       ${parts.map((p) => `<li><a href="#${p.id}">${esc(p.heading)}</a></li>`).join("")}${(COURSE.startToc || []).map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ol></div></nav>
@@ -651,7 +654,7 @@ for (const u of units) {
     ...units.filter((u) => u.handouts.length).map((u) => `<h2>Unit ${u.n} · ${esc(u.title)}</h2><div class="grid quick">${u.handouts.map((h) => card(h.url, "Handout", esc(h.title), esc(h.intro))).join("")}</div>`),
   ];
   page({
-    url: "/handouts/", title: "Handouts", eyebrow: "Print or fill in",
+    banner: art("handouts"), url: "/handouts/", title: "Handouts", eyebrow: "Print or fill in",
     lede: "Print them, or fill them in on your device.",
     body: groups.join("\n"),
   });
@@ -679,7 +682,7 @@ for (const p of bigProjects) {
 {
   const d = doc(PACING, { drop: ["Weekly rhythm", "Key dates"] });
   page({
-    url: "/calendar/", title: "Course calendar", eyebrow: esc(COURSE.calendarEyebrow || "2027–28"),
+    banner: art("calendar"), url: "/calendar/", title: "Course calendar", eyebrow: esc(COURSE.calendarEyebrow || "2027–28"),
     lede: "The year at a glance. Days are estimates; your class calendar has the exact dates.",
     body: `<article class="prose">${md(d.md.replace(/^Built around[^\n]*\n/m, ""), PACING)}</article>`,
   });
@@ -689,7 +692,7 @@ for (const p of bigProjects) {
 if (COURSE.apExam) {
   const d = doc(COURSE.apExam.file);
   page({
-    url: "/ap-exam/", title: d.title || "AP Exam", eyebrow: "College Board",
+    banner: art("ap-exam"), url: "/ap-exam/", title: d.title || "AP Exam", eyebrow: "College Board",
     lede: esc(COURSE.apExam.lede || "Exam dates, official College Board resources and how to get ready."),
     body: `<article class="prose">${md(d.md, COURSE.apExam.file)}</article>`,
   });
@@ -707,7 +710,7 @@ if (COURSE.apExam) {
       ${rows.map(([t, u, t2, u2]) => `<tr><td>${esc(t)}</td><td><a href="${u}" rel="noopener">${esc((new URL(u).host + new URL(u).pathname.replace(/\/$/, "")).slice(0, 48))}</a></td><td>${t2 ? `<a href="${u2}" rel="noopener">${esc(t2)}</a>` : ""}</td></tr>`).join("\n")}
       </tbody></table>`;
   page({
-    url: "/tools/", title: T.title, eyebrow: "Equipment and software",
+    banner: art("tools"), url: "/tools/", title: T.title, eyebrow: "Equipment and software",
     lede: esc(T.lede),
     body: `${velaHtml ? `<section><h2>${VELA_WORD}</h2><p><a href="https://parallax-labs.org/#vela">Vela</a> is the Parallax Labs SOC platform: you watch, detect and explain traffic on the lab network. Labs open in the Parallax Labs guides.</p>${velaHtml}</section>` : ""}
       ${eq ? `<section class="prose">${md(eq.md, T.equipment.file)}</section>` : ""}

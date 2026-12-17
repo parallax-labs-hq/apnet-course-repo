@@ -126,7 +126,7 @@ main { min-width: 0; max-width: 72rem; }
 .panel-body ul { margin: 0; padding-left: 1.2rem; }
 
 .grid { display: grid; gap: 1rem; }
-.quick { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); margin-bottom: 2rem; }
+.quick { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); margin-bottom: 2rem; }
 .units { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); }
 .card { text-decoration: none; color: var(--text); margin: 0; transition: border-color 0.15s, transform 0.15s; }
 .card:hover { color: var(--text); border-color: var(--line-strong); transform: translateY(-2px); }
@@ -134,6 +134,13 @@ main { min-width: 0; max-width: 72rem; }
 .card-body b { display: block; font: 600 1.05rem var(--font-heading); margin-bottom: 0.25rem; }
 .card-body span { color: var(--muted); font-size: 0.93rem; }
 .card.accent .panel-bar { border-top-color: var(--lean-2); color: var(--lean-2); }
+/* Art strip on quick cards (site-src/assets/art/<key>.webp): art on top, a slow zoom on hover. */
+.card.has-art { display: flex; flex-direction: column; overflow: hidden; }
+.card-art { display: block; aspect-ratio: 16 / 7; background-size: cover; background-position: center 45%; border-top: 2px solid var(--lean); border-bottom: 1px solid var(--line); transition: transform 0.4s ease, filter 0.4s ease; filter: saturate(0.9) brightness(0.85); }
+.card.has-art:hover .card-art { transform: scale(1.04); filter: saturate(1.05) brightness(1); }
+.card.has-art .panel-bar { border-top: 0; }
+.card.has-art .card-body .icon { display: none; }
+@media (prefers-reduced-motion: reduce) { .card-art { transition: none; } .card.has-art:hover .card-art { transform: none; } }
 .unit { margin: 0; }
 .unit h3 { margin-top: 0; }
 .unit h3 a { color: var(--text); text-decoration: none; }
@@ -295,7 +302,7 @@ main > section { margin-bottom: 2.5rem; }
   .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-head.has-banner { padding-top: 6rem; }
 }
-@media print { .hero-art, .hero-shade, .banner, .console, .stat-row, .unit-art, .clock { display: none !important; } .hero { padding: 0; } .page-head.has-banner { padding: 0; border: 0; } }
+@media print { .hero-art, .hero-shade, .banner, .console, .stat-row, .unit-art, .card-art, .clock { display: none !important; } .hero { padding: 0; } .page-head.has-banner { padding: 0; border: 0; } }
 
 /* ---------- Vector parts (milo's picks 2026-12-15) ---------- */
 /* Icons: style A (default) gradient line; style B (.icon-b) white line with course-color detail */
