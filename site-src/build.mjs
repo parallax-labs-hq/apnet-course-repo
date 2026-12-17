@@ -432,9 +432,11 @@ const WM_TAG = WM_STEP ? `<span class="wm-tag" aria-hidden="true"><span class="w
 // Title art: site-src/assets/art/title.webp (transparent, wide) replaces the wordmark in the
 // header and the big hero title. Without it the CSS wordmark + pathway tag are used.
 const TITLE_ART = art("title");
-const TITLE_IMG = (cls) => `<img class="${cls}" src="${TITLE_ART}" alt="${esc(COURSE.name)}">`;
+const TITLE_IMG = (cls, src = TITLE_ART) => `<img class="${cls}" src="${src}" alt="${esc(COURSE.name)}">`;
+// Optional slimmer header version: site-src/assets/art/title-nav.webp (falls back to title.webp).
+const NAV_ART = art("title-nav") || TITLE_ART;
 const WORDMARK_CSS = `${WM_AP ? `<span class="wm-ap" aria-hidden="true"><i>A</i><i>P</i></span>` : ""}<span class="wm-name" data-text="${esc(WM_NAME)}" aria-hidden="true"><span>${esc(WM_NAME)}</span></span>${WM_TAG}`;
-const WORDMARK = TITLE_ART ? TITLE_IMG("title-art") : WORDMARK_CSS;
+const WORDMARK = TITLE_ART ? TITLE_IMG("title-art", NAV_ART) : WORDMARK_CSS;
 const ICON_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>`;
 // Section divider A: a patch cable with a packet running along it.
 // Each course restyles it in its theme.css; the extra spans (d-a, d-b, d-c) are free for that.
