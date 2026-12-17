@@ -299,6 +299,13 @@ const monthSpan = (text = "") => {
   return found.length ? [Math.min(...found), Math.max(...found)] : null;
 };
 
+// ---------- course theme ----------
+// Shared files (build.mjs, course.css, course.js) stay identical in every course repo.
+// Each course's own look lives in site-src/assets/theme.css and theme.js (not shared),
+// switched on by course.json "theme" (body class theme-<name>).
+const THEME_CSS = existsSync(join(SRC, "assets", "theme.css"));
+const THEME_JS = existsSync(join(SRC, "assets", "theme.js"));
+
 // ---------- page shell ----------
 const NAV = [
   ["/", "Home"],
@@ -345,9 +352,11 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
   ${COURSE.lean ? `<style>:root{${COURSE.lean}}</style>` : ""}
+  ${THEME_CSS ? `<link rel="stylesheet" href="/assets/theme.css">` : ""}
   <script src="/assets/course.js" defer></script>
+  ${THEME_JS ? `<script src="/assets/theme.js" defer></script>` : ""}
 </head>
-<body>
+<body class="theme-${esc(COURSE.theme || "base")}" data-page="${esc(url)}">
   ${ICON_DEFS}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="top">
@@ -430,7 +439,8 @@ const WORDMARK_CSS = `${WM_AP ? `<span class="wm-ap" aria-hidden="true"><i>A</i>
 const WORDMARK = TITLE_ART ? TITLE_IMG("title-art") : WORDMARK_CSS;
 const ICON_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="icon-lean" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" style="stop-color:var(--lean)"/><stop offset="1" style="stop-color:var(--lean-2)"/></linearGradient></defs></svg>`;
 // Section divider A: a patch cable with a packet running along it.
-const divider = () => `<div class="divider" aria-hidden="true"><span class="jack"></span><span class="packet"></span></div>`;
+// Each course restyles it in its theme.css; the extra spans (d-a, d-b, d-c) are free for that.
+const divider = () => `<div class="divider" aria-hidden="true"><span class="jack"></span><span class="packet"></span><span class="d-a"></span><span class="d-b"></span><span class="d-c"></span></div>`;
 
 const card = (href, label, title, text = "", cls = "", ico = "", attrs = "") =>
   `<a class="panel card ${cls}" href="${href}"${attrs}><span class="panel-bar">${label}</span><span class="card-body">${ico ? icon(ico) : ""}<b>${title}</b>${text ? `<span>${text}</span>` : ""}</span></a>`;
@@ -520,7 +530,7 @@ const velaCard = (l) => card(l.href, `${velaKind(l)} · ${l.minutes ? `${l.minut
   </section>`;
   const unitCards = units.map((u) => {
     const pic = art(`unit-${u.n}`);
-    return `<article class="panel unit reveal">
+    return `<article class="panel unit reveal" data-unit="${u.n}">
     <a class="unit-art${pic ? "" : " unit-art-blank"}" href="${u.url}" tabindex="-1" aria-hidden="true"${pic ? ` style="background-image:url('${pic}')"` : ""}>${pic ? "" : `<span>${u.n}</span>`}</a>
     <div class="panel-bar"><span>Unit ${u.n}</span><span>${esc(u.months.replace(/\s*\(.*?\)/g, ""))}${u.days ? ` · ${u.days}` : ""}</span></div>
     <div class="panel-body">

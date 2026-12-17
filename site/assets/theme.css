@@ -1,0 +1,82 @@
+/* AP Networking theme: electrical, connections (purple). Only this course loads this file.
+   Shared look stays in course.css; this adds the course's own type, divider, card details,
+   hero topology and the network console (theme.js). */
+
+@font-face { font-family: "Orbitron"; src: url("/assets/fonts/orbitron.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
+
+.theme-net {
+  --font-display: "Orbitron", var(--font-heading);
+  --volt: #c4b5fd;
+  --spark: #f5f3ff;
+  /* faint circuit-board room: solder dots + traces */
+  background-color: var(--room);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(167, 139, 250, 0.09) 1px, transparent 1.6px),
+    linear-gradient(90deg, transparent 49.6%, rgba(139, 92, 246, 0.035) 50%, transparent 50.4%);
+  background-size: 28px 28px, 224px 224px;
+}
+.theme-net h1, .theme-net .section-head h2 { font-family: var(--font-display); letter-spacing: 0.02em; font-weight: 800; }
+.theme-net h1 { font-size: clamp(2rem, 3.8vw, 3rem); }
+.theme-net .section-head h2 { text-transform: uppercase; font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.theme-net .section-head .eyebrow::before { content: "◇ "; color: var(--lean); }
+
+/* Nav: a charge runs under the link you point at. */
+.theme-net #top-nav a { position: relative; }
+.theme-net #top-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: linear-gradient(90deg, transparent, var(--spark), var(--lean), transparent); background-size: 200% 100%; opacity: 0; transition: opacity 0.2s; }
+.theme-net #top-nav a:hover::after { opacity: 1; animation: net-charge 0.9s linear infinite; }
+@keyframes net-charge { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Divider: a circuit trace with a jog, solder pads and an electron that sparks at the bend. */
+.theme-net .divider { height: 30px; margin: 2.8rem 0; }
+.theme-net .divider::before { left: 14px; right: auto; width: calc(42% - 14px); top: 6px; height: 2px; background: linear-gradient(90deg, var(--lean), var(--lean-2)); box-shadow: 0 0 6px rgba(167, 139, 250, 0.45); }
+.theme-net .divider .d-a { position: absolute; left: 42%; top: 6px; width: 23px; height: 2px; background: var(--lean-2); transform-origin: 0 50%; transform: rotate(45deg); box-shadow: 0 0 6px rgba(167, 139, 250, 0.45); }
+.theme-net .divider::after { content: ""; position: absolute; left: calc(42% + 16px); right: 0; top: 22px; height: 2px; background: linear-gradient(90deg, var(--lean-2), rgba(139, 92, 246, 0.5) 50%, transparent); }
+.theme-net .divider .jack { top: 0; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--lean); background: var(--room); box-shadow: 0 0 8px var(--lean); }
+.theme-net .divider .jack::after { content: ""; position: absolute; inset: 3px; height: auto; border-radius: 50%; background: var(--lean); }
+.theme-net .divider .d-c { position: absolute; left: calc(42% + 12px); top: 17px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--lean-2); background: var(--room); }
+.theme-net .divider .d-b { position: absolute; right: 18%; top: 18px; width: 10px; height: 10px; border-radius: 2px; border: 2px solid rgba(167, 139, 250, 0.55); transform: rotate(45deg); }
+.theme-net .divider .packet { top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--spark); box-shadow: 0 0 8px 3px var(--lean), -10px 0 10px -2px var(--lean-2); animation: net-electron 5.5s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+@keyframes net-electron {
+  0% { left: 16px; top: 3px; opacity: 0; }
+  4% { opacity: 1; }
+  40% { left: calc(42% - 4px); top: 3px; }
+  46% { left: calc(42% + 13px); top: 19px; box-shadow: 0 0 16px 7px var(--spark), 0 0 30px 10px var(--lean); }
+  50% { box-shadow: 0 0 8px 3px var(--lean), -10px 0 10px -2px var(--lean-2); }
+  92% { opacity: 1; }
+  100% { left: calc(100% - 10px); top: 19px; opacity: 0; }
+}
+
+/* Unit cards: four port LEDs on the art; they blink like link lights when you point at the card. */
+.theme-net .unit { position: relative; }
+.theme-net .unit .unit-art { position: relative; }
+.theme-net .unit .unit-art::after { content: ""; position: absolute; right: 12px; bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 12px 0 0 #4ade80, 24px 0 0 var(--lean), 36px 0 0 rgba(255, 255, 255, 0.25); transform: translateX(-36px); opacity: 0.85; }
+.theme-net .unit:hover .unit-art::after { animation: net-leds 0.5s steps(2) infinite; }
+@keyframes net-leds { 50% { box-shadow: 12px 0 0 rgba(74, 222, 128, 0.25), 24px 0 0 var(--spark), 36px 0 0 #4ade80; background: rgba(74, 222, 128, 0.3); } }
+.theme-net .unit:hover { border-color: var(--lean); box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.25), 0 0 28px -8px var(--lean); }
+.theme-net .card.has-art:hover { box-shadow: 0 0 24px -10px var(--lean); }
+
+/* Hero topology (theme.js draws it): sits over the art, under the copy. */
+.net-topo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; opacity: 0.75; }
+
+/* Network console: header button + terminal dialog. */
+.net-console-btn { display: inline-flex; align-items: center; gap: 0.45rem; font: 600 0.78rem var(--font-mono); color: var(--text); background: rgba(139, 92, 246, 0.12); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.35rem 0.6rem; cursor: pointer; white-space: nowrap; }
+.net-console-btn:hover { border-color: var(--lean); box-shadow: 0 0 14px -4px var(--lean); }
+.net-console-btn kbd { font: inherit; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3rem; }
+.net-console { width: min(760px, 94vw); padding: 0; border: 1px solid var(--lean); border-radius: 8px; background: #07060f; color: #e9e3ff; box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.2), 0 30px 80px -20px rgba(139, 92, 246, 0.6); }
+.net-console::backdrop { background: rgba(4, 3, 10, 0.72); backdrop-filter: blur(3px); }
+.net-console .bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); font: 600 0.75rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.net-console .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3f3a5a; }
+.net-console .bar i:first-child { background: var(--lean); box-shadow: 0 0 8px var(--lean); }
+.net-console .bar span { margin-left: 0.4rem; flex: 1; }
+.net-console .bar button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; }
+.net-console .out { height: min(52vh, 420px); overflow: auto; padding: 0.8rem 1rem 0.4rem; font: 0.9rem/1.55 var(--font-mono); white-space: pre-wrap; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px); }
+.net-console .out .p { color: var(--lean); }
+.net-console .out .ok { color: #4ade80; }
+.net-console .out .dim { color: var(--muted); }
+.net-console .out a { color: var(--volt); }
+.net-console form { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem 0.9rem; font: 0.9rem var(--font-mono); }
+.net-console form label { color: var(--lean); white-space: nowrap; }
+.net-console input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; caret-color: var(--lean); }
+@media (max-width: 860px) { .net-console-btn kbd { display: none; } }
+@media (prefers-reduced-motion: reduce) { .theme-net .divider .packet, .theme-net .unit:hover .unit-art::after, .theme-net #top-nav a:hover::after { animation: none; } }
+@media print { .net-topo, .net-console-btn { display: none !important; } .theme-net { background: none; } }
