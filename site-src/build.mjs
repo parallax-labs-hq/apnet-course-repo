@@ -474,9 +474,11 @@ for (const l of vela) {
 // Vela lab cards open a pop-up preview (pop-up style B: alert card, gradient rail).
 // Without JavaScript the card is a plain link to the guide.
 const velaKind = (l) => (l.kind === "campaign" ? "Campaign" : "Vela lab");
-const velaCard = (l) => card(l.href, `${velaKind(l)} · ${l.minutes ? `${l.minutes} min` : esc(l.mode || "")}`, esc(l.title), l.scenario ? `Scenario ${esc(l.scenario.split(" ")[0])}` : "", "", "", ` data-modal="m-${esc(l.id)}"`)
+// Class days at 50 minutes a period (milo: show days, not minutes).
+const classDays = (m) => { const d = Math.max(1, Math.round(m / 50)); return `${d} day${d === 1 ? "" : "s"}`; };
+const velaCard = (l) => card(l.href, `${velaKind(l)} · ${l.minutes ? classDays(l.minutes) : esc(l.mode || "")}`, esc(l.title), l.scenario ? `Scenario ${esc(l.scenario.split(" ")[0])}` : "", "", "", ` data-modal="m-${esc(l.id)}"`)
   + `<dialog class="modal" id="m-${esc(l.id)}" aria-labelledby="m-${esc(l.id)}-t">
-    <div class="modal-bar"><span class="tag">${esc(l.mode || "Lab")}</span><span>${velaKind(l)}${l.minutes ? ` · ${l.minutes} min` : ""}</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="modal-bar"><span class="tag">${esc(l.mode || "Lab")}</span><span>${velaKind(l)}${l.minutes ? ` · ${classDays(l.minutes)}` : ""}</span><button class="modal-close" type="button" data-close aria-label="Close">✕</button></div>
     <div class="modal-body">
       <h3 id="m-${esc(l.id)}-t">${esc(l.title)}</h3>
       ${l.scenario ? `<p><b>Scenario:</b> ${esc(l.scenario)}</p>` : ""}
