@@ -79,11 +79,11 @@ pre code { background: none; padding: 0; color: #d9d4ea; }
 .wm-pips b.on { opacity: 1; }
 .pip-1 { background: var(--cyan); } .pip-2 { background: var(--purple); } .pip-3 { background: var(--magenta, #f472d0); }
 @media (max-width: 1300px) { .wm-tag { display: none; } }
-.title-art { display: block; height: 56px; width: auto; margin: 6px 0; flex-shrink: 0; max-width: none; }
+.title-art { display: block; height: 36px; width: auto; margin: 0; flex-shrink: 0; max-width: none; }
 .hero-title-art { margin: 0.2rem 0 0.6rem -0.6rem; line-height: 0; }
 .hero-title-art img { display: block; width: auto; max-width: min(100%, 40rem); max-height: 13rem; height: auto; }
-@media (max-width: 1180px) { .title-art { height: 40px; margin: 4px 0; } }
-@media (max-width: 860px) { .title-art { height: 34px; } }
+@media (max-width: 1180px) { .title-art { height: 34px; } }
+@media (max-width: 860px) { .title-art { height: 32px; } }
 .foot-px { display: inline-flex; align-items: center; gap: 0.35rem; vertical-align: middle; }
 .foot-px .px-mark { width: 18px; height: 18px; }
 .top nav ul { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
