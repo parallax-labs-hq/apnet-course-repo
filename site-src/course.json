@@ -7,7 +7,7 @@
   "velaCourse": "apnet",
   "kindsNote": "**Labs** are short skill drills (2 to 3 periods, one skill, often where an AI skill is scored). **Projects** are week-long team scenarios with a client, a mission and a deliverable. **Campaigns** are multi-phase missions on the Vela SOC platform.",
   "theme": "net",
-  "lean": "--lean: #a78bfa; --lean-2: #8b5cf6; --lean-gradient: linear-gradient(90deg, #a78bfa, #8b5cf6);",
+  "lean": "--lean: #a78bfa; --lean-2: #8b5cf6; --lean-gradient: linear-gradient(90deg, #60a5fa, #8b5cf6 50%, #a855f7);",
   "eyebrow": "Student site · Digital Technology pathway, course 2",
   "lede": "Everything you need for the course in one place: units, labs, projects, handouts and tools. Build, secure and fix real networks on the isolated lab network.",
   "facts": ["Course", "Grade band", "Length", "Lab equipment"],
