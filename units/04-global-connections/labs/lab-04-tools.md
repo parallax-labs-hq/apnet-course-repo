@@ -132,23 +132,6 @@ for score, row in alerts:
           f"failed_logins={row.failed_logins}")
 ```
 
-## Expected output (answer key: teacher only)
+## Answer key (teacher)
 
-This repo is public, so students could find this key. To make a fresh set, change the planted events in `make_lab_flows.py` (their times, devices or values), rerun both scripts, and write your own key from the output.
-
-Running `python make_lab_flows.py` then `python watch_network.py` gives 5 alerts:
-
-| Score | Window | Device | What it is | True or false alarm |
-|---|---|---|---|---|
-| −25.10 | day6-21:00 | MEDIA-PI | A scheduled media library update: a large download at night | **False alarm** (unusual but expected) |
-| −16.49 | day6-13:40 | CAM-1 | 25 failed logins and many connections to a camera: someone guessing passwords | **True alarm** |
-| −9.52 | day6-10:20 | PC-02 | 480 connections to 300 ports in 10 minutes: a port scan | **True alarm** |
-| −5.53 | day6-02:10 | PC-03 | 950 MB sent at 2 a.m.: possible data exfiltration | **True alarm** |
-| −0.45 | day6-08:50 | PC-04 | One failed login during class: a typo | **False alarm** |
-
-With `python watch_network.py 0.01`, there are 9 alerts: the same 3 true alarms plus 6 false alarms. This shows the tradeoff between sensitivity and false alarms (the NET-5 Advanced level).
-
-Notes for teaching:
-
-- The **most unusual** alert is a false alarm, so the score alone doesn't decide. A person checks the context (the scheduled update).
-- The 2 a.m. upload scores as less unusual than the media update, even though it's the more dangerous event. Unusual and dangerous are different questions.
+The expected output, the true and false alarm sorting and the tuning results are on the private instructor site (AP Networking answer keys, Lab 4), so students can't find them here. To make a fresh set, change the planted events in `make_lab_flows.py` (their times, devices or values), rerun both scripts, and write your own key from the output.
