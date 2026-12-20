@@ -15,7 +15,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve, posix } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { marked } from "marked";
 import matter from "gray-matter";
 
@@ -306,6 +306,17 @@ const monthSpan = (text = "") => {
 const THEME_CSS = existsSync(join(SRC, "assets", "theme.css"));
 const THEME_JS = existsSync(join(SRC, "assets", "theme.js"));
 
+// ---------- comic panels ----------
+// Student guides (labs and projects) are read on screens, so they get a comic page
+// layout: art panels beside lists, a splash at the top, a closing strip (comic.js, shared
+// with the parallax-labs.org guides). Art: site-src/assets/art/panels/ + panels.json.
+const COMIC_JS = join(SRC, "assets", "comic.js");
+const PANELS = join(SRC, "assets", "art", "panels", "panels.json");
+const COMIC = existsSync(COMIC_JS) && existsSync(PANELS) ? (await import(pathToFileURL(COMIC_JS).href), globalThis.PxComic) : null;
+const PANEL_POOL = COMIC ? JSON.parse(readFileSync(PANELS, "utf8")).map((p) => ({ ...p, src: `/assets/art/panels/${p.file}` })) : [];
+const comic = (html, seed, kicker, closer) =>
+  COMIC ? `<article class="prose comic">${COMIC.layout(html, { pool: PANEL_POOL, seed, kicker, closer })}</article>` : `<article class="prose">${html}</article>`;
+
 // ---------- page shell ----------
 const NAV = [
   ["/start/", "Start here"],
@@ -351,6 +362,7 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
   ${COURSE.lean ? `<style>:root{${COURSE.lean}}</style>` : ""}
+  ${COMIC ? `<link rel="stylesheet" href="/assets/comic.css">` : ""}
   ${THEME_CSS ? `<link rel="stylesheet" href="/assets/theme.css">` : ""}
   <script src="/assets/course.js" defer></script>
   ${THEME_JS ? `<script src="/assets/theme.js" defer></script>` : ""}
@@ -457,7 +469,9 @@ mkdirSync(join(OUT, "assets", "fonts"), { recursive: true });
 mkdirSync(join(OUT, "assets", "art"), { recursive: true });
 for (const f of readdirSync(join(SRC, "assets"), { recursive: true })) {
   const from = join(SRC, "assets", f);
-  if (/\.(css|js|svg|woff2|txt|webp)$/.test(f)) copyFileSync(from, join(OUT, "assets", f));
+  if (!/\.(css|js|svg|woff2|txt|webp)$/.test(f)) continue;
+  mkdirSync(dirname(join(OUT, "assets", f)), { recursive: true });
+  copyFileSync(from, join(OUT, "assets", f));
 }
 
 const vela = await velaLabs();
@@ -639,7 +653,7 @@ for (const u of units) {
     const d = doc(l.file);
     page({
       url: l.url, title: d.title, eyebrow: `<a href="${u.url}">Unit ${u.n} · ${esc(u.title)}</a>`,
-      body: `<article class="prose">${md(d.md, l.file)}</article>`,
+      body: l.tools ? `<article class="prose">${md(d.md, l.file)}</article>` : comic(md(d.md, l.file), l.url, `Unit ${u.n} · ${u.title}`, "End of lab"),
     });
   }
   for (const p of u.projects) {
@@ -651,7 +665,7 @@ for (const u of units) {
         ${stats.length ? `<ul class="stats">${stats.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
         ${p.pdf ? `<a class="button" href="${p.pdf}" download>Download the printable brief (PDF)</a>` : ""}
       </div>
-      <article class="prose">${md(d.md, p.file)}</article>`,
+      ${comic(md(d.md, p.file), p.url, `Unit ${u.n} · ${d.data.subtitle || "Unit project"}`, "End of project")}`,
     });
   }
 }
@@ -693,7 +707,7 @@ for (const p of bigProjects) {
       ${stats.length ? `<ul class="stats">${stats.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
       ${p.pdf ? `<a class="button" href="${p.pdf}" download>Download the printable guide (PDF)</a>` : ""}
     </div>
-    <article class="prose">${md(d.md, p.file)}</article>`,
+    ${comic(md(d.md, p.file), p.url, p.subtitle || "Project", "End of project")}`,
   });
 }
 

@@ -1,0 +1,176 @@
+[
+ {
+  "file": "core-switch-room-cable-purple-10.webp",
+  "family": "core-switch-room",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "core-switch-room-shield-purple-09.webp",
+  "family": "core-switch-room",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "core-switch-room-shield-purple-11.webp",
+  "family": "core-switch-room",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "exam-hall-back-row-sparks-purple-02.webp",
+  "family": "exam-hall-back-row-sparks",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hero-aisle-coil-laptop-purple-01.webp",
+  "family": "hero-aisle-coil-laptop",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hero-aisle-coil-laptop-purple-03.webp",
+  "family": "hero-aisle-coil-laptop",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hero-aisle-coil-laptop-purple-04.webp",
+  "family": "hero-aisle-coil-laptop",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "holo-network-map-purple-12.webp",
+  "family": "holo-network-map",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "holo-network-map-purple-13.webp",
+  "family": "holo-network-map",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hooded-figure-monitor-cave-purple-01.webp",
+  "family": "hooded-figure-monitor-cave",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hooded-figure-monitor-cave-purple-02.webp",
+  "family": "hooded-figure-monitor-cave",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hooded-figure-monitor-cave-purple-03.webp",
+  "family": "hooded-figure-monitor-cave",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "hooded-figure-server-aisle-blue-purple.webp",
+  "family": "hooded-figure-server-aisle",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "noc-defender-laptop-purple-07.webp",
+  "family": "noc-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "noc-defender-monitor-wall-purple-05.webp",
+  "family": "noc-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "noc-defender-monitor-wall-purple-06.webp",
+  "family": "noc-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "noc-defender-monitor-wall-purple-08.webp",
+  "family": "noc-defender",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "noc-network-wall-cyan-purple-04.webp",
+  "family": "noc-network-wall",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "noc-world-map-clocks-purple-02.webp",
+  "family": "noc-world-map",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "noc-world-map-clocks-purple-cyan-01.webp",
+  "family": "noc-world-map",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "server-corridor-figure-skylight-purple.webp",
+  "family": "server-corridor-figure-skylight",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "server-corridor-glass-racks-purple-14.webp",
+  "family": "server-corridor-glass-racks",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "server-corridor-glass-racks-purple-16.webp",
+  "family": "server-corridor-glass-racks",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "server-room-hooded-cables-purple-01.webp",
+  "family": "server-room-hooded-cables",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "server-room-hooded-cables-purple-02.webp",
+  "family": "server-room-hooded-cables",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "tools-crimp-bench-purple-01.webp",
+  "family": "tools-crimp-bench",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "tools-crimp-bench-purple-02.webp",
+  "family": "tools-crimp-bench",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "tools-crimp-bench-purple-03.webp",
+  "family": "tools-crimp-bench",
+  "fx": 0.5,
+  "fy": 0.5
+ },
+ {
+  "file": "tools-crimp-bench-purple-04.webp",
+  "family": "tools-crimp-bench",
+  "fx": 0.5,
+  "fy": 0.5
+ }
+]

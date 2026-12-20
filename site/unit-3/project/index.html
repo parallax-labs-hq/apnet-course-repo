@@ -16,6 +16,7 @@
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
   <style>:root{--lean: #a78bfa; --lean-2: #8b5cf6; --lean-gradient: linear-gradient(90deg, #3b8cff, #9b30ff 50%, #b026ff);}</style>
+  <link rel="stylesheet" href="/assets/comic.css">
   <link rel="stylesheet" href="/assets/theme.css">
   <script src="/assets/course.js" defer></script>
   <script src="/assets/theme.js" defer></script>
@@ -72,7 +73,7 @@
         <ul class="stats"><li><b>340</b><span>expected users</span></li><li><b>5</b><span>user groups</span></li><li><b>5</b><span>days</span></li></ul>
         <a class="button" href="/unit-3/project/s3a-game-day-network-student.pdf" download>Download the printable brief (PDF)</a>
       </div>
-      <article class="prose"><blockquote>
+      <article class="prose comic"><div class="cx-splash-wrap"><figure class="cx-panel cx-splash cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/tools-crimp-bench-purple-04.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">Unit 3 · Scenario 3A · Event network design</span><span class="cx-num">01</span></span></figure></div><blockquote>
 <p><strong>Your mission</strong></p>
 <p>Design the network for a one-day gaming tournament with a live audience and an online livestream. Hand the event director an <strong>event network document</strong> that covers every device, every user group and how you keep the stream and the matches running.</p>
 </blockquote>
@@ -82,7 +83,7 @@
 <p>The event director, Ms. Nakamura, wrote to your team: &quot;Last year another school ran this event, and their Wi-Fi dropped during the final. The stream froze and a match had to be replayed. I need a plan that keeps players, the stream and the judges connected no matter how many people show up. Tell me what to buy and how to set it up.&quot;</p>
 <p>What network does the tournament need, and how will you prove it can handle game day?</p>
 </blockquote>
-<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2>
+<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2><figure class="cx-panel cx-strip cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/core-switch-room-shield-purple-11.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">02</span></span></figure>
 <table>
 <thead>
 <tr>
@@ -107,7 +108,7 @@
 <td>An event network document, and one piece of it built and verified in a RouterOS virtual machine</td>
 </tr>
 </tbody></table>
-<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2>
+<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2><figure class="cx-panel cx-strip" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-glass-racks-purple-14.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">03</span></span></figure>
 <p>The event details from Ms. Nakamura:</p>
 <table>
 <thead>
@@ -161,7 +162,7 @@ Wiring:   Two network wall jacks on the stage. No other wired drops in the gym.
 Internet: One school uplink to the gym, 500 Mbps down / 100 Mbps up.
 Power:    Enough outlets for the player stations; extension cords allowed on the floor.
 </code></pre>
-<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2>
+<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2><div class="cx-row cx-row-tall cx-left"><div class="cx-text">
 <ul>
 <li><strong>Your document must include:</strong> a device list by user group; wired or wireless for each device, with a reason; a segmentation diagram (VLANs, subnets, SSIDs); how many switches, ports and access points you need; an addressing plan (subnets, gateways, DHCP pools, static devices); firewall rules between segments, in order, and guest controls.</li>
 <li><strong>The AI section.</strong> Ask an AI chat assistant for a design, then evaluate it: what you kept, changed or rejected, and why. If your team works without AI, your teacher gives you a printed AI design to evaluate.</li>
@@ -173,7 +174,7 @@ Power:    Enough outlets for the player stations; extension cords allowed on the
 <p><strong>Heads up</strong></p>
 <p>The event is made up. Prompts to AI include only the event details on this page, never real network details from the lab or your school. Build and test only in your assigned virtual machines.</p>
 </blockquote>
-<h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2>
+</div><figure class="cx-panel cx-tall cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hero-aisle-coil-laptop-purple-01.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">04</span></span></figure></div><h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2><figure class="cx-panel cx-strip" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/holo-network-map-purple-12.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">05</span></span></figure>
 <table>
 <thead>
 <tr>
@@ -208,7 +209,7 @@ Power:    Enough outlets for the player stations; extension cords allowed on the
 <td>Final document</td>
 </tr>
 </tbody></table>
-<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2>
+<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2><div class="cx-row cx-row-inset"><div class="cx-text">
 <ol>
 <li>Which devices should never share a network segment, and why?</li>
 <li>Which devices need a cable, and which can use wireless? What happens to wireless when 300 phones arrive?</li>
@@ -216,7 +217,7 @@ Power:    Enough outlets for the player stations; extension cords allowed on the
 <li>What did the AI&#39;s design get wrong, leave out or make too complicated?</li>
 <li>What happens if one switch or one access point fails during the final?</li>
 </ol>
-<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+</div><figure class="cx-panel cx-inset cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-defender-laptop-purple-07.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">06</span></span></figure></div><h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2><figure class="cx-panel cx-strip cx-s2" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hooded-figure-monitor-cave-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">07</span></span></figure>
 <p>Use what you need. You won&#39;t need all of these, and you may find others.</p>
 <table>
 <thead>
@@ -250,20 +251,20 @@ Power:    Enough outlets for the player stations; extension cords allowed on the
 <p><strong>Tip</strong></p>
 <p>Start from the user groups, not the equipment. Once you know who must be kept apart and who needs what, the segments and rules follow.</p>
 </blockquote>
-<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2><div class="cx-row cx-row-inset cx-left"><div class="cx-text">
 <ul>
 <li><input disabled="" type="checkbox"> Your event network document, with the AI section.</li>
 <li><input disabled="" type="checkbox"> Proof that your RouterOS piece works (screenshots or exported test results, with passwords removed).</li>
 <li><input disabled="" type="checkbox"> Your AI-use log and redaction checks.</li>
 <li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
 </ul>
-<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+</div><figure class="cx-panel cx-inset cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-figure-skylight-purple.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">08</span></span></figure></div><h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2><div class="cx-row cx-row-inset"><div class="cx-text">
 <ol>
 <li>Which design choice would you defend first if the event director pushed back, and why?</li>
 <li>What did evaluating the AI&#39;s design teach you about writing a good prompt?</li>
 <li>How is AI changing the job of someone who designs networks like this one?</li>
 </ol>
-<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+</div><figure class="cx-panel cx-inset" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hooded-figure-server-aisle-blue-purple.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">09</span></span></figure></div><h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2><figure class="cx-panel cx-strip cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-network-wall-cyan-purple-04.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">10</span></span></figure>
 <table>
 <thead>
 <tr>
@@ -325,7 +326,7 @@ Power:    Enough outlets for the player stations; extension cords allowed on the
 </tr>
 </tbody></table>
 <p>Credits: the school, the event, its people and the event details are made up for this course. The scenario follows the College Board&#39;s Unit 3 scenario, Game Day Network Design. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">parallax-labs.org/ai-edu</a></p>
-</article>
+<div class="cx-end cx-end-3" aria-hidden="true"><figure class="cx-panel cx-end cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-room-hooded-cables-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">11</span></span></figure><figure class="cx-panel cx-end cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-world-map-clocks-purple-cyan-01.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">12</span></span></figure><figure class="cx-panel cx-end cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/exam-hall-back-row-sparks-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">End of project</span><span class="cx-num">13</span></span></figure></div></article>
     </main>
   </div>
   <footer class="foot">

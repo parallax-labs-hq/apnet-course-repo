@@ -16,6 +16,7 @@
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
   <style>:root{--lean: #a78bfa; --lean-2: #8b5cf6; --lean-gradient: linear-gradient(90deg, #3b8cff, #9b30ff 50%, #b026ff);}</style>
+  <link rel="stylesheet" href="/assets/comic.css">
   <link rel="stylesheet" href="/assets/theme.css">
   <script src="/assets/course.js" defer></script>
   <script src="/assets/theme.js" defer></script>
@@ -72,7 +73,7 @@
         <ul class="stats"><li><b>1</b><span>lab network</span></li><li><b>4</b><span>team roles</span></li><li><b>6</b><span>days</span></li></ul>
         <a class="button" href="/unit-2/project/s2a-incident-report-student.pdf" download>Download the printable brief (PDF)</a>
       </div>
-      <article class="prose"><blockquote>
+      <article class="prose comic"><div class="cx-splash-wrap"><figure class="cx-panel cx-splash cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-defender-monitor-wall-purple-08.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">Unit 2 · Scenario 2A · Network troubleshooting incident report</span><span class="cx-num">01</span></span></figure></div><blockquote>
 <p><strong>Your mission</strong></p>
 <p>Get a broken computer lab working again as fast as you can, then explain what went wrong. Your team hands the principal an <strong>incident report</strong> with the root causes, the evidence, how you fixed it and how to keep it from happening again.</p>
 </blockquote>
@@ -82,7 +83,7 @@
 <p>Mr. Delgado sent this message to the support inbox: &quot;Half the room can&#39;t get online and one station is just dark. I have the same class again after lunch. Can you get us running, and tell me what happened so I can explain it to the principal?&quot;</p>
 <p>What broke, how did you fix it, and what should the school change so it doesn&#39;t happen again?</p>
 </blockquote>
-<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2>
+<h2 id="at-a-glance"><a class="anchor" href="#at-a-glance" aria-hidden="true" tabindex="-1">#</a>At a glance</h2><figure class="cx-panel cx-strip cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/holo-network-map-purple-13.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">02</span></span></figure>
 <table>
 <thead>
 <tr>
@@ -107,7 +108,7 @@
 <td>An incident report with an AI collaboration appendix</td>
 </tr>
 </tbody></table>
-<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2>
+<h2 id="what-you-have"><a class="anchor" href="#what-you-have" aria-hidden="true" tabindex="-1">#</a>What you have</h2><figure class="cx-panel cx-strip" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hooded-figure-monitor-cave-purple-03.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">03</span></span></figure>
 <ul>
 <li><strong>The lab.</strong> Your teacher sets up the &quot;computer lab&quot; from lab equipment: a router, an access point and several client stations. It has more than one hidden fault, and some faults may need more than one fix.</li>
 <li><strong>The user reports</strong> below.</li>
@@ -118,7 +119,7 @@ Station 5   &quot;It says connected but nothing loads.&quot;
 Station 6   &quot;No internet. It was fine this morning.&quot;
 Teacher     &quot;The projector computer is fine.&quot;
 </code></pre>
-<h2 id="team-roles"><a class="anchor" href="#team-roles" aria-hidden="true" tabindex="-1">#</a>Team roles</h2>
+<h2 id="team-roles"><a class="anchor" href="#team-roles" aria-hidden="true" tabindex="-1">#</a>Team roles</h2><figure class="cx-panel cx-strip cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-room-hooded-cables-purple-01.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">04</span></span></figure>
 <p>Set your team&#39;s shared goals first, then give each person a role. Rotate from the roles you had in Unit 1.</p>
 <table>
 <thead>
@@ -144,7 +145,7 @@ Teacher     &quot;The projector computer is fine.&quot;
 <td>Checking every fix and approving every AI prompt before it is sent</td>
 </tr>
 </tbody></table>
-<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2>
+<h2 id="constraints"><a class="anchor" href="#constraints" aria-hidden="true" tabindex="-1">#</a>Constraints</h2><div class="cx-row cx-row-tall"><div class="cx-text">
 <ul>
 <li><strong>Restore first, then explain.</strong> The class needs the lab back. Fix what stops people working before you write anything long.</li>
 <li><strong>Your report must include</strong> what users said stopped working and which devices were affected; your diagnostic data, explained (indicator lights, <code>ping</code> results, IP configurations); probable causes and the solutions you considered; proof that everything works again; and recommendations to prevent it.</li>
@@ -156,7 +157,7 @@ Teacher     &quot;The projector computer is fine.&quot;
 <p><strong>Heads up</strong></p>
 <p>Work only on the lab equipment assigned to your team. Change one thing at a time and log it. Nothing unredacted goes to AI: no passwords, real-looking addresses, device names or configuration exports. Your AI-use reviewer approves every prompt before it is sent.</p>
 </blockquote>
-<h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2>
+</div><figure class="cx-panel cx-tall" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-network-wall-cyan-purple-04.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">05</span></span></figure></div><h2 id="checkpoints"><a class="anchor" href="#checkpoints" aria-hidden="true" tabindex="-1">#</a>Checkpoints</h2><figure class="cx-panel cx-strip cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hooded-figure-server-aisle-blue-purple.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">06</span></span></figure>
 <table>
 <thead>
 <tr>
@@ -191,7 +192,7 @@ Teacher     &quot;The projector computer is fine.&quot;
 <td>Final report</td>
 </tr>
 </tbody></table>
-<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2>
+<h2 id="questions-to-investigate"><a class="anchor" href="#questions-to-investigate" aria-hidden="true" tabindex="-1">#</a>Questions to investigate</h2><div class="cx-row cx-row-inset cx-left"><div class="cx-text">
 <ol>
 <li>Which reports describe the same problem, and which describe different ones?</li>
 <li>What do the working devices have in common, and what is different about the broken ones?</li>
@@ -199,7 +200,7 @@ Teacher     &quot;The projector computer is fine.&quot;
 <li>Is any symptom misleading? What looks like one problem but is really another?</li>
 <li>What did AI get right in your drafts, and what did your evidence prove wrong?</li>
 </ol>
-<h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2>
+</div><figure class="cx-panel cx-inset cx-s2" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-world-map-clocks-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">07</span></span></figure></div><h2 id="toolbox"><a class="anchor" href="#toolbox" aria-hidden="true" tabindex="-1">#</a>Toolbox</h2><figure class="cx-panel cx-strip cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hero-aisle-coil-laptop-purple-01.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">08</span></span></figure>
 <p>Use what you need. You won&#39;t need all of these, and you may find others.</p>
 <table>
 <thead>
@@ -233,20 +234,20 @@ Teacher     &quot;The projector computer is fine.&quot;
 <p><strong>Tip</strong></p>
 <p>Fix the fault that stops the most people first, and log each change as you make it. Your log becomes most of your report.</p>
 </blockquote>
-<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2>
+<h2 id="turn-in"><a class="anchor" href="#turn-in" aria-hidden="true" tabindex="-1">#</a>Turn in</h2><div class="cx-row cx-row-inset"><div class="cx-text">
 <ul>
 <li><input disabled="" type="checkbox"> Your incident report, with the AI collaboration appendix (or the redacted-summary task).</li>
 <li><input disabled="" type="checkbox"> Your team&#39;s troubleshooting logs.</li>
 <li><input disabled="" type="checkbox"> Your AI-use log and redaction checks.</li>
 <li><input disabled="" type="checkbox"> Your reflection, typed in the boxes below.</li>
 </ul>
-<h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2>
+</div><figure class="cx-panel cx-inset" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-glass-racks-purple-14.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">09</span></span></figure></div><h2 id="reflection"><a class="anchor" href="#reflection" aria-hidden="true" tabindex="-1">#</a>Reflection</h2><div class="cx-row cx-row-inset cx-left"><div class="cx-text">
 <ol>
 <li>Which fault was hardest to find, and what finally pointed you to it?</li>
 <li>Describe one thing you kept out of an AI prompt, and why it had to stay out.</li>
 <li>How did your role help the team, and what would you do differently next time?</li>
 </ol>
-<h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
+</div><figure class="cx-panel cx-inset cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/tools-crimp-bench-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">10</span></span></figure></div><h2 id="how-youll-be-scored"><a class="anchor" href="#how-youll-be-scored" aria-hidden="true" tabindex="-1">#</a>How you&#39;ll be scored</h2>
 <table>
 <thead>
 <tr>
@@ -294,7 +295,7 @@ Teacher     &quot;The projector computer is fine.&quot;
 </tr>
 </tbody></table>
 <p>Credits: the school, its people and the user reports are made up for this course. The scenario follows the College Board&#39;s Unit 2 scenario, Computer Lab Disconnected. Part of the AI Education guide · <a href="https://parallax-labs.org/ai-edu/" rel="noopener">parallax-labs.org/ai-edu</a></p>
-</article>
+<div class="cx-end cx-end-3" aria-hidden="true"><figure class="cx-panel cx-end cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-figure-skylight-purple.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">11</span></span></figure><figure class="cx-panel cx-end cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/exam-hall-back-row-sparks-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">12</span></span></figure><figure class="cx-panel cx-end cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/core-switch-room-cable-purple-10.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">End of project</span><span class="cx-num">13</span></span></figure></div></article>
     </main>
   </div>
   <footer class="foot">

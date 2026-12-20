@@ -16,6 +16,7 @@
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
   <style>:root{--lean: #a78bfa; --lean-2: #8b5cf6; --lean-gradient: linear-gradient(90deg, #3b8cff, #9b30ff 50%, #b026ff);}</style>
+  <link rel="stylesheet" href="/assets/comic.css">
   <link rel="stylesheet" href="/assets/theme.css">
   <script src="/assets/course.js" defer></script>
   <script src="/assets/theme.js" defer></script>
@@ -68,7 +69,7 @@
         <h1>Lab 4 · How Machine Learning Watches the Network</h1>
         
       </header>
-      <article class="prose"><table>
+      <article class="prose comic"><div class="cx-splash-wrap"><figure class="cx-panel cx-splash cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/holo-network-map-purple-13.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">Unit 4 · Managing Our Global Connections</span><span class="cx-num">01</span></span></figure></div><table>
 <thead>
 <tr>
 <th></th>
@@ -100,15 +101,15 @@
 <td>A printed alert set (the same 5 alerts with traffic summaries) and the &quot;normal week&quot; summary charts. Every step is the same, except running the tool.</td>
 </tr>
 </tbody></table>
-<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2>
+<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2><div class="cx-row cx-row-inset cx-left"><div class="cx-text">
 <p>Students see how a machine-learning model learns &quot;normal&quot; traffic and flags anomalies. They sort its alerts into true and false alarms, explain each decision, and see how changing the sensitivity changes the false alarms.</p>
-<h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2>
+</div><figure class="cx-panel cx-inset cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/exam-hall-back-row-sparks-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">02</span></span></figure></div><h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2><div class="cx-row cx-row-inset"><div class="cx-text">
 <ul>
 <li>The data is <strong>made up</strong> (or exported only from the isolated lab network). No school or home traffic.</li>
 <li>The tool runs locally and sends nothing anywhere.</li>
 <li>This lab is about <strong>detecting</strong> attacks. Students don&#39;t run scans or password-guessing tools; the events in the data are simulated.</li>
 </ul>
-<h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2>
+</div><figure class="cx-panel cx-inset" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/tools-crimp-bench-purple-04.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">03</span></span></figure></div><h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2><div class="cx-row cx-row-tall cx-left"><div class="cx-text">
 <p><strong>Day 1 · What does &quot;normal&quot; look like?</strong></p>
 <ol>
 <li>Open <code>normal_week.csv</code> and chart one device&#39;s traffic by hour (a spreadsheet is fine). Describe its normal: when it&#39;s busy, how much it sends, how many connections it makes.</li>
@@ -127,7 +128,7 @@
 <li>Explain the tradeoff: catching more vs. false alarms that waste an analyst&#39;s time. Which setting would you choose for a school network, and why?</li>
 <li>Propose one change that would reduce false alarms without missing attacks (more training weeks, telling the model about scheduled jobs, a separate model for overnight hours) and predict its effect.</li>
 </ol>
-<h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2>
+</div><figure class="cx-panel cx-tall cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hero-aisle-coil-laptop-purple-04.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">04</span></span></figure></div><h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2><figure class="cx-panel cx-strip" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-world-map-clocks-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">05</span></span></figure>
 <table>
 <thead>
 <tr>
@@ -138,9 +139,9 @@
 </tr>
 </thead>
 </table>
-<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2>
+<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2><div class="cx-row cx-row-inset"><div class="cx-text">
 <p>Score with the <strong>NET-5 rubric</strong>. <strong>Proficient:</strong> explains how the model learns normal traffic and flags anomalies, sorts the alerts into true and false alarms, and explains each decision. <strong>Advanced:</strong> proposes a tuning change (more training data, a different threshold) and predicts its effect on false alarms (Day 3, steps 7–9).</p>
-</article>
+</div><figure class="cx-panel cx-inset cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-defender-monitor-wall-purple-06.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">06</span></span></figure></div><div class="cx-end cx-end-3" aria-hidden="true"><figure class="cx-panel cx-end cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-glass-racks-purple-14.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">07</span></span></figure><figure class="cx-panel cx-end cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hooded-figure-monitor-cave-purple-03.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">08</span></span></figure><figure class="cx-panel cx-end cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-figure-skylight-purple.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">End of lab</span><span class="cx-num">09</span></span></figure></div></article>
     </main>
   </div>
   <footer class="foot">

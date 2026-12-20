@@ -16,6 +16,7 @@
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/course.css">
   <style>:root{--lean: #a78bfa; --lean-2: #8b5cf6; --lean-gradient: linear-gradient(90deg, #3b8cff, #9b30ff 50%, #b026ff);}</style>
+  <link rel="stylesheet" href="/assets/comic.css">
   <link rel="stylesheet" href="/assets/theme.css">
   <script src="/assets/course.js" defer></script>
   <script src="/assets/theme.js" defer></script>
@@ -68,7 +69,7 @@
         <h1>Lab 3B · Mitigation Plans With and Without AI</h1>
         
       </header>
-      <article class="prose"><table>
+      <article class="prose comic"><div class="cx-splash-wrap"><figure class="cx-panel cx-splash cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-defender-laptop-purple-07.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">Unit 3 · Managing Many Connections</span><span class="cx-num">01</span></span></figure></div><table>
 <thead>
 <tr>
 <th></th>
@@ -100,16 +101,16 @@
 <td>Use the printed AI plan for the same scenario. All other steps are the same.</td>
 </tr>
 </tbody></table>
-<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2>
+<h2 id="goal"><a class="anchor" href="#goal" aria-hidden="true" tabindex="-1">#</a>Goal</h2><div class="cx-row cx-row-inset cx-left"><div class="cx-text">
 <p>Students write a mitigation plan for a segmented LAN on their own, then with AI support. They compare the plans against the threats, choose a justified final plan, and implement the key controls.</p>
-<h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2>
+</div><figure class="cx-panel cx-inset cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-room-hooded-cables-purple-01.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">02</span></span></figure></div><h2 id="safeguards"><a class="anchor" href="#safeguards" aria-hidden="true" tabindex="-1">#</a>Safeguards</h2>
 <ul>
 <li>The scenario is made up. Prompts include no real details.</li>
 <li>Implement only in a RouterOS VM or on your team&#39;s kit, with a backup saved first.</li>
 </ul>
-<h2 id="scenario-example"><a class="anchor" href="#scenario-example" aria-hidden="true" tabindex="-1">#</a>Scenario (example)</h2>
+<h2 id="scenario-example"><a class="anchor" href="#scenario-example" aria-hidden="true" tabindex="-1">#</a>Scenario (example)</h2><div class="cx-row cx-row-inset"><div class="cx-text">
 <p><em>A small clinic: a front desk (2 PCs, a printer), 3 exam rooms (tablets), a records server, smart thermostats and cameras, and patient Wi-Fi. Threats found in an audit: one flat network for everything; the patient Wi-Fi uses the same password as the staff Wi-Fi; unused wall jacks are live in the waiting room; the cameras use their default logins; and any device can reach the records server.</em></p>
-<h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2>
+</div><figure class="cx-panel cx-inset" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/exam-hall-back-row-sparks-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">03</span></span></figure></div><h2 id="steps-student"><a class="anchor" href="#steps-student" aria-hidden="true" tabindex="-1">#</a>Steps (student)</h2><div class="cx-row cx-row-tall cx-left"><div class="cx-text">
 <ol>
 <li><strong>Without AI (Day 1):</strong> list each threat, its impact (EK 3.4.A) and your controls (EK 3.4.B, 3.5): segments and VLANs, subnet ranges, wireless settings, port and MAC controls, firewall rule set (in order), and least-privilege access to the records server.</li>
 <li><strong>With AI (Day 1):</strong> ask the chat assistant for a plan for the same scenario. Save it.</li>
@@ -117,7 +118,7 @@
 <li><strong>Final plan (Day 2):</strong> choose, justify each control by the threat it addresses, and credit the AI.</li>
 <li><strong>Implement and verify (Day 3):</strong> in a VM (or on the kit), build the segments, the patient Wi-Fi isolation and the firewall rules. Show that records-server access works only from the front desk, and that patient devices reach only the Internet.</li>
 </ol>
-<h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2>
+</div><figure class="cx-panel cx-tall cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-glass-racks-purple-14.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">04</span></span></figure></div><h2 id="record"><a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a>Record</h2><figure class="cx-panel cx-strip" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/holo-network-map-purple-13.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">05</span></span></figure>
 <table>
 <thead>
 <tr>
@@ -130,9 +131,9 @@
 </thead>
 </table>
 <p>Attach the AI plan, the final plan, the rule list and the verification evidence. Log the AI use.</p>
-<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2>
+<h2 id="assessment"><a class="anchor" href="#assessment" aria-hidden="true" tabindex="-1">#</a>Assessment</h2><div class="cx-row cx-row-inset"><div class="cx-text">
 <p>Score with the <strong>NET-3 rubric</strong>. <strong>Proficient:</strong> builds mitigation plans with and without AI, compares them against the threats, and chooses a justified final plan. <strong>Advanced:</strong> explains which AI-suggested controls would fail in this network and why, and layers controls to cover the gap.</p>
-</article>
+</div><figure class="cx-panel cx-inset cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/noc-world-map-clocks-purple-02.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">06</span></span></figure></div><div class="cx-end cx-end-3" aria-hidden="true"><figure class="cx-panel cx-end cx-s1" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/hooded-figure-monitor-cave-purple-01.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">07</span></span></figure><figure class="cx-panel cx-end cx-s3" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/server-corridor-figure-skylight-purple.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-num">08</span></span></figure><figure class="cx-panel cx-end cx-s4" aria-hidden="true"><span class="cx-frame"><img src="/assets/art/panels/core-switch-room-cable-purple-10.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="cx-cap">End of lab</span><span class="cx-num">09</span></span></figure></div></article>
     </main>
   </div>
   <footer class="foot">
