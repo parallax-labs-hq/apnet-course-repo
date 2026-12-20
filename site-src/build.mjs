@@ -393,6 +393,7 @@ function page({ url, title, eyebrow = "", lede = "", body, search = "", wide = f
     <p>Part of the <a href="${COURSE.curriculum}">AI Education curriculum</a> (teacher lesson plans, AI targets and rubrics).
     Source: <a href="https://github.com/${COURSE.repo}">${COURSE.repo}</a> · MIT License.</p>
     <p class="muted"><a class="foot-px" href="https://parallax-labs.org/">${PX_MARK.replaceAll("px-g", "px-g2")}Parallax Labs</a> · an independent project.${COURSE.footerNote ? ` ${COURSE.footerNote}` : ""}</p>
+    <p class="muted foot-credit">Built with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic) as an AI assistant. Artwork made with <a href="https://www.midjourney.com/">Midjourney</a>.</p>
   </footer>
 </body>
 </html>
